@@ -58,6 +58,9 @@ documented escape hatch (ADR 0001).
   wrote, its closed brackets, indents and accepted suggestions with it, when the next key
   VimText takes reads the Field, Esc at the latest, as one change of the Insert's undo step
   (#120). That Esc also closes Monaco's suggestion popup, which Monaco's own Esc would have.
+  In a blockwise Insert (`<C-v>` then `I`, `A`, `c`) the Field types on the block's first
+  line and the mirror puts the same change in on every line of the block, which the render
+  writes into the Field as it is typed (docs/engine-seams.md, "Blockwise Insert").
 - _Every other Mode_ (Normal, Visual ×3, Replace, Command-line): the engine owns the text.
   VimText writes through to the Field with the native value setter + synthetic `input`
   event (framework-safe; React/Vue-controlled inputs keep our edits).

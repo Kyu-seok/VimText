@@ -1,4 +1,4 @@
-import { ChangeSet, EditorSelection, Text } from "@codemirror/state";
+import { ChangeSet, EditorSelection, Text, type TransactionSpec } from "@codemirror/state";
 import type { Field } from "../field/Field";
 import { diffText, diffTextAtCaret } from "../field/diff";
 import { ATOM_CHAR } from "../field/atoms";
@@ -566,9 +566,34 @@ export class Session {
     const opensStep = this.firstInsertSync && !this.joinNextInsert;
     this.firstInsertSync = false;
     view.dispatch({
-      changes: { from, to: main.to, insert },
-      selection: EditorSelection.cursor(from + insert.length),
+      ...(this.atEveryCursor(from, main.to, insert) ?? {
+        changes: { from, to: main.to, insert },
+        selection: EditorSelection.cursor(from + insert.length),
+      }),
       userEvent: opensStep ? "input.type.compose.start" : "input.type.compose",
+    });
+  }
+
+  /**
+   * A blockwise Insert (`<C-v>` then `I`, `A`, `c`): the engine leaves a
+   * cursor on each line of the block (`selectForInsert`) for CodeMirror's
+   * typing to fill at once, and the Field has one caret, the first line's. A
+   * change the Field made there (`from`..`to` becomes `insert`) goes in at
+   * every cursor, as CodeMirror's own typing puts it, and the render writes
+   * the other lines into the Field. Null when the mirror holds one cursor, or
+   * the change is not at the first line's, or breaks a line: Vim repeats no
+   * block Insert that holds a line break.
+   */
+  private atEveryCursor(from: number, to: number, insert: string): TransactionSpec | null {
+    const state = this.mirror.view.state;
+    const main = state.selection.main;
+    if (state.selection.ranges.length < 2 || !main.empty || from > main.head || to < main.head) return null;
+    if (insert.includes("\n")) return null;
+    return state.changeByRange((range) => {
+      const line = state.doc.lineAt(range.head);
+      const at = Math.max(line.from, range.head - (main.head - from));
+      const end = Math.min(line.to, range.head + (to - main.head));
+      return { changes: { from: at, to: end, insert }, range: EditorSelection.cursor(at + insert.length) };
     });
   }
 
@@ -665,15 +690,20 @@ export class Session {
         userEvent = opensStep ? "input.type.compose.start" : "input.type.compose";
         this.firstInsertSync = false;
       }
-      view.dispatch({
-        changes,
-        // A Visual selection kept through that focus maps through the change by itself.
-        selection:
-          kept && this.mirror.vim.visualMode
-            ? undefined
-            : EditorSelection.cursor(insert ? head : clipToLine(newDoc, head)),
-        userEvent,
-      });
+      const block = insert ? this.atEveryCursor(start, endOld, text.slice(start, endNew)) : null;
+      if (block) {
+        view.dispatch({ ...block, userEvent });
+        this.scheduleRender();
+      } else
+        view.dispatch({
+          changes,
+          // A Visual selection kept through that focus maps through the change by itself.
+          selection:
+            kept && this.mirror.vim.visualMode
+              ? undefined
+              : EditorSelection.cursor(insert ? head : clipToLine(newDoc, head)),
+          userEvent,
+        });
     }
     if (changed || replaced) {
       if (replaced) this.mirror.forgetPast();
