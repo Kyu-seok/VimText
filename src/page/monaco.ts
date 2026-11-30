@@ -1,13 +1,13 @@
-// VimText's page-world script (ADR 0010): the one piece of VimText that runs
-// in the page's own JavaScript world, on every page. It is inert until
-// VimText's content script asks: its one listener is for VimText's own request
-// event, and it reads nothing, `window.monaco` included, before a request
-// arrives. The one thing it changes before then is Monaco's environment
-// global, so that a Monaco the page keeps to itself puts itself on
-// `window.monaco` (ADR 0011). It finds Monaco only through `window.monaco`, and answers with
-// offsets, text and one count only (src/field/monacoProtocol.ts). From its
-// first request for an editor it listens to that editor's flushes and language
-// changes, to count them.
+// VimText's page-world script (ADR 0010): the one piece of VimText that runs in
+// the page's own JavaScript world, on every page. It is inert until VimText's
+// content script asks: its one listener is for VimText's own request event, and
+// it reads nothing, `window.monaco` included, before a request arrives. The one
+// thing it changes before then is Monaco's environment global, so that a Monaco
+// the page keeps to itself puts itself on `window.monaco` (ADR 0011). It finds
+// Monaco only through `window.monaco`, and answers with offsets, text and one
+// count only (src/field/monacoProtocol.ts). From its first request for an
+// editor it listens to that editor's flushes and language changes, to count
+// them.
 import type * as Monaco from "monaco-editor";
 import {
   MONACO_ANSWER,
