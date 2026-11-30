@@ -273,6 +273,27 @@ test.describe("Notion page: blocks marked contenteditable inside one editable ro
     expect(await page.locator("#n-one").innerText()).toBe("alpha beta gamma");
   });
 
+  /**
+   * Enter in Insert is the page's: in Notion it makes a new block below and
+   * the caret goes into it (0.4.0's notes). Typed once the caret has settled
+   * it does; typed while it settles VimText wrote it as a line break inside
+   * the block (#109).
+   */
+  for (const { name, pause } of [
+    { name: "with a pause after A", pause: true },
+    { name: "A, Enter and text back to back (#109)", pause: false },
+  ]) {
+    test(`${name}: Enter makes a new block below and the text goes into it`, async ({ page }) => {
+      await page.keyboard.press("G");
+      await page.keyboard.press("A");
+      if (pause) await page.waitForTimeout(500);
+      await burst(page, ["Enter", "f", "a", "s", "t"]);
+      await expect.poll(() => page.locator("#n-new-1").count()).toBe(1);
+      await expect.poll(() => page.locator("#n-new-1").textContent()).toBe("fast");
+      expect(await page.locator("#n-two").textContent()).toBe("line one\nline two\nline three");
+    });
+  }
+
   test("cw changes a word in the block", async ({ page }) => {
     await page.keyboard.type("wcwtwo");
     await page.keyboard.press("Escape");

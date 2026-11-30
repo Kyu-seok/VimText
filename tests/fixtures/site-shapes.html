@@ -129,6 +129,32 @@ line three</div></div>
           notion.dataset.writes = String(Number(notion.dataset.writes ?? 0) + 1);
         }, Number(notion.dataset.writeDelay));
       });
+      // The person's own Enter in a block makes a new block below, the text
+      // after the caret moved into it and the caret at its start (live,
+      // 2026-11-24, #109). Whether Notion does the same on a synthetic Enter
+      // keydown is not probed: this handles only a trusted one.
+      let newBlocks = 0;
+      notion.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" || e.shiftKey || !e.isTrusted) return;
+        const sel = document.getSelection();
+        const at = sel.anchorNode;
+        const block = (at?.nodeType === Node.TEXT_NODE ? at.parentElement : at)?.closest?.(".block");
+        if (!block || !notion.contains(block)) return;
+        e.preventDefault();
+        const range = sel.getRangeAt(0);
+        range.deleteContents();
+        range.setEnd(block, block.childNodes.length);
+        const rest = range.extractContents();
+        const next = document.createElement("div");
+        next.id = `n-new-${++newBlocks}`;
+        next.className = "block";
+        next.contentEditable = "true";
+        next.append(rest);
+        // An empty block holds a line, as Notion's placeholder does: without one the caret has nowhere to go.
+        if (!next.textContent) next.append(document.createElement("br"));
+        block.after(next);
+        sel.collapse(next, 0);
+      });
       notion.addEventListener("keydown", (e) => {
         if (e.key !== "Enter" || !e.shiftKey || e.keyCode !== 13) return;
         // The person's own Shift+Enter would get the browser's break as well.
