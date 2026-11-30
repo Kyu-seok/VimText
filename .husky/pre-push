@@ -1,3 +1,13 @@
+# A push that only deletes branches or tags sends nothing to check: git passes one
+# "<local ref> <local sha> <remote ref> <remote sha>" line per ref on standard input, and a
+# deletion's local sha is all zeros. Deleting a merged branch ran the whole gate twice in
+# the #115 run.
+only_deletes=yes
+while read -r _ local_sha _ _; do
+  case "$local_sha" in *[!0]*) only_deletes=no ;; esac
+done
+[ "$only_deletes" = yes ] && exit 0
+
 # A run that already passed on the very tree being pushed is not made again
 # (tools/tree-stamp.mjs): any other tree, or anything uncommitted, gets the run.
 node tools/tree-stamp.mjs passed || npm run check
