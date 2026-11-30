@@ -1,0 +1,4852 @@
+{
+  "nvim": "NVIM v0.10.0",
+  "set": "set startofline nrformats=bin,octal,hex shiftwidth=2 expandtab",
+  "cases": {
+    "Normal: h on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "h",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: l on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "l",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 5]
+      }
+    },
+    "Normal: j on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "j",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 4]
+      }
+    },
+    "Normal: k on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "k",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: w on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "w",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 10]
+      }
+    },
+    "Normal: W on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "W",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 10]
+      }
+    },
+    "Normal: b on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "b",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: B on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "B",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: e on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "e",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 8]
+      }
+    },
+    "Normal: E on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "E",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 8]
+      }
+    },
+    "Normal: ge on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "ge",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 2]
+      }
+    },
+    "Normal: 0 on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "0",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: ^ on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "^",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: $ on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "$",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 18]
+      }
+    },
+    "Normal: g_ on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "g_",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 18]
+      }
+    },
+    "Normal: gg on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "gg",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: G on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "G",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [2, 0]
+      }
+    },
+    "Normal: 2G on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "2G",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Normal: 3w on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "3w",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 20]
+      }
+    },
+    "Normal: 2j on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "2j",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [2, 6]
+      }
+    },
+    "Normal: 5l on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "5l",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 11]
+      }
+    },
+    "Normal: 40l on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "40l",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 22]
+      }
+    },
+    "Normal: 2$ on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "2$",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [2, 14]
+      }
+    },
+    "Normal: - on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "-",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: + on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "+",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [2, 0]
+      }
+    },
+    "Normal: <CR> on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "<CR>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [2, 0]
+      }
+    },
+    "Normal: _ on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "_",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Normal: 5| on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "5|",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 4]
+      }
+    },
+    "Normal: fo on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "fo",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 12]
+      }
+    },
+    "Normal: 2fo on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "2fo",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 17]
+      }
+    },
+    "Normal: to on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "to",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 11]
+      }
+    },
+    "Normal: fo; on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "fo;",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 17]
+      }
+    },
+    "Normal: fo;, on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "fo;,",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 12]
+      }
+    },
+    "Normal: tb; on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "tb;",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 9]
+      }
+    },
+    "Normal: fz on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "fz",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: Fq on prose 0:12": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 12],
+      "keys": "Fq",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: Tq on prose 0:12": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 12],
+      "keys": "Tq",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 5]
+      }
+    },
+    "Normal: Fu, on prose 0:12": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 12],
+      "keys": "Fu,",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 5]
+      }
+    },
+    "Normal: % on code 0:4": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 4],
+      "keys": "%",
+      "result": {
+        "text": ["call(foo, bar[1], {x: 'y'}) end"],
+        "cursor": [0, 26]
+      }
+    },
+    "Normal: f{% on code 0:4": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 4],
+      "keys": "f{%",
+      "result": {
+        "text": ["call(foo, bar[1], {x: 'y'}) end"],
+        "cursor": [0, 25]
+      }
+    },
+    "Normal: f]% on code 0:4": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 4],
+      "keys": "f]%",
+      "result": {
+        "text": ["call(foo, bar[1], {x: 'y'}) end"],
+        "cursor": [0, 13]
+      }
+    },
+    "Normal: } on para 0:0": {
+      "text": ["one", "two", "", "three", "four"],
+      "cursor": [0, 0],
+      "keys": "}",
+      "result": {
+        "text": ["one", "two", "", "three", "four"],
+        "cursor": [2, 0]
+      }
+    },
+    "Normal: 2} on para 0:0": {
+      "text": ["one", "two", "", "three", "four"],
+      "cursor": [0, 0],
+      "keys": "2}",
+      "result": {
+        "text": ["one", "two", "", "three", "four"],
+        "cursor": [4, 3]
+      }
+    },
+    "Normal: G{ on para 0:0": {
+      "text": ["one", "two", "", "three", "four"],
+      "cursor": [0, 0],
+      "keys": "G{",
+      "result": {
+        "text": ["one", "two", "", "three", "four"],
+        "cursor": [2, 0]
+      }
+    },
+    "Normal: }} on para 0:0": {
+      "text": ["one", "two", "", "three", "four"],
+      "cursor": [0, 0],
+      "keys": "}}",
+      "result": {
+        "text": ["one", "two", "", "three", "four"],
+        "cursor": [4, 3]
+      }
+    },
+    "Normal: ) on sentence 0:0": {
+      "text": ["Hello there. How are you? Fine."],
+      "cursor": [0, 0],
+      "keys": ")",
+      "result": {
+        "text": ["Hello there. How are you? Fine."],
+        "cursor": [0, 13]
+      }
+    },
+    "Normal: 2) on sentence 0:0": {
+      "text": ["Hello there. How are you? Fine."],
+      "cursor": [0, 0],
+      "keys": "2)",
+      "result": {
+        "text": ["Hello there. How are you? Fine."],
+        "cursor": [0, 26]
+      }
+    },
+    "Normal: $( on sentence 0:0": {
+      "text": ["Hello there. How are you? Fine."],
+      "cursor": [0, 0],
+      "keys": "$(",
+      "result": {
+        "text": ["Hello there. How are you? Fine."],
+        "cursor": [0, 26]
+      }
+    },
+    "Normal: w on mixed 0:0": {
+      "text": ["foo-bar baz_qux a.b.c"],
+      "cursor": [0, 0],
+      "keys": "w",
+      "result": {
+        "text": ["foo-bar baz_qux a.b.c"],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: 3w on mixed 0:0": {
+      "text": ["foo-bar baz_qux a.b.c"],
+      "cursor": [0, 0],
+      "keys": "3w",
+      "result": {
+        "text": ["foo-bar baz_qux a.b.c"],
+        "cursor": [0, 8]
+      }
+    },
+    "Normal: W on mixed 0:0": {
+      "text": ["foo-bar baz_qux a.b.c"],
+      "cursor": [0, 0],
+      "keys": "W",
+      "result": {
+        "text": ["foo-bar baz_qux a.b.c"],
+        "cursor": [0, 8]
+      }
+    },
+    "Normal: e on mixed 0:0": {
+      "text": ["foo-bar baz_qux a.b.c"],
+      "cursor": [0, 0],
+      "keys": "e",
+      "result": {
+        "text": ["foo-bar baz_qux a.b.c"],
+        "cursor": [0, 2]
+      }
+    },
+    "Normal: E on mixed 0:0": {
+      "text": ["foo-bar baz_qux a.b.c"],
+      "cursor": [0, 0],
+      "keys": "E",
+      "result": {
+        "text": ["foo-bar baz_qux a.b.c"],
+        "cursor": [0, 6]
+      }
+    },
+    "Normal: $b on mixed 0:0": {
+      "text": ["foo-bar baz_qux a.b.c"],
+      "cursor": [0, 0],
+      "keys": "$b",
+      "result": {
+        "text": ["foo-bar baz_qux a.b.c"],
+        "cursor": [0, 19]
+      }
+    },
+    "Normal: $B on mixed 0:0": {
+      "text": ["foo-bar baz_qux a.b.c"],
+      "cursor": [0, 0],
+      "keys": "$B",
+      "result": {
+        "text": ["foo-bar baz_qux a.b.c"],
+        "cursor": [0, 16]
+      }
+    },
+    "Normal: $ge on mixed 0:0": {
+      "text": ["foo-bar baz_qux a.b.c"],
+      "cursor": [0, 0],
+      "keys": "$ge",
+      "result": {
+        "text": ["foo-bar baz_qux a.b.c"],
+        "cursor": [0, 19]
+      }
+    },
+    "Normal: $gE on mixed 0:0": {
+      "text": ["foo-bar baz_qux a.b.c"],
+      "cursor": [0, 0],
+      "keys": "$gE",
+      "result": {
+        "text": ["foo-bar baz_qux a.b.c"],
+        "cursor": [0, 14]
+      }
+    },
+    "Normal: ^ on indent 1:8": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 8],
+      "keys": "^",
+      "result": {
+        "text": ["  if x:", "    y = 1", "  end"],
+        "cursor": [1, 4]
+      }
+    },
+    "Normal: 0 on indent 1:8": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 8],
+      "keys": "0",
+      "result": {
+        "text": ["  if x:", "    y = 1", "  end"],
+        "cursor": [1, 0]
+      }
+    },
+    "Normal: _ on indent 1:8": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 8],
+      "keys": "_",
+      "result": {
+        "text": ["  if x:", "    y = 1", "  end"],
+        "cursor": [1, 4]
+      }
+    },
+    "Normal: j^ on indent 1:8": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 8],
+      "keys": "j^",
+      "result": {
+        "text": ["  if x:", "    y = 1", "  end"],
+        "cursor": [2, 2]
+      }
+    },
+    "Normal: k_ on indent 1:8": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 8],
+      "keys": "k_",
+      "result": {
+        "text": ["  if x:", "    y = 1", "  end"],
+        "cursor": [0, 2]
+      }
+    },
+    "Normal: /lazy<CR> on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "/lazy<CR>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 15]
+      }
+    },
+    "Normal: /o<CR>n on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "/o<CR>n",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 17]
+      }
+    },
+    "Normal: /o<CR>nN on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "/o<CR>nN",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 12]
+      }
+    },
+    "Normal: /zzz<CR> on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "/zzz<CR>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: * on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "*",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 11]
+      }
+    },
+    "Normal: # on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "#",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 11]
+      }
+    },
+    "Normal: w* on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "w*",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: 2* on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "2*",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: ?the<CR> on prose 2:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [2, 0],
+      "keys": "?the<CR>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 11]
+      }
+    },
+    "Normal: ?o<CR>n on prose 2:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [2, 0],
+      "keys": "?o<CR>n",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 6]
+      }
+    },
+    "Normal: dw on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "dw",
+      "result": {
+        "text": ["the brown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: d2w on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "d2w",
+      "result": {
+        "text": ["the fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: 2dw on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "2dw",
+      "result": {
+        "text": ["the fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: 2d2w on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "2d2w",
+      "result": {
+        "text": ["the "],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: de on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "de",
+      "result": {
+        "text": ["the  brown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: dE on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "dE",
+      "result": {
+        "text": ["the  brown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: db on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "db",
+      "result": {
+        "text": ["quick brown fox jumps"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: d$ on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "d$",
+      "result": {
+        "text": ["the "],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: D on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "D",
+      "result": {
+        "text": ["the "],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: d0 on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "d0",
+      "result": {
+        "text": ["quick brown fox jumps"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: d^ on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "d^",
+      "result": {
+        "text": ["quick brown fox jumps"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: dl on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "dl",
+      "result": {
+        "text": ["the uick brown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: dh on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "dh",
+      "result": {
+        "text": ["thequick brown fox jumps"],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: x on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "x",
+      "result": {
+        "text": ["the uick brown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: X on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "X",
+      "result": {
+        "text": ["thequick brown fox jumps"],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: 3x on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "3x",
+      "result": {
+        "text": ["the ck brown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: 3X on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "3X",
+      "result": {
+        "text": ["tquick brown fox jumps"],
+        "cursor": [0, 1]
+      }
+    },
+    "Normal: dfo on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "dfo",
+      "result": {
+        "text": ["the wn fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: dto on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "dto",
+      "result": {
+        "text": ["the own fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: dFt on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "dFt",
+      "result": {
+        "text": ["quick brown fox jumps"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: d; on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "d;",
+      "result": {
+        "text": ["the quick brown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: cwfoo<Esc> on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "cwfoo<Esc>",
+      "result": {
+        "text": ["the foo brown fox jumps"],
+        "cursor": [0, 6]
+      }
+    },
+    "Normal: cefoo<Esc> on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "cefoo<Esc>",
+      "result": {
+        "text": ["the foo brown fox jumps"],
+        "cursor": [0, 6]
+      }
+    },
+    "Normal: c$end<Esc> on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "c$end<Esc>",
+      "result": {
+        "text": ["the end"],
+        "cursor": [0, 6]
+      }
+    },
+    "Normal: C!<Esc> on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "C!<Esc>",
+      "result": {
+        "text": ["the !"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: ccnew<Esc> on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "ccnew<Esc>",
+      "result": {
+        "text": ["new"],
+        "cursor": [0, 2]
+      }
+    },
+    "Normal: Snew<Esc> on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "Snew<Esc>",
+      "result": {
+        "text": ["new"],
+        "cursor": [0, 2]
+      }
+    },
+    "Normal: sZ<Esc> on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "sZ<Esc>",
+      "result": {
+        "text": ["the Zuick brown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: 3sZ<Esc> on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "3sZ<Esc>",
+      "result": {
+        "text": ["the Zck brown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: ywP on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "ywP",
+      "result": {
+        "text": ["the quick quick brown fox jumps"],
+        "cursor": [0, 9]
+      }
+    },
+    "Normal: yw$p on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "yw$p",
+      "result": {
+        "text": ["the quick brown fox jumpsquick "],
+        "cursor": [0, 30]
+      }
+    },
+    "Normal: ylp on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "ylp",
+      "result": {
+        "text": ["the qquick brown fox jumps"],
+        "cursor": [0, 5]
+      }
+    },
+    "Normal: yeP on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "yeP",
+      "result": {
+        "text": ["the quickquick brown fox jumps"],
+        "cursor": [0, 8]
+      }
+    },
+    "Normal: y$P on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "y$P",
+      "result": {
+        "text": ["the quick brown fox jumpsquick brown fox jumps"],
+        "cursor": [0, 24]
+      }
+    },
+    "Normal: xp on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "xp",
+      "result": {
+        "text": ["the uqick brown fox jumps"],
+        "cursor": [0, 5]
+      }
+    },
+    "Normal: ~ on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "~",
+      "result": {
+        "text": ["the Quick brown fox jumps"],
+        "cursor": [0, 5]
+      }
+    },
+    "Normal: 3~ on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "3~",
+      "result": {
+        "text": ["the QUIck brown fox jumps"],
+        "cursor": [0, 7]
+      }
+    },
+    "Normal: g~w on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "g~w",
+      "result": {
+        "text": ["the QUICK brown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: gUw on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "gUw",
+      "result": {
+        "text": ["the QUICK brown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: guw on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "guw",
+      "result": {
+        "text": ["the quick brown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: gUU on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "gUU",
+      "result": {
+        "text": ["THE QUICK BROWN FOX JUMPS"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: guu on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "guu",
+      "result": {
+        "text": ["the quick brown fox jumps"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: g~~ on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "g~~",
+      "result": {
+        "text": ["THE QUICK BROWN FOX JUMPS"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: gUiw on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "gUiw",
+      "result": {
+        "text": ["the QUICK brown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: rX on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "rX",
+      "result": {
+        "text": ["the Xuick brown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: 3rX on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "3rX",
+      "result": {
+        "text": ["the XXXck brown fox jumps"],
+        "cursor": [0, 6]
+      }
+    },
+    "Normal: r<CR> on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "r<CR>",
+      "result": {
+        "text": ["the ", "uick brown fox jumps"],
+        "cursor": [1, 0]
+      }
+    },
+    "Normal: d/fox<CR> on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "d/fox<CR>",
+      "result": {
+        "text": ["the fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: c/fox<CR>Z<Esc> on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "c/fox<CR>Z<Esc>",
+      "result": {
+        "text": ["the Zfox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: y/fox<CR>P on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "y/fox<CR>P",
+      "result": {
+        "text": ["the quick brown quick brown fox jumps"],
+        "cursor": [0, 15]
+      }
+    },
+    "Normal: dd on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "dd",
+      "result": {
+        "text": ["the quick brown fox", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Normal: 2dd on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "2dd",
+      "result": {
+        "text": ["the quick brown fox"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: dj on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "dj",
+      "result": {
+        "text": ["the quick brown fox"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: dk on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "dk",
+      "result": {
+        "text": ["third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: dG on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "dG",
+      "result": {
+        "text": ["the quick brown fox"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: dgg on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "dgg",
+      "result": {
+        "text": ["third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: yyp on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "yyp",
+      "result": {
+        "text": [
+          "the quick brown fox",
+          "jumps over the lazy dog",
+          "jumps over the lazy dog",
+          "third line here"
+        ],
+        "cursor": [2, 0]
+      }
+    },
+    "Normal: yyP on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "yyP",
+      "result": {
+        "text": [
+          "the quick brown fox",
+          "jumps over the lazy dog",
+          "jumps over the lazy dog",
+          "third line here"
+        ],
+        "cursor": [1, 0]
+      }
+    },
+    "Normal: ddp on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "ddp",
+      "result": {
+        "text": ["the quick brown fox", "third line here", "jumps over the lazy dog"],
+        "cursor": [2, 0]
+      }
+    },
+    "Normal: ddP on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "ddP",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Normal: yjP on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "yjP",
+      "result": {
+        "text": [
+          "the quick brown fox",
+          "jumps over the lazy dog",
+          "third line here",
+          "jumps over the lazy dog",
+          "third line here"
+        ],
+        "cursor": [1, 0]
+      }
+    },
+    "Normal: J on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "J",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog third line here"],
+        "cursor": [1, 23]
+      }
+    },
+    "Normal: 3J on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "3J",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog third line here"],
+        "cursor": [1, 23]
+      }
+    },
+    "Normal: gJ on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "gJ",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dogthird line here"],
+        "cursor": [1, 23]
+      }
+    },
+    "Normal: kJ on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "kJ",
+      "result": {
+        "text": ["the quick brown fox jumps over the lazy dog", "third line here"],
+        "cursor": [0, 19]
+      }
+    },
+    "Normal: >> on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": ">>",
+      "result": {
+        "text": ["the quick brown fox", "  jumps over the lazy dog", "third line here"],
+        "cursor": [1, 2]
+      }
+    },
+    "Normal: 2>> on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "2>>",
+      "result": {
+        "text": ["the quick brown fox", "  jumps over the lazy dog", "  third line here"],
+        "cursor": [1, 2]
+      }
+    },
+    "Normal: >j on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": ">j",
+      "result": {
+        "text": ["the quick brown fox", "  jumps over the lazy dog", "  third line here"],
+        "cursor": [1, 2]
+      }
+    },
+    "Normal: >>.. on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": ">>..",
+      "result": {
+        "text": ["the quick brown fox", "      jumps over the lazy dog", "third line here"],
+        "cursor": [1, 6]
+      }
+    },
+    "Normal: >><< on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": ">><<",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Normal: cjnew<Esc> on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "cjnew<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "new"],
+        "cursor": [1, 2]
+      }
+    },
+    "Normal: d} on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "d}",
+      "result": {
+        "text": ["the quick brown fox", "jumps "],
+        "cursor": [1, 5]
+      }
+    },
+    "Normal: y2yGp on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "y2yGp",
+      "result": {
+        "text": [
+          "the quick brown fox",
+          "jumps over the lazy dog",
+          "third line here",
+          "jumps over the lazy dog",
+          "third line here"
+        ],
+        "cursor": [3, 0]
+      }
+    },
+    "Normal: dvj on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "dvj",
+      "result": {
+        "text": ["the quick brown fox", "jumps line here"],
+        "cursor": [1, 6]
+      }
+    },
+    "Normal: d% on code 0:4": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 4],
+      "keys": "d%",
+      "result": {
+        "text": ["call end"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: y%P on code 0:4": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 4],
+      "keys": "y%P",
+      "result": {
+        "text": ["call(foo, bar[1], {x: 'y'})(foo, bar[1], {x: 'y'}) end"],
+        "cursor": [0, 26]
+      }
+    },
+    "Normal: c%X<Esc> on code 0:4": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 4],
+      "keys": "c%X<Esc>",
+      "result": {
+        "text": ["callX end"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: d/]<CR> on code 0:4": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 4],
+      "keys": "d/]<CR>",
+      "result": {
+        "text": ["call], {x: 'y'}) end"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: >> on indent 1:6": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 6],
+      "keys": ">>",
+      "result": {
+        "text": ["  if x:", "      y = 1", "  end"],
+        "cursor": [1, 6]
+      }
+    },
+    "Normal: << on indent 1:6": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 6],
+      "keys": "<<",
+      "result": {
+        "text": ["  if x:", "  y = 1", "  end"],
+        "cursor": [1, 2]
+      }
+    },
+    "Normal: <<<< on indent 1:6": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 6],
+      "keys": "<<<<",
+      "result": {
+        "text": ["  if x:", "y = 1", "  end"],
+        "cursor": [1, 0]
+      }
+    },
+    "Normal: J on indent 1:6": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 6],
+      "keys": "J",
+      "result": {
+        "text": ["  if x:", "    y = 1 end"],
+        "cursor": [1, 9]
+      }
+    },
+    "Normal: dd on indent 1:6": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 6],
+      "keys": "dd",
+      "result": {
+        "text": ["  if x:", "  end"],
+        "cursor": [1, 2]
+      }
+    },
+    "Normal: cc!<Esc> on indent 1:6": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 6],
+      "keys": "cc!<Esc>",
+      "result": {
+        "text": ["  if x:", "    !", "  end"],
+        "cursor": [1, 4]
+      }
+    },
+    "Normal: S!<Esc> on indent 1:6": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 6],
+      "keys": "S!<Esc>",
+      "result": {
+        "text": ["  if x:", "    !", "  end"],
+        "cursor": [1, 4]
+      }
+    },
+    "Normal: == on indent 1:6": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 6],
+      "keys": "==",
+      "result": {
+        "text": ["  if x:", "  y = 1", "  end"],
+        "cursor": [1, 2]
+      }
+    },
+    "Normal: diw on line 0:5": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 5],
+      "keys": "diw",
+      "result": {
+        "text": ["the  brown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: daw on line 0:5": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 5],
+      "keys": "daw",
+      "result": {
+        "text": ["the brown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: diW on line 0:5": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 5],
+      "keys": "diW",
+      "result": {
+        "text": ["the  brown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: daW on line 0:5": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 5],
+      "keys": "daW",
+      "result": {
+        "text": ["the brown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: ciwX<Esc> on line 0:5": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 5],
+      "keys": "ciwX<Esc>",
+      "result": {
+        "text": ["the X brown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: cawX<Esc> on line 0:5": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 5],
+      "keys": "cawX<Esc>",
+      "result": {
+        "text": ["the Xbrown fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: yiwP on line 0:5": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 5],
+      "keys": "yiwP",
+      "result": {
+        "text": ["the quickquick brown fox jumps"],
+        "cursor": [0, 8]
+      }
+    },
+    "Normal: d2aw on line 0:5": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 5],
+      "keys": "d2aw",
+      "result": {
+        "text": ["the fox jumps"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: diw. on line 0:5": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 5],
+      "keys": "diw.",
+      "result": {
+        "text": ["thebrown fox jumps"],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: diw on line 0:3": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 3],
+      "keys": "diw",
+      "result": {
+        "text": ["thequick brown fox jumps"],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: daw on line 0:3": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 3],
+      "keys": "daw",
+      "result": {
+        "text": ["the brown fox jumps"],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: di( on code 0:6": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 6],
+      "keys": "di(",
+      "result": {
+        "text": ["call() end"],
+        "cursor": [0, 5]
+      }
+    },
+    "Normal: da( on code 0:6": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 6],
+      "keys": "da(",
+      "result": {
+        "text": ["call end"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: dib on code 0:6": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 6],
+      "keys": "dib",
+      "result": {
+        "text": ["call() end"],
+        "cursor": [0, 5]
+      }
+    },
+    "Normal: dab on code 0:6": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 6],
+      "keys": "dab",
+      "result": {
+        "text": ["call end"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: ci(X<Esc> on code 0:6": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 6],
+      "keys": "ci(X<Esc>",
+      "result": {
+        "text": ["call(X) end"],
+        "cursor": [0, 5]
+      }
+    },
+    "Normal: yi(P on code 0:6": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 6],
+      "keys": "yi(P",
+      "result": {
+        "text": ["call(foo, bar[1], {x: 'y'}foo, bar[1], {x: 'y'}) end"],
+        "cursor": [0, 25]
+      }
+    },
+    "Normal: di) on code 0:6": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 6],
+      "keys": "di)",
+      "result": {
+        "text": ["call() end"],
+        "cursor": [0, 5]
+      }
+    },
+    "Normal: 2di( on code 0:6": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 6],
+      "keys": "2di(",
+      "result": {
+        "text": ["call(foo, bar[1], {x: 'y'}) end"],
+        "cursor": [0, 6]
+      }
+    },
+    "Normal: d2i( on code 0:6": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 6],
+      "keys": "d2i(",
+      "result": {
+        "text": ["call(foo, bar[1], {x: 'y'}) end"],
+        "cursor": [0, 6]
+      }
+    },
+    "Normal: di[ on code 0:14": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 14],
+      "keys": "di[",
+      "result": {
+        "text": ["call(foo, bar[], {x: 'y'}) end"],
+        "cursor": [0, 14]
+      }
+    },
+    "Normal: da[ on code 0:14": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 14],
+      "keys": "da[",
+      "result": {
+        "text": ["call(foo, bar, {x: 'y'}) end"],
+        "cursor": [0, 13]
+      }
+    },
+    "Normal: di] on code 0:14": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 14],
+      "keys": "di]",
+      "result": {
+        "text": ["call(foo, bar[], {x: 'y'}) end"],
+        "cursor": [0, 14]
+      }
+    },
+    "Normal: di{ on code 0:19": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 19],
+      "keys": "di{",
+      "result": {
+        "text": ["call(foo, bar[1], {}) end"],
+        "cursor": [0, 19]
+      }
+    },
+    "Normal: da{ on code 0:19": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 19],
+      "keys": "da{",
+      "result": {
+        "text": ["call(foo, bar[1], ) end"],
+        "cursor": [0, 18]
+      }
+    },
+    "Normal: diB on code 0:19": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 19],
+      "keys": "diB",
+      "result": {
+        "text": ["call(foo, bar[1], {}) end"],
+        "cursor": [0, 19]
+      }
+    },
+    "Normal: daB on code 0:19": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 19],
+      "keys": "daB",
+      "result": {
+        "text": ["call(foo, bar[1], ) end"],
+        "cursor": [0, 18]
+      }
+    },
+    "Normal: di( on code 0:19": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 19],
+      "keys": "di(",
+      "result": {
+        "text": ["call() end"],
+        "cursor": [0, 5]
+      }
+    },
+    "Normal: di' on code 0:23": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 23],
+      "keys": "di'",
+      "result": {
+        "text": ["call(foo, bar[1], {x: ''}) end"],
+        "cursor": [0, 23]
+      }
+    },
+    "Normal: da' on code 0:23": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 23],
+      "keys": "da'",
+      "result": {
+        "text": ["call(foo, bar[1], {x:}) end"],
+        "cursor": [0, 21]
+      }
+    },
+    "Normal: ci'Z<Esc> on code 0:23": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 23],
+      "keys": "ci'Z<Esc>",
+      "result": {
+        "text": ["call(foo, bar[1], {x: 'Z'}) end"],
+        "cursor": [0, 23]
+      }
+    },
+    "Normal: di\" on quote 0:7": {
+      "text": ["say \"hi there\" now"],
+      "cursor": [0, 7],
+      "keys": "di\"",
+      "result": {
+        "text": ["say \"\" now"],
+        "cursor": [0, 5]
+      }
+    },
+    "Normal: da\" on quote 0:7": {
+      "text": ["say \"hi there\" now"],
+      "cursor": [0, 7],
+      "keys": "da\"",
+      "result": {
+        "text": ["say now"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: ci\"X<Esc> on quote 0:7": {
+      "text": ["say \"hi there\" now"],
+      "cursor": [0, 7],
+      "keys": "ci\"X<Esc>",
+      "result": {
+        "text": ["say \"X\" now"],
+        "cursor": [0, 5]
+      }
+    },
+    "Normal: yi\"P on quote 0:7": {
+      "text": ["say \"hi there\" now"],
+      "cursor": [0, 7],
+      "keys": "yi\"P",
+      "result": {
+        "text": ["say \"hi therehi there\" now"],
+        "cursor": [0, 12]
+      }
+    },
+    "Normal: di\"u on quote 0:7": {
+      "text": ["say \"hi there\" now"],
+      "cursor": [0, 7],
+      "keys": "di\"u",
+      "result": {
+        "text": ["say \"hi there\" now"],
+        "cursor": [0, 5]
+      }
+    },
+    "Normal: di\" on quote 0:1": {
+      "text": ["say \"hi there\" now"],
+      "cursor": [0, 1],
+      "keys": "di\"",
+      "result": {
+        "text": ["say \"\" now"],
+        "cursor": [0, 5]
+      }
+    },
+    "Normal: da\" on quote 0:1": {
+      "text": ["say \"hi there\" now"],
+      "cursor": [0, 1],
+      "keys": "da\"",
+      "result": {
+        "text": ["say now"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: dit on tag 0:4": {
+      "text": ["<a>link</a> text"],
+      "cursor": [0, 4],
+      "keys": "dit",
+      "result": {
+        "text": ["<a></a> text"],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: dat on tag 0:4": {
+      "text": ["<a>link</a> text"],
+      "cursor": [0, 4],
+      "keys": "dat",
+      "result": {
+        "text": [" text"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: citZ<Esc> on tag 0:4": {
+      "text": ["<a>link</a> text"],
+      "cursor": [0, 4],
+      "keys": "citZ<Esc>",
+      "result": {
+        "text": ["<a>Z</a> text"],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: dip on para 1:0": {
+      "text": ["one", "two", "", "three", "four"],
+      "cursor": [1, 0],
+      "keys": "dip",
+      "result": {
+        "text": ["", "three", "four"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: dap on para 1:0": {
+      "text": ["one", "two", "", "three", "four"],
+      "cursor": [1, 0],
+      "keys": "dap",
+      "result": {
+        "text": ["three", "four"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: yipP on para 1:0": {
+      "text": ["one", "two", "", "three", "four"],
+      "cursor": [1, 0],
+      "keys": "yipP",
+      "result": {
+        "text": ["one", "two", "one", "two", "", "three", "four"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: cipX<Esc> on para 1:0": {
+      "text": ["one", "two", "", "three", "four"],
+      "cursor": [1, 0],
+      "keys": "cipX<Esc>",
+      "result": {
+        "text": ["X", "", "three", "four"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: dis on sentence 0:14": {
+      "text": ["Hello there. How are you? Fine."],
+      "cursor": [0, 14],
+      "keys": "dis",
+      "result": {
+        "text": ["Hello there.  Fine."],
+        "cursor": [0, 13]
+      }
+    },
+    "Normal: das on sentence 0:14": {
+      "text": ["Hello there. How are you? Fine."],
+      "cursor": [0, 14],
+      "keys": "das",
+      "result": {
+        "text": ["Hello there. Fine."],
+        "cursor": [0, 13]
+      }
+    },
+    "Normal: diw on mixed 0:2": {
+      "text": ["foo-bar baz_qux a.b.c"],
+      "cursor": [0, 2],
+      "keys": "diw",
+      "result": {
+        "text": ["-bar baz_qux a.b.c"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: diW on mixed 0:2": {
+      "text": ["foo-bar baz_qux a.b.c"],
+      "cursor": [0, 2],
+      "keys": "diW",
+      "result": {
+        "text": [" baz_qux a.b.c"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: daw on mixed 0:2": {
+      "text": ["foo-bar baz_qux a.b.c"],
+      "cursor": [0, 2],
+      "keys": "daw",
+      "result": {
+        "text": ["-bar baz_qux a.b.c"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: ciwX<Esc> on mixed 0:2": {
+      "text": ["foo-bar baz_qux a.b.c"],
+      "cursor": [0, 2],
+      "keys": "ciwX<Esc>",
+      "result": {
+        "text": ["X-bar baz_qux a.b.c"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: \"ayy\"ap on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "\"ayy\"ap",
+      "result": {
+        "text": ["the quick brown fox", "the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Normal: \"ayw\"byw\"bP on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "\"ayw\"byw\"bP",
+      "result": {
+        "text": ["the quick quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 9]
+      }
+    },
+    "Normal: \"ayiw\"AyiwG\"ap on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "\"ayiw\"AyiwG\"ap",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "tquickquickhird line here"],
+        "cursor": [2, 10]
+      }
+    },
+    "Normal: \"ayyj\"Ayy\"aP on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "\"ayyj\"Ayy\"aP",
+      "result": {
+        "text": [
+          "the quick brown fox",
+          "the quick brown fox",
+          "jumps over the lazy dog",
+          "jumps over the lazy dog",
+          "third line here"
+        ],
+        "cursor": [1, 0]
+      }
+    },
+    "Normal: \"_ddp on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "\"_ddp",
+      "result": {
+        "text": ["jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: yiwwdiw\"0P on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "yiwwdiw\"0P",
+      "result": {
+        "text": ["the quick quick fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 14]
+      }
+    },
+    "Normal: dd\"1p on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "dd\"1p",
+      "result": {
+        "text": ["jumps over the lazy dog", "the quick brown fox", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Normal: dddd\"2p on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "dddd\"2p",
+      "result": {
+        "text": ["third line here", "the quick brown fox"],
+        "cursor": [1, 0]
+      }
+    },
+    "Normal: dw\"-P on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "dw\"-P",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 9]
+      }
+    },
+    "Normal: \"add\"ap on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "\"add\"ap",
+      "result": {
+        "text": ["jumps over the lazy dog", "the quick brown fox", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Normal: ihi<Esc>\".p on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "ihi<Esc>\".p",
+      "result": {
+        "text": ["the hihiquick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 7]
+      }
+    },
+    "Normal: \"ayiwjviw\"ap on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "\"ayiwjviw\"ap",
+      "result": {
+        "text": ["the quick brown fox", "quick over the lazy dog", "third line here"],
+        "cursor": [1, 4]
+      }
+    },
+    "Normal: yiw\"_diwP on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "yiw\"_diwP",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 8]
+      }
+    },
+    "Normal: \"Ayiw\"ap on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "\"Ayiw\"ap",
+      "result": {
+        "text": ["the qquickuick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 9]
+      }
+    },
+    "Normal: majd`a on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "majd`a",
+      "result": {
+        "text": ["the s over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: maj'a on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "maj'a",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: majd'a on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "majd'a",
+      "result": {
+        "text": ["third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: mawd`a on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "mawd`a",
+      "result": {
+        "text": ["the brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: jmakd`a on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "jmakd`a",
+      "result": {
+        "text": ["the s over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: G`` on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "G``",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: G'' on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "G''",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: yw`] on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "yw`]",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 10]
+      }
+    },
+    "Normal: x0`. on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "x0`.",
+      "result": {
+        "text": ["the uick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: vjl<Esc>gg`> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vjl<Esc>gg`>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 5]
+      }
+    },
+    "Normal: vjl<Esc>G`< on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vjl<Esc>G`<",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: maGy`aP on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "maGy`aP",
+      "result": {
+        "text": [
+          "the quick brown fox",
+          "jumps over the lazy dogquick brown fox",
+          "jumps over the lazy dog",
+          "third line here"
+        ],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: dw. on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "dw.",
+      "result": {
+        "text": ["brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: x.. on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "x..",
+      "result": {
+        "text": [" quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: ciwnew<Esc>w. on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "ciwnew<Esc>w.",
+      "result": {
+        "text": ["new new brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 6]
+      }
+    },
+    "Normal: A!<Esc>j. on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "A!<Esc>j.",
+      "result": {
+        "text": ["the quick brown fox!", "jumps over the lazy dog!", "third line here"],
+        "cursor": [1, 23]
+      }
+    },
+    "Normal: 3x. on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "3x.",
+      "result": {
+        "text": ["ick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: dd. on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "dd.",
+      "result": {
+        "text": ["third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: ihey <Esc>. on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "ihey <Esc>.",
+      "result": {
+        "text": ["heyhey  the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 6]
+      }
+    },
+    "Normal: ~.. on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "~..",
+      "result": {
+        "text": ["THE quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: dw2. on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "dw2.",
+      "result": {
+        "text": ["fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: ox<Esc>. on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "ox<Esc>.",
+      "result": {
+        "text": ["the quick brown fox", "x", "x", "jumps over the lazy dog", "third line here"],
+        "cursor": [2, 0]
+      }
+    },
+    "Normal: rXl. on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "rXl.",
+      "result": {
+        "text": ["XXe quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 1]
+      }
+    },
+    "Normal: cwZ<Esc>3w. on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "cwZ<Esc>3w.",
+      "result": {
+        "text": ["Z quick brown Z", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 14]
+      }
+    },
+    "Normal: Ihi<Esc>j. on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "Ihi<Esc>j.",
+      "result": {
+        "text": ["hithe quick brown fox", "hijumps over the lazy dog", "third line here"],
+        "cursor": [1, 1]
+      }
+    },
+    "Normal: 2dw. on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "2dw.",
+      "result": {
+        "text": ["", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: d2w. on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "d2w.",
+      "result": {
+        "text": ["", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: yyp. on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "yyp.",
+      "result": {
+        "text": [
+          "the quick brown fox",
+          "the quick brown fox",
+          "the quick brown fox",
+          "jumps over the lazy dog",
+          "third line here"
+        ],
+        "cursor": [2, 0]
+      }
+    },
+    "Normal: J. on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "J.",
+      "result": {
+        "text": ["the quick brown fox jumps over the lazy dog third line here"],
+        "cursor": [0, 43]
+      }
+    },
+    "Normal: xu. on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "xu.",
+      "result": {
+        "text": ["he quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: xu on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "xu",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: dwu on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "dwu",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: xxuu on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "xxuu",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: xxuu<C-r> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "xxuu<C-r>",
+      "result": {
+        "text": ["the uick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: xxuu<C-r><C-r> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "xxuu<C-r><C-r>",
+      "result": {
+        "text": ["the ick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: ddu on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "ddu",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: ciwfoo<Esc>u on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "ciwfoo<Esc>u",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: xu<C-r>u on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "xu<C-r>u",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: Ahi<Esc>u on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Ahi<Esc>u",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 18]
+      }
+    },
+    "Normal: ohi<Esc>u on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "ohi<Esc>u",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: 3xu on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "3xu",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: xjxu on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "xjxu",
+      "result": {
+        "text": ["the uick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 4]
+      }
+    },
+    "Normal: xxU on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "xxU",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: u on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "u",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: <C-r> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-r>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: J>>uu on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "J>>uu",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: Rab<Esc>u on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Rab<Esc>u",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: qaxq@a on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "qaxq@a",
+      "result": {
+        "text": ["e quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: qadwq2@a on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "qadwq2@a",
+      "result": {
+        "text": ["fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: qaA!<Esc>jq@a on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "qaA!<Esc>jq@a",
+      "result": {
+        "text": ["the quick brown fox!", "jumps over the lazy dog!", "third line here"],
+        "cursor": [2, 14]
+      }
+    },
+    "Normal: qaxjq@a@@ on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "qaxjq@a@@",
+      "result": {
+        "text": ["he quick brown fox", "umps over the lazy dog", "hird line here"],
+        "cursor": [2, 0]
+      }
+    },
+    "Normal: qaihi<Esc>q@a on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "qaihi<Esc>q@a",
+      "result": {
+        "text": ["hhiithe quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 2]
+      }
+    },
+    "Normal: qa0xjq2@a on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "qa0xjq2@a",
+      "result": {
+        "text": ["he quick brown fox", "umps over the lazy dog", "hird line here"],
+        "cursor": [2, 0]
+      }
+    },
+    "Normal: qaqqaxq@a on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "qaqqaxq@a",
+      "result": {
+        "text": ["e quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: qa<C-a>jq@a on nums 0:0": {
+      "text": ["5", "10", "-1"],
+      "cursor": [0, 0],
+      "keys": "qa<C-a>jq@a",
+      "result": {
+        "text": ["6", "11", "-1"],
+        "cursor": [2, 1]
+      }
+    },
+    "Normal: qa3<C-x>jq@a on nums 0:0": {
+      "text": ["5", "10", "-1"],
+      "cursor": [0, 0],
+      "keys": "qa3<C-x>jq@a",
+      "result": {
+        "text": ["2", "7", "-1"],
+        "cursor": [2, 0]
+      }
+    },
+    "Normal: <C-a> on num 0:0": {
+      "text": ["x 5 y"],
+      "cursor": [0, 0],
+      "keys": "<C-a>",
+      "result": {
+        "text": ["x 6 y"],
+        "cursor": [0, 2]
+      }
+    },
+    "Normal: <C-x> on num 0:0": {
+      "text": ["x 5 y"],
+      "cursor": [0, 0],
+      "keys": "<C-x>",
+      "result": {
+        "text": ["x 4 y"],
+        "cursor": [0, 2]
+      }
+    },
+    "Normal: 5<C-a> on num 0:0": {
+      "text": ["x 5 y"],
+      "cursor": [0, 0],
+      "keys": "5<C-a>",
+      "result": {
+        "text": ["x 10 y"],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: 3<C-x> on num 0:0": {
+      "text": ["x 5 y"],
+      "cursor": [0, 0],
+      "keys": "3<C-x>",
+      "result": {
+        "text": ["x 2 y"],
+        "cursor": [0, 2]
+      }
+    },
+    "Normal: 10<C-x> on num 0:0": {
+      "text": ["x 5 y"],
+      "cursor": [0, 0],
+      "keys": "10<C-x>",
+      "result": {
+        "text": ["x -5 y"],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: <C-a>. on num 0:0": {
+      "text": ["x 5 y"],
+      "cursor": [0, 0],
+      "keys": "<C-a>.",
+      "result": {
+        "text": ["x 7 y"],
+        "cursor": [0, 2]
+      }
+    },
+    "Normal: <C-a>u on num 0:0": {
+      "text": ["x 5 y"],
+      "cursor": [0, 0],
+      "keys": "<C-a>u",
+      "result": {
+        "text": ["x 5 y"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: 2<C-a>. on num 0:0": {
+      "text": ["x 5 y"],
+      "cursor": [0, 0],
+      "keys": "2<C-a>.",
+      "result": {
+        "text": ["x 9 y"],
+        "cursor": [0, 2]
+      }
+    },
+    "Normal: <C-a><C-a> on num 0:0": {
+      "text": ["x 5 y"],
+      "cursor": [0, 0],
+      "keys": "<C-a><C-a>",
+      "result": {
+        "text": ["x 7 y"],
+        "cursor": [0, 2]
+      }
+    },
+    "Normal: <C-x><C-a> on num 0:0": {
+      "text": ["x 5 y"],
+      "cursor": [0, 0],
+      "keys": "<C-x><C-a>",
+      "result": {
+        "text": ["x 5 y"],
+        "cursor": [0, 2]
+      }
+    },
+    "Normal: <C-a> on num 0:2": {
+      "text": ["x 5 y"],
+      "cursor": [0, 2],
+      "keys": "<C-a>",
+      "result": {
+        "text": ["x 6 y"],
+        "cursor": [0, 2]
+      }
+    },
+    "Normal: <C-x> on num 0:2": {
+      "text": ["x 5 y"],
+      "cursor": [0, 2],
+      "keys": "<C-x>",
+      "result": {
+        "text": ["x 4 y"],
+        "cursor": [0, 2]
+      }
+    },
+    "Normal: <C-a> on num 0:4": {
+      "text": ["x 5 y"],
+      "cursor": [0, 4],
+      "keys": "<C-a>",
+      "result": {
+        "text": ["x 5 y"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: <C-x> on num 0:4": {
+      "text": ["x 5 y"],
+      "cursor": [0, 4],
+      "keys": "<C-x>",
+      "result": {
+        "text": ["x 5 y"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: <C-a> on neg 0:0": {
+      "text": ["x -3 y"],
+      "cursor": [0, 0],
+      "keys": "<C-a>",
+      "result": {
+        "text": ["x -2 y"],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: 5<C-a> on neg 0:0": {
+      "text": ["x -3 y"],
+      "cursor": [0, 0],
+      "keys": "5<C-a>",
+      "result": {
+        "text": ["x 2 y"],
+        "cursor": [0, 2]
+      }
+    },
+    "Normal: <C-x> on neg 0:0": {
+      "text": ["x -3 y"],
+      "cursor": [0, 0],
+      "keys": "<C-x>",
+      "result": {
+        "text": ["x -4 y"],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: 3<C-a> on neg 0:0": {
+      "text": ["x -3 y"],
+      "cursor": [0, 0],
+      "keys": "3<C-a>",
+      "result": {
+        "text": ["x 0 y"],
+        "cursor": [0, 2]
+      }
+    },
+    "Normal: <C-a> on neg 0:2": {
+      "text": ["x -3 y"],
+      "cursor": [0, 2],
+      "keys": "<C-a>",
+      "result": {
+        "text": ["x -2 y"],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: <C-x> on neg 0:2": {
+      "text": ["x -3 y"],
+      "cursor": [0, 2],
+      "keys": "<C-x>",
+      "result": {
+        "text": ["x -4 y"],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: <C-a> on octal 0:0": {
+      "text": ["a 007 b"],
+      "cursor": [0, 0],
+      "keys": "<C-a>",
+      "result": {
+        "text": ["a 010 b"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: <C-x> on octal 0:0": {
+      "text": ["a 007 b"],
+      "cursor": [0, 0],
+      "keys": "<C-x>",
+      "result": {
+        "text": ["a 006 b"],
+        "cursor": [0, 4]
+      }
+    },
+    "Normal: <C-a> on hex 0:0": {
+      "text": ["0x0f"],
+      "cursor": [0, 0],
+      "keys": "<C-a>",
+      "result": {
+        "text": ["0x10"],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: <C-x> on hex 0:0": {
+      "text": ["0x0f"],
+      "cursor": [0, 0],
+      "keys": "<C-x>",
+      "result": {
+        "text": ["0x0e"],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: <C-a><C-a> on hex 0:0": {
+      "text": ["0x0f"],
+      "cursor": [0, 0],
+      "keys": "<C-a><C-a>",
+      "result": {
+        "text": ["0x11"],
+        "cursor": [0, 3]
+      }
+    },
+    "Normal: <C-a> on wordnum 0:0": {
+      "text": ["n9 and 10"],
+      "cursor": [0, 0],
+      "keys": "<C-a>",
+      "result": {
+        "text": ["n10 and 10"],
+        "cursor": [0, 2]
+      }
+    },
+    "Normal: w<C-a> on wordnum 0:0": {
+      "text": ["n9 and 10"],
+      "cursor": [0, 0],
+      "keys": "w<C-a>",
+      "result": {
+        "text": ["n9 and 11"],
+        "cursor": [0, 8]
+      }
+    },
+    "Normal: <C-x> on wordnum 0:0": {
+      "text": ["n9 and 10"],
+      "cursor": [0, 0],
+      "keys": "<C-x>",
+      "result": {
+        "text": ["n8 and 10"],
+        "cursor": [0, 1]
+      }
+    },
+    "Normal: <C-a> on version 0:0": {
+      "text": ["v1.2.3"],
+      "cursor": [0, 0],
+      "keys": "<C-a>",
+      "result": {
+        "text": ["v2.2.3"],
+        "cursor": [0, 1]
+      }
+    },
+    "Normal: $<C-a> on version 0:0": {
+      "text": ["v1.2.3"],
+      "cursor": [0, 0],
+      "keys": "$<C-a>",
+      "result": {
+        "text": ["v1.2.4"],
+        "cursor": [0, 5]
+      }
+    },
+    "Normal: <C-x> on version 0:0": {
+      "text": ["v1.2.3"],
+      "cursor": [0, 0],
+      "keys": "<C-x>",
+      "result": {
+        "text": ["v0.2.3"],
+        "cursor": [0, 1]
+      }
+    },
+    "Normal: <C-a>j<C-a>j<C-a> on nums 0:0": {
+      "text": ["5", "10", "-1"],
+      "cursor": [0, 0],
+      "keys": "<C-a>j<C-a>j<C-a>",
+      "result": {
+        "text": ["6", "11", "0"],
+        "cursor": [2, 0]
+      }
+    },
+    "Normal: j<C-x> on nums 0:0": {
+      "text": ["5", "10", "-1"],
+      "cursor": [0, 0],
+      "keys": "j<C-x>",
+      "result": {
+        "text": ["5", "9", "-1"],
+        "cursor": [1, 0]
+      }
+    },
+    "Normal: jj<C-x> on nums 0:0": {
+      "text": ["5", "10", "-1"],
+      "cursor": [0, 0],
+      "keys": "jj<C-x>",
+      "result": {
+        "text": ["5", "10", "-2"],
+        "cursor": [2, 1]
+      }
+    },
+    "Normal: jj<C-a> on nums 0:0": {
+      "text": ["5", "10", "-1"],
+      "cursor": [0, 0],
+      "keys": "jj<C-a>",
+      "result": {
+        "text": ["5", "10", "0"],
+        "cursor": [2, 0]
+      }
+    },
+    "Normal: G<C-o> on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "G<C-o>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: /lazy<CR><C-o> on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "/lazy<CR><C-o>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: G<C-o><C-i> on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "G<C-o><C-i>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [2, 0]
+      }
+    },
+    "Normal: <C-d> on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "<C-d>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [2, 0]
+      }
+    },
+    "Normal: G<C-u> on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "G<C-u>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: <C-e> on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "<C-e>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Normal: G<C-y> on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "G<C-y>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [2, 0]
+      }
+    },
+    "Normal: <C-n> on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "<C-n>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Normal: j<C-p> on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "j<C-p>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Normal: <C-v>jd on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "<C-v>jd",
+      "result": {
+        "text": ["he quick brown fox", "umps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual: vd on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vd",
+      "result": {
+        "text": ["the uick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: vlld on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vlld",
+      "result": {
+        "text": ["the ck brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: vwd on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vwd",
+      "result": {
+        "text": ["the rown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: ved on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "ved",
+      "result": {
+        "text": ["the  brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: vjd on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vjd",
+      "result": {
+        "text": ["the  over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: vkd on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vkd",
+      "result": {
+        "text": ["the uick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: v$d on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "v$d",
+      "result": {
+        "text": ["the jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: v0d on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "v0d",
+      "result": {
+        "text": ["uick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual: vbd on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vbd",
+      "result": {
+        "text": ["uick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual: viwd on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "viwd",
+      "result": {
+        "text": ["the  brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: vawd on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vawd",
+      "result": {
+        "text": ["the brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: vjc!<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vjc!<Esc>",
+      "result": {
+        "text": ["the ! over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: v~ on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "v~",
+      "result": {
+        "text": ["the Quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: veU on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "veU",
+      "result": {
+        "text": ["the QUICK brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: veu on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "veu",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: verX on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "verX",
+      "result": {
+        "text": ["the XXXXX brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: vjJ on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vjJ",
+      "result": {
+        "text": ["the quick brown fox jumps over the lazy dog", "third line here"],
+        "cursor": [0, 19]
+      }
+    },
+    "Visual: v> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "v>",
+      "result": {
+        "text": ["  the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 2]
+      }
+    },
+    "Visual: vj<lt> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vj<lt>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual: vllohd on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vllohd",
+      "result": {
+        "text": ["theck brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 3]
+      }
+    },
+    "Visual: v3ld on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "v3ld",
+      "result": {
+        "text": ["the k brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: vey$p on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vey$p",
+      "result": {
+        "text": ["the quick brown foxquick", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 23]
+      }
+    },
+    "Visual: vy on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vy",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: vjy on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vjy",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: v<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "v<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: vl<Esc>0gvd on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vl<Esc>0gvd",
+      "result": {
+        "text": ["the ick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: vGd on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vGd",
+      "result": {
+        "text": ["the hird line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: vggd on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vggd",
+      "result": {
+        "text": ["uick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual: vex on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vex",
+      "result": {
+        "text": ["the  brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: veX on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "veX",
+      "result": {
+        "text": ["jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual: vjD on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vjD",
+      "result": {
+        "text": ["third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual: veC!<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "veC!<Esc>",
+      "result": {
+        "text": ["!", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual: vjS!<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vjS!<Esc>",
+      "result": {
+        "text": ["!", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual: vjR!<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vjR!<Esc>",
+      "result": {
+        "text": ["!", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual: vjY on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "vjY",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual: veyP on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "veyP",
+      "result": {
+        "text": ["the quickquick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 8]
+      }
+    },
+    "Visual: v<C-a> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "v<C-a>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: vjd on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "vjd",
+      "result": {
+        "text": ["the quick brown fox", "jumps ine here"],
+        "cursor": [1, 6]
+      }
+    },
+    "Visual: vkd on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "vkd",
+      "result": {
+        "text": ["the quver the lazy dog", "third line here"],
+        "cursor": [0, 6]
+      }
+    },
+    "Visual: vipd on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "vipd",
+      "result": {
+        "text": [""],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual: ve<Esc> on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "ve<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 9]
+      }
+    },
+    "Visual: vi(d on code 0:6": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 6],
+      "keys": "vi(d",
+      "result": {
+        "text": ["call() end"],
+        "cursor": [0, 5]
+      }
+    },
+    "Visual: va(d on code 0:6": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 6],
+      "keys": "va(d",
+      "result": {
+        "text": ["call end"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: vi[d on code 0:6": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 6],
+      "keys": "vi[d",
+      "result": {
+        "text": ["call(foo, bar[], {x: 'y'}) end"],
+        "cursor": [0, 14]
+      }
+    },
+    "Visual: v%d on code 0:6": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 6],
+      "keys": "v%d",
+      "result": {
+        "text": ["call(f, {x: 'y'}) end"],
+        "cursor": [0, 6]
+      }
+    },
+    "Visual: vi(y$p on code 0:6": {
+      "text": ["call(foo, bar[1], {x: 'y'}) end"],
+      "cursor": [0, 6],
+      "keys": "vi(y$p",
+      "result": {
+        "text": ["call(foo, bar[1], {x: 'y'}) endfoo, bar[1], {x: 'y'}"],
+        "cursor": [0, 51]
+      }
+    },
+    "Visual: vi\"d on quote 0:7": {
+      "text": ["say \"hi there\" now"],
+      "cursor": [0, 7],
+      "keys": "vi\"d",
+      "result": {
+        "text": ["say \"\" now"],
+        "cursor": [0, 5]
+      }
+    },
+    "Visual: va\"d on quote 0:7": {
+      "text": ["say \"hi there\" now"],
+      "cursor": [0, 7],
+      "keys": "va\"d",
+      "result": {
+        "text": ["say now"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual: vi\"c!<Esc> on quote 0:7": {
+      "text": ["say \"hi there\" now"],
+      "cursor": [0, 7],
+      "keys": "vi\"c!<Esc>",
+      "result": {
+        "text": ["say \"!\" now"],
+        "cursor": [0, 5]
+      }
+    },
+    "Visual: v$~ on title 0:0": {
+      "text": ["Hello World"],
+      "cursor": [0, 0],
+      "keys": "v$~",
+      "result": {
+        "text": ["hELLO wORLD"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual: v$U on title 0:0": {
+      "text": ["Hello World"],
+      "cursor": [0, 0],
+      "keys": "v$U",
+      "result": {
+        "text": ["HELLO WORLD"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual: v$u on title 0:0": {
+      "text": ["Hello World"],
+      "cursor": [0, 0],
+      "keys": "v$u",
+      "result": {
+        "text": ["hello world"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual: veo~ on title 0:0": {
+      "text": ["Hello World"],
+      "cursor": [0, 0],
+      "keys": "veo~",
+      "result": {
+        "text": ["hELLO World"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual: yiwwvep on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "yiwwvep",
+      "result": {
+        "text": ["the quick quick fox jumps"],
+        "cursor": [0, 14]
+      }
+    },
+    "Visual: yiwwveP on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "yiwwveP",
+      "result": {
+        "text": ["the quick quick fox jumps"],
+        "cursor": [0, 14]
+      }
+    },
+    "Visual: yiwwvp on line 0:4": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 4],
+      "keys": "yiwwvp",
+      "result": {
+        "text": ["the quick quickrown fox jumps"],
+        "cursor": [0, 14]
+      }
+    },
+    "Visual: vj<C-a> on nums 0:0": {
+      "text": ["5", "10", "-1"],
+      "cursor": [0, 0],
+      "keys": "vj<C-a>",
+      "result": {
+        "text": ["6", "20", "-1"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual: vjj<C-x> on nums 0:0": {
+      "text": ["5", "10", "-1"],
+      "cursor": [0, 0],
+      "keys": "vjj<C-x>",
+      "result": {
+        "text": ["4", "9", "-1"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual: vjjg<C-a> on nums 0:0": {
+      "text": ["5", "10", "-1"],
+      "cursor": [0, 0],
+      "keys": "vjjg<C-a>",
+      "result": {
+        "text": ["6", "12", "-1"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual line: Vd on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "Vd",
+      "result": {
+        "text": ["the quick brown fox", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Visual line: Vjd on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "Vjd",
+      "result": {
+        "text": ["the quick brown fox"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual line: Vkd on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "Vkd",
+      "result": {
+        "text": ["third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual line: Vyp on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "Vyp",
+      "result": {
+        "text": [
+          "the quick brown fox",
+          "jumps over the lazy dog",
+          "jumps over the lazy dog",
+          "third line here"
+        ],
+        "cursor": [2, 0]
+      }
+    },
+    "Visual line: VyP on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "VyP",
+      "result": {
+        "text": [
+          "the quick brown fox",
+          "jumps over the lazy dog",
+          "jumps over the lazy dog",
+          "third line here"
+        ],
+        "cursor": [1, 0]
+      }
+    },
+    "Visual line: V> on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "V>",
+      "result": {
+        "text": ["the quick brown fox", "  jumps over the lazy dog", "third line here"],
+        "cursor": [1, 2]
+      }
+    },
+    "Visual line: V<lt> on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "V<lt>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Visual line: VJ on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "VJ",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog third line here"],
+        "cursor": [1, 23]
+      }
+    },
+    "Visual line: VkJ on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "VkJ",
+      "result": {
+        "text": ["the quick brown fox jumps over the lazy dog", "third line here"],
+        "cursor": [0, 19]
+      }
+    },
+    "Visual line: VU on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "VU",
+      "result": {
+        "text": ["the quick brown fox", "JUMPS OVER THE LAZY DOG", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Visual line: Vu on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "Vu",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Visual line: V~ on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "V~",
+      "result": {
+        "text": ["the quick brown fox", "JUMPS OVER THE LAZY DOG", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Visual line: Vjc!<Esc> on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "Vjc!<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "!"],
+        "cursor": [1, 0]
+      }
+    },
+    "Visual line: Vr- on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "Vr-",
+      "result": {
+        "text": ["the quick brown fox", "-----------------------", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Visual line: VGd on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "VGd",
+      "result": {
+        "text": ["the quick brown fox"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual line: Vggd on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "Vggd",
+      "result": {
+        "text": ["third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual line: Vjy on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "Vjy",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Visual line: V<Esc> on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "V<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 6]
+      }
+    },
+    "Visual line: Vjx on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "Vjx",
+      "result": {
+        "text": ["the quick brown fox"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual line: Vjo<Esc> on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "Vjo<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 6]
+      }
+    },
+    "Visual line: VjX on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "VjX",
+      "result": {
+        "text": ["the quick brown fox"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual line: VjD on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "VjD",
+      "result": {
+        "text": ["the quick brown fox"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual line: VC!<Esc> on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "VC!<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "!", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Visual line: VS!<Esc> on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "VS!<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "!", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Visual line: VR!<Esc> on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "VR!<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "!", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Visual line: Vjv<Esc> on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "Vjv<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [2, 6]
+      }
+    },
+    "Visual line: V<C-v>d on prose 1:6": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [1, 6],
+      "keys": "V<C-v>d",
+      "result": {
+        "text": ["the quick brown fox", "jumps ver the lazy dog", "third line here"],
+        "cursor": [1, 6]
+      }
+    },
+    "Visual line: yyjVp on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "yyjVp",
+      "result": {
+        "text": ["the quick brown fox", "the quick brown fox", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Visual line: yyjVP on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "yyjVP",
+      "result": {
+        "text": ["the quick brown fox", "the quick brown fox", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Visual line: Vj>. on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Vj>.",
+      "result": {
+        "text": ["    the quick brown fox", "    jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual line: Vj> on indent 0:0": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [0, 0],
+      "keys": "Vj>",
+      "result": {
+        "text": ["    if x:", "      y = 1", "  end"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual line: Vjj<lt> on indent 0:0": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [0, 0],
+      "keys": "Vjj<lt>",
+      "result": {
+        "text": ["if x:", "  y = 1", "end"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual line: Vjj= on indent 0:0": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [0, 0],
+      "keys": "Vjj=",
+      "result": {
+        "text": ["if x:", "y = 1", "end"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual line: VipJ on para 0:0": {
+      "text": ["one", "two", "", "three", "four"],
+      "cursor": [0, 0],
+      "keys": "VipJ",
+      "result": {
+        "text": ["one two", "", "three", "four"],
+        "cursor": [0, 3]
+      }
+    },
+    "Visual line: Vjd. on para 0:0": {
+      "text": ["one", "two", "", "three", "four"],
+      "cursor": [0, 0],
+      "keys": "Vjd.",
+      "result": {
+        "text": ["four"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual line: Vipd on para 0:0": {
+      "text": ["one", "two", "", "three", "four"],
+      "cursor": [0, 0],
+      "keys": "Vipd",
+      "result": {
+        "text": ["", "three", "four"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual block: <C-v>jd on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jd",
+      "result": {
+        "text": ["the uick brown fox", "jump over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual block: <C-v>jlx on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jlx",
+      "result": {
+        "text": ["the ick brown fox", "jumpover the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual block: <C-v>jjd on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jjd",
+      "result": {
+        "text": ["the uick brown fox", "jump over the lazy dog", "thir line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual block: <C-v>jly$p on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jly$p",
+      "result": {
+        "text": ["the quick brown foxqu", "jumps over the lazys  dog", "third line here"],
+        "cursor": [0, 19]
+      }
+    },
+    "Visual block: <C-v>jlyP on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jlyP",
+      "result": {
+        "text": ["the ququick brown fox", "jumps s over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual block: <C-v>j$d on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>j$d",
+      "result": {
+        "text": ["the ", "jump", "third line here"],
+        "cursor": [0, 3]
+      }
+    },
+    "Visual block: <C-v>jIab<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jIab<Esc>",
+      "result": {
+        "text": ["the abquick brown fox", "jumpabs over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual block: <C-v>jAab<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jAab<Esc>",
+      "result": {
+        "text": ["the qabuick brown fox", "jumpsab over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual block: <C-v>j$A;<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>j$A;<Esc>",
+      "result": {
+        "text": ["the quick brown fox;", "jumps over the lazy dog;", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual block: <C-v>jcZ<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jcZ<Esc>",
+      "result": {
+        "text": ["the Zuick brown fox", "jumpZ over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual block: <C-v>jlcZ<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jlcZ<Esc>",
+      "result": {
+        "text": ["the Zick brown fox", "jumpZover the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual block: <C-v>jrX on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jrX",
+      "result": {
+        "text": ["the Xuick brown fox", "jumpX over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual block: <C-v>jl~ on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jl~",
+      "result": {
+        "text": ["the QUick brown fox", "jumpS over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual block: <C-v>jlU on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jlU",
+      "result": {
+        "text": ["the QUick brown fox", "jumpS over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual block: <C-v>j> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>j>",
+      "result": {
+        "text": ["the   quick brown fox", "jump  s over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual block: <C-v>j<lt> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>j<lt>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual block: <C-v>jlod on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jlod",
+      "result": {
+        "text": ["the ick brown fox", "jumpover the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual block: <C-v>jlOd on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jlOd",
+      "result": {
+        "text": ["the ick brown fox", "jumpover the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual block: <C-v>j<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>j<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 4]
+      }
+    },
+    "Visual block: <C-v>jJ on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jJ",
+      "result": {
+        "text": ["the quick brown fox jumps over the lazy dog", "third line here"],
+        "cursor": [0, 19]
+      }
+    },
+    "Visual block: <C-v>jD on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jD",
+      "result": {
+        "text": ["the ", "jump", "third line here"],
+        "cursor": [0, 3]
+      }
+    },
+    "Visual block: <C-v>jC!<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jC!<Esc>",
+      "result": {
+        "text": ["the !", "jump!", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual block: <C-v>jlx. on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jlx.",
+      "result": {
+        "text": ["the k brown fox", "jumper the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual block: <C-v>jIab<Esc>j. on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jIab<Esc>j.",
+      "result": {
+        "text": ["the abquick brown fox", "jumpababs over the lazy dog", "thirabd line here"],
+        "cursor": [1, 4]
+      }
+    },
+    "Visual block: <C-v>jls!<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jls!<Esc>",
+      "result": {
+        "text": ["the !ick brown fox", "jump!over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Visual block: <C-v>jlv<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jlv<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 5]
+      }
+    },
+    "Visual block: <C-v>jlV<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jlV<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 5]
+      }
+    },
+    "Visual block: <C-v>jjIx <Esc> on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "<C-v>jjIx <Esc>",
+      "result": {
+        "text": ["x the quick brown fox", "x jumps over the lazy dog", "x third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual block: <C-v>jj$A!<Esc> on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "<C-v>jj$A!<Esc>",
+      "result": {
+        "text": ["the quick brown fox!", "jumps over the lazy dog!", "third line here!"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual block: <C-v>jjl~ on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "<C-v>jjl~",
+      "result": {
+        "text": ["THe quick brown fox", "JUmps over the lazy dog", "THird line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual block: <C-v>Gd on prose 0:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 0],
+      "keys": "<C-v>Gd",
+      "result": {
+        "text": ["he quick brown fox", "umps over the lazy dog", "hird line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual block: <C-v>jj<C-a> on nums 0:0": {
+      "text": ["5", "10", "-1"],
+      "cursor": [0, 0],
+      "keys": "<C-v>jj<C-a>",
+      "result": {
+        "text": ["6", "20", "-1"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual block: <C-v>jjg<C-a> on nums 0:0": {
+      "text": ["5", "10", "-1"],
+      "cursor": [0, 0],
+      "keys": "<C-v>jjg<C-a>",
+      "result": {
+        "text": ["6", "30", "-1"],
+        "cursor": [0, 0]
+      }
+    },
+    "Visual block: <C-v>jj3<C-x> on nums 0:0": {
+      "text": ["5", "10", "-1"],
+      "cursor": [0, 0],
+      "keys": "<C-v>jj3<C-x>",
+      "result": {
+        "text": ["2", "-20", "-1"],
+        "cursor": [0, 0]
+      }
+    },
+    "Insert: ihi<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "ihi<Esc>",
+      "result": {
+        "text": ["the hiquick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 5]
+      }
+    },
+    "Insert: ahi<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "ahi<Esc>",
+      "result": {
+        "text": ["the qhiuick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 6]
+      }
+    },
+    "Insert: Ihi<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Ihi<Esc>",
+      "result": {
+        "text": ["hithe quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 1]
+      }
+    },
+    "Insert: Ahi<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Ahi<Esc>",
+      "result": {
+        "text": ["the quick brown foxhi", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 20]
+      }
+    },
+    "Insert: ohi<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "ohi<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "hi", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 1]
+      }
+    },
+    "Insert: Ohi<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Ohi<Esc>",
+      "result": {
+        "text": ["hi", "the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 1]
+      }
+    },
+    "Insert: 3ihi<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "3ihi<Esc>",
+      "result": {
+        "text": ["the hihihiquick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 9]
+      }
+    },
+    "Insert: 2ohi<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "2ohi<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "hi", "hi", "jumps over the lazy dog", "third line here"],
+        "cursor": [2, 1]
+      }
+    },
+    "Insert: 3Ahi<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "3Ahi<Esc>",
+      "result": {
+        "text": ["the quick brown foxhihihi", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 24]
+      }
+    },
+    "Insert: 2Ohi<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "2Ohi<Esc>",
+      "result": {
+        "text": ["hi", "hi", "the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 1]
+      }
+    },
+    "Insert: gIhi<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "gIhi<Esc>",
+      "result": {
+        "text": ["hithe quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 1]
+      }
+    },
+    "Insert: Ahi<Esc>0gi!<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Ahi<Esc>0gi!<Esc>",
+      "result": {
+        "text": ["the quick brown foxhi!", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 21]
+      }
+    },
+    "Insert: ihi<BS><Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "ihi<BS><Esc>",
+      "result": {
+        "text": ["the hquick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Insert: i<BS><Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "i<BS><Esc>",
+      "result": {
+        "text": ["thequick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 2]
+      }
+    },
+    "Insert: a<BS><BS><Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "a<BS><BS><Esc>",
+      "result": {
+        "text": ["theuick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 2]
+      }
+    },
+    "Insert: ihi<CR>x<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "ihi<CR>x<Esc>",
+      "result": {
+        "text": ["the hi", "xquick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Insert: i<CR><Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "i<CR><Esc>",
+      "result": {
+        "text": ["the ", "quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Insert: i<C-w><Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "i<C-w><Esc>",
+      "result": {
+        "text": ["quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Insert: ahi <C-w><Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "ahi <C-w><Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Insert: A<C-w><Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "A<C-w><Esc>",
+      "result": {
+        "text": ["the quick brown ", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 15]
+      }
+    },
+    "Insert: A<C-w><C-w><Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "A<C-w><C-w><Esc>",
+      "result": {
+        "text": ["the quick ", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 9]
+      }
+    },
+    "Insert: A<C-u><Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "A<C-u><Esc>",
+      "result": {
+        "text": ["", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Insert: a<C-u><Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "a<C-u><Esc>",
+      "result": {
+        "text": ["uick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Insert: Ahi<C-u><Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Ahi<C-u><Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 18]
+      }
+    },
+    "Insert: i<C-o>dw<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "i<C-o>dw<Esc>",
+      "result": {
+        "text": ["the brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 3]
+      }
+    },
+    "Insert: A<C-o>0X<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "A<C-o>0X<Esc>",
+      "result": {
+        "text": ["Xthe quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Insert: i<C-o>~<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "i<C-o>~<Esc>",
+      "result": {
+        "text": ["the Quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Insert: ahi<C-o>u<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "ahi<C-o>u<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Insert: 3ihi<C-o>x<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "3ihi<C-o>x<Esc>",
+      "result": {
+        "text": ["the hiuick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 5]
+      }
+    },
+    "Insert: yiwA <C-r>\"<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "yiwA <C-r>\"<Esc>",
+      "result": {
+        "text": ["the quick brown fox quick", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 24]
+      }
+    },
+    "Insert: \"ayiwo<C-r>a<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "\"ayiwo<C-r>a<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "quick", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 4]
+      }
+    },
+    "Insert: yiwi<C-r>0<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "yiwi<C-r>0<Esc>",
+      "result": {
+        "text": ["the quickquick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 8]
+      }
+    },
+    "Insert: yyA <C-r>0<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "yyA <C-r>0<Esc>",
+      "result": {
+        "text": ["the quick brown fox the quick brown fox", "", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Insert: i<C-t><Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "i<C-t><Esc>",
+      "result": {
+        "text": ["  the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 5]
+      }
+    },
+    "Insert: i<C-d><Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "i<C-d><Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 3]
+      }
+    },
+    "Insert: i<Del><Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "i<Del><Esc>",
+      "result": {
+        "text": ["the uick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 3]
+      }
+    },
+    "Insert: ahi<Left>X<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "ahi<Left>X<Esc>",
+      "result": {
+        "text": ["the qhXiuick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 6]
+      }
+    },
+    "Insert: a<Right>X<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "a<Right>X<Esc>",
+      "result": {
+        "text": ["the quXick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 6]
+      }
+    },
+    "Insert: ihi<Down>X<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "ihi<Down>X<Esc>",
+      "result": {
+        "text": ["the hiquick brown fox", "jumps Xover the lazy dog", "third line here"],
+        "cursor": [1, 6]
+      }
+    },
+    "Insert: a<Home>X<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "a<Home>X<Esc>",
+      "result": {
+        "text": ["Xthe quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 0]
+      }
+    },
+    "Insert: a<End>X<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "a<End>X<Esc>",
+      "result": {
+        "text": ["the quick brown foxX", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 19]
+      }
+    },
+    "Insert: cwnew<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "cwnew<Esc>",
+      "result": {
+        "text": ["the new brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 6]
+      }
+    },
+    "Insert: ccnew<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "ccnew<Esc>",
+      "result": {
+        "text": ["new", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 2]
+      }
+    },
+    "Insert: snew<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "snew<Esc>",
+      "result": {
+        "text": ["the newuick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 6]
+      }
+    },
+    "Insert: Snew<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Snew<Esc>",
+      "result": {
+        "text": ["new", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 2]
+      }
+    },
+    "Insert: Cnew<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Cnew<Esc>",
+      "result": {
+        "text": ["the new", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 6]
+      }
+    },
+    "Insert: ihi<C-c> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "ihi<C-c>",
+      "result": {
+        "text": ["the hiquick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 5]
+      }
+    },
+    "Insert: ihi<C-[> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "ihi<C-[>",
+      "result": {
+        "text": ["the hiquick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 5]
+      }
+    },
+    "Insert: Ohi<Esc> on prose 2:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [2, 0],
+      "keys": "Ohi<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "hi", "third line here"],
+        "cursor": [2, 1]
+      }
+    },
+    "Insert: ohi<Esc> on prose 2:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [2, 0],
+      "keys": "ohi<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here", "hi"],
+        "cursor": [3, 1]
+      }
+    },
+    "Insert: A<CR>x<Esc> on prose 2:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [2, 0],
+      "keys": "A<CR>x<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here", "x"],
+        "cursor": [3, 0]
+      }
+    },
+    "Insert: I<BS><Esc> on prose 2:0": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [2, 0],
+      "keys": "I<BS><Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dogthird line here"],
+        "cursor": [1, 22]
+      }
+    },
+    "Insert: ox<Esc> on indent 1:4": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 4],
+      "keys": "ox<Esc>",
+      "result": {
+        "text": ["  if x:", "    y = 1", "    x", "  end"],
+        "cursor": [2, 4]
+      }
+    },
+    "Insert: Ox<Esc> on indent 1:4": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 4],
+      "keys": "Ox<Esc>",
+      "result": {
+        "text": ["  if x:", "    x", "    y = 1", "  end"],
+        "cursor": [1, 4]
+      }
+    },
+    "Insert: A<CR>x<Esc> on indent 1:4": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 4],
+      "keys": "A<CR>x<Esc>",
+      "result": {
+        "text": ["  if x:", "    y = 1", "    x", "  end"],
+        "cursor": [2, 4]
+      }
+    },
+    "Insert: i<C-t><Esc> on indent 1:4": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 4],
+      "keys": "i<C-t><Esc>",
+      "result": {
+        "text": ["  if x:", "      y = 1", "  end"],
+        "cursor": [1, 5]
+      }
+    },
+    "Insert: i<C-d><Esc> on indent 1:4": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 4],
+      "keys": "i<C-d><Esc>",
+      "result": {
+        "text": ["  if x:", "  y = 1", "  end"],
+        "cursor": [1, 1]
+      }
+    },
+    "Insert: cc!<Esc> on indent 1:4": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 4],
+      "keys": "cc!<Esc>",
+      "result": {
+        "text": ["  if x:", "    !", "  end"],
+        "cursor": [1, 4]
+      }
+    },
+    "Insert: S!<Esc> on indent 1:4": {
+      "text": ["  if x:", "    y = 1", "  end"],
+      "cursor": [1, 4],
+      "keys": "S!<Esc>",
+      "result": {
+        "text": ["  if x:", "    !", "  end"],
+        "cursor": [1, 4]
+      }
+    },
+    "Insert: ihello <Esc> on line 0:0": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 0],
+      "keys": "ihello <Esc>",
+      "result": {
+        "text": ["hello the quick brown fox jumps"],
+        "cursor": [0, 5]
+      }
+    },
+    "Insert: A done<Esc> on line 0:0": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 0],
+      "keys": "A done<Esc>",
+      "result": {
+        "text": ["the quick brown fox jumps done"],
+        "cursor": [0, 29]
+      }
+    },
+    "Insert: a(x)<Esc> on line 0:0": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 0],
+      "keys": "a(x)<Esc>",
+      "result": {
+        "text": ["t(x)he quick brown fox jumps"],
+        "cursor": [0, 3]
+      }
+    },
+    "Insert: a\"q\"<Esc> on line 0:0": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 0],
+      "keys": "a\"q\"<Esc>",
+      "result": {
+        "text": ["t\"q\"he quick brown fox jumps"],
+        "cursor": [0, 3]
+      }
+    },
+    "Insert: a[<Esc> on line 0:0": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 0],
+      "keys": "a[<Esc>",
+      "result": {
+        "text": ["t[he quick brown fox jumps"],
+        "cursor": [0, 1]
+      }
+    },
+    "Insert: A {<CR>}<Esc> on line 0:0": {
+      "text": ["the quick brown fox jumps"],
+      "cursor": [0, 0],
+      "keys": "A {<CR>}<Esc>",
+      "result": {
+        "text": ["the quick brown fox jumps {", "}"],
+        "cursor": [1, 0]
+      }
+    },
+    "Replace: Rxyz<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Rxyz<Esc>",
+      "result": {
+        "text": ["the xyzck brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 6]
+      }
+    },
+    "Replace: Rab<BS><Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Rab<BS><Esc>",
+      "result": {
+        "text": ["the auick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Replace: Rab<BS><BS><Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Rab<BS><BS><Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 3]
+      }
+    },
+    "Replace: Rab<BS><BS><BS><Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Rab<BS><BS><BS><Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 2]
+      }
+    },
+    "Replace: 2Rab<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "2Rab<Esc>",
+      "result": {
+        "text": ["the ababk brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 7]
+      }
+    },
+    "Replace: Rx<Esc>. on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Rx<Esc>.",
+      "result": {
+        "text": ["the xuick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Replace: Rab<Esc>u on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Rab<Esc>u",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
+    "Replace: Rab<Esc>j. on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Rab<Esc>j.",
+      "result": {
+        "text": ["the abick brown fox", "jumpsabver the lazy dog", "third line here"],
+        "cursor": [1, 6]
+      }
+    },
+    "Replace: Rab<CR>c<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Rab<CR>c<Esc>",
+      "result": {
+        "text": ["the ab", "cck brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [1, 0]
+      }
+    },
+    "Replace: Rab<C-w><Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Rab<C-w><Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 3]
+      }
+    },
+    "Replace: Rab<C-u><Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "Rab<C-u><Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 3]
+      }
+    },
+    "Replace: R<C-o>wZ<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "R<C-o>wZ<Esc>",
+      "result": {
+        "text": ["the quick Zrown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 10]
+      }
+    },
+    "Replace: \"ayiwR<C-r>a<Esc> on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "\"ayiwR<C-r>a<Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 8]
+      }
+    },
+    "Replace: Rabcdefg<Esc> on prose 0:16": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 16],
+      "keys": "Rabcdefg<Esc>",
+      "result": {
+        "text": ["the quick brown abcdefg", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 22]
+      }
+    },
+    "Replace: R<BS><Esc> on prose 0:16": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 16],
+      "keys": "R<BS><Esc>",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 14]
+      }
+    }
+  }
+}

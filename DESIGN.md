@@ -389,7 +389,14 @@ restarts at 0.1.0. Upstream engine tests are not re-run here. A second Playwrigh
 the e2e config, so a bare `playwright test` runs `e2e` alone), drives the same launcher at
 1280×800 against a comment-form fixture and rewrites the store screenshots under `docs/store/`,
 and renders the store icon and promo tiles from their sources there (`store-art.spec.ts`);
-it is outside the gate, so PNG churn never fails `npm run check`.
+it is outside the gate, so PNG churn never fails `npm run check`. The key sweep
+(`tests/e2e/sweep.spec.ts`) runs each row of a case table (`tests/sweep/cases.ts`: keys, a
+start text and cursor) on every Field kind and compares the text, cursor and Mode with Neovim's
+(`tests/sweep/oracle.json`, which `npm run sweep:oracle` writes from `nvim -u NONE`, so neither
+the gate nor CI needs Neovim), or with the row's known difference (`tests/sweep/exceptions.ts`,
+each with its issue or reason). The gate runs the rows marked smoke; `npm run sweep` runs all of
+them beside the engine alone on a plain CodeMirror page (`tests/fixtures/codemirror.ts`), and
+`npm run sweep:table` prints each difference with whose it is.
 
 ## Accepted limitations
 
