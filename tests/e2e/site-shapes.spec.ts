@@ -264,9 +264,9 @@ test.describe("Notion page: blocks marked contenteditable inside one editable ro
     page,
   }) => {
     await burst(page, ["G", "A", "Enter", "f", "a", "s", "t", "Escape"]);
-    // Mostly the Enter is written, its break taken as Shift+Enter (#70); under
-    // load it is sometimes the person's own key, splitting the block. Both
-    // render the same lines.
+    // The Enter is the person's own key, which makes a new block below
+    // (#109); until then it was mostly written, its break taken as
+    // Shift+Enter inside the block (#70). Both render the same lines.
     const page_ = ["Add icon Add cover", "Scratch", "alpha beta gamma", "line one", "line two"];
     await expect.poll(() => lines(page, "#notion")).toEqual([...page_, "line three", "fast"]);
     await notRefused(page);

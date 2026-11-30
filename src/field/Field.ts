@@ -23,6 +23,13 @@ export interface Field {
   boxElement?(): HTMLElement;
   /** True for fields that cannot hold a newline (single-line inputs). */
   readonly singleLine: boolean;
+  /**
+   * True on a contenteditable Field nested in an editable root, one block of
+   * the page (a Notion block, #69): the page's own Enter in it makes a new
+   * block, another Field, where a line break written into it stays in the
+   * block (#109). Absent on Fields that are their editor's whole text.
+   */
+  readonly nested?: boolean;
   getValue(): string;
   /**
    * True once after a `getValue()` found that the page replaced the Field's
