@@ -3,12 +3,14 @@
 // a fresh profile, signed out. It never signs in and never presses a site's Run
 // or Submit. Run `npm run build` first, then
 //   npm run dogfood:monaco -- <leetcode|code-bite|neetcode> [--off] [--out <dir>]
-// With the setting on (the default) it walks the steps below on the site's own
-// starting code and, after each, compares the editor's whole text, read through
-// `monaco.editor.getEditors()`, with what Vim gives for the text before it.
-// `--off` leaves the setting off: no Status Line, `dd` typed as text. neetcode
-// has no `window.monaco`, so on or off VimText stands down there and the text
-// is read from the lines Monaco draws. `--out` keeps a video and a step log,
+// With the setting at its default, on (ADR 0011), which the run leaves
+// untouched so that it proves the default, it walks the steps below on the
+// site's own starting code and, after each, compares the editor's whole text,
+// read through `monaco.editor.getEditors()`, with what Vim gives for the text
+// before it. `--off` switches the setting off first: no Status Line, `dd`
+// typed as text. On neetcode, which keeps Monaco to itself, `window.monaco` is
+// there because VimText's page-world script has Monaco set it, setting on or
+// off (ADR 0011). `--out` keeps a video and a step log,
 // named for the site. Exit code 1 on a mismatch, a missing or unexpected Status
 // Line, or an error thrown from the extension.
 import { chromium } from "@playwright/test";
@@ -48,11 +50,25 @@ const SITES = {
         .click({ timeout: 5000 });
     },
   },
-  // No `window.monaco`: stood down. Headed, the page load was aborted in 2026-11.
+  // Bundles Monaco and keeps it to itself: `window.monaco` comes from VimText's
+  // page-world script (ADR 0011). Headed, the page load was aborted in 2026-11.
   neetcode: {
     url: "https://neetcode.io/problems/climbing-stairs/question",
     headless: true,
-    standsDown: true,
+    async pickLanguage(page) {
+      await page.locator("button.editor-language-btn").click();
+      await page
+        .locator(".dropdown-item")
+        .filter({ has: page.getByText("Java", { exact: true }) })
+        .click();
+    },
+    async reset(page) {
+      await page.locator('button[data-tooltip="Reset Code"]').click();
+      await page
+        .getByRole("button", { name: "Reset", exact: true })
+        .filter({ visible: true })
+        .click({ timeout: 5000 });
+    },
   },
 };
 
@@ -100,17 +116,8 @@ const MAIN = `(() => {
   const area = (e) => { const r = e.getDomNode().getBoundingClientRect(); return r.width * r.height; };
   return window.monaco.editor.getEditors().reduce((a, b) => (area(b) > area(a) ? b : a));
 })()`;
-const viaMonaco = !site.standsDown;
-/** The editor's whole text; on a site without `window.monaco`, the lines Monaco draws, which is all of a short file. */
-const text = () =>
-  viaMonaco
-    ? page.evaluate(`${MAIN}.getValue()`)
-    : page.evaluate(() =>
-        [...document.querySelectorAll(".monaco-editor .view-lines > .view-line")]
-          .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)
-          .map((l) => l.textContent.replace(/ /g, " "))
-          .join("\n"),
-      );
+/** The editor's whole text. */
+const text = () => page.evaluate(`${MAIN}.getValue()`);
 const language = () => page.evaluate(`${MAIN}.getModel().getLanguageId()`);
 const cursorStyle = () =>
   page.evaluate(
@@ -226,16 +233,15 @@ async function commands(base) {
 }
 
 try {
-  // The setting, through the extension's own storage, from its options page.
-  const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent("serviceworker"));
-  await page.goto(`chrome-extension://${new URL(worker.url()).host}/options/options.html`);
-  await page.evaluate(
-    (monaco) =>
-      chrome.storage.sync.set({ settings: { enabled: true, sites: {}, vimrc: "", plugins: {}, monaco } }),
-    settingOn,
-  );
+  // `--off` only: the setting, through the extension's own storage, from its options page.
+  // The default run writes nothing, so it runs on the setting's default.
+  if (!settingOn) {
+    const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent("serviceworker"));
+    await page.goto(`chrome-extension://${new URL(worker.url()).host}/options/options.html`);
+    await page.evaluate(() => chrome.storage.sync.set({ settings: { monacoField: false } }));
+  }
   out(
-    `=== ${run}: ${site.url}, the Monaco Field's setting ${settingOn ? "on" : "off"}, ${new Date().toISOString()}`,
+    `=== ${run}: ${site.url}, the Monaco Field's setting ${settingOn ? "at its default, untouched" : "switched off"}, ${new Date().toISOString()}`,
   );
 
   await page.goto(site.url, { waitUntil: "domcontentloaded", timeout: 60_000 });
@@ -251,15 +257,13 @@ try {
       );
     })()}`,
   );
-  if (hasMonaco === !!site.standsDown)
-    fail(
-      `window.monaco is ${hasMonaco ? "present" : "absent"}: this site's entry in the tool is out of date`,
-    );
+  if (!hasMonaco)
+    throw new Error("window.monaco is absent: VimText's page-world script did not reach Monaco");
 
   const base = await text();
   out(`starting text ${show(base)}`);
 
-  if (!settingOn || site.standsDown) {
+  if (!settingOn) {
     // As 0.4.3: no Session, so no Status Line, and the keys are the page's.
     await press(["Escape", "d", "d"]);
     const after = await text();
@@ -321,7 +325,7 @@ try {
 }
 out(`VimText errors: ${errors.length ? errors.join(" | ") : "none"}`);
 if (errors.length) failures++;
-const passed = settingOn && !site.standsDown ? "every step as Vim gives it" : "stood down, as 0.4.3";
+const passed = settingOn ? "every step as Vim gives it" : "stood down, as 0.4.3";
 out(failures ? `${run}: ${failures} finding(s)` : `${run}: ${passed}`);
 
 const video = outDir ? page.video() : null;
