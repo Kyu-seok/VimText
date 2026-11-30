@@ -47,12 +47,17 @@ export function setSitePolicy(settings: Settings, origin: string, policy: SitePo
   else settings.sites[origin] = policy;
 }
 
-function merge(stored: Partial<Settings> | undefined): Settings {
+/**
+ * Stored settings over the defaults. The `monaco` an install stored while the
+ * Monaco Field shipped off is dropped, so a save does not write it back.
+ */
+function merge(stored: (Partial<Settings> & { monaco?: unknown }) | undefined): Settings {
+  const { monaco: _, ...kept } = stored ?? {};
   return {
     ...DEFAULT_SETTINGS,
-    ...stored,
-    sites: { ...(stored?.sites ?? {}) },
-    plugins: { ...DEFAULT_SETTINGS.plugins, ...(stored?.plugins ?? {}) },
+    ...kept,
+    sites: { ...(kept.sites ?? {}) },
+    plugins: { ...DEFAULT_SETTINGS.plugins, ...(kept.plugins ?? {}) },
   };
 }
 
