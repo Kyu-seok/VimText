@@ -87,6 +87,25 @@ test.describe("the Monaco code editors checkbox", () => {
     await expect(page.getByLabel("Vim in Monaco code editors")).toBeChecked();
   });
 
+  test("the monaco an install stored while it shipped off is gone after a save", async ({ page }) => {
+    await page.goto(`chrome-extension://${extensionId}/options/options.html`);
+    await page.evaluate(() =>
+      chrome.storage.sync.set({
+        settings: {
+          enabled: true,
+          sites: {},
+          vimrc: "",
+          plugins: { surround: false, targets: false },
+          monaco: false,
+        },
+      }),
+    );
+    await page.reload();
+    await page.getByLabel("Vim in Monaco code editors").uncheck();
+    await expect.poll(async () => (await stored(page))?.monacoField).toBe(false);
+    expect(await stored(page)).not.toHaveProperty("monaco");
+  });
+
   test("switched off it is stored off and still off at the next open; switched on it is stored on", async ({
     page,
   }) => {
