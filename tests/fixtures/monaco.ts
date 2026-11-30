@@ -7,8 +7,11 @@
 // The page's query string picks the editor a spec needs:
 //   ?editContext=1  Monaco takes input through an EditContext (focus on
 //                   div.native-edit-context) instead of textarea.inputarea
-//   ?expose=0       `window.monaco` is not set, as on a site that bundles
-//                   Monaco privately (NeetCode)
+//   ?expose=0       the page does not set `window.monaco`, as a site that bundles
+//                   Monaco privately (NeetCode) does not; VimText's page-world
+//                   script has Monaco set it (ADR 0011)
+//   ?globalAPI=0    the page's MonacoEnvironment says `globalAPI: false`
+//                   (tests/fixtures/monaco-environment.ts)
 //   ?readOnly=1     the editor is read-only
 //   ?diff=1         a diff editor instead of a code editor
 //   ?eol=crlf       the model's line ends are \r\n
@@ -23,6 +26,8 @@
 //   #editor                the element the editor is created in
 //   window.pageKeys        the keys of the `keydown` events that reached the page (a listener on #editor)
 //   document.documentElement[data-monaco="ready"]  set once the editor exists
+// The page's MonacoEnvironment, before any of Monaco's modules evaluate.
+import "./monaco-environment";
 import * as monaco from "monaco-editor/esm/vs/editor/editor.api.js";
 // Every editor feature (suggestions, find, bracket closing), and one language for them to work on.
 import "monaco-editor/esm/vs/editor/edcore.main.js";
@@ -31,9 +36,6 @@ import { MONACO_TEXT, ONE_LINE_TEXT, SECOND_TEXT } from "./monaco-text";
 
 const params = new URLSearchParams(location.search);
 const on = (name: string) => params.get(name) === "1";
-
-// The editor's own worker, a file of its own beside this bundle.
-Object.assign(self, { MonacoEnvironment: { getWorker: () => new Worker("monaco.worker.js") } });
 
 const container = document.getElementById("editor")!;
 const pageKeys: string[] = [];

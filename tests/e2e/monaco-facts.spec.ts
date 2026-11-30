@@ -5,6 +5,7 @@ import {
   monacoHistory,
   monacoText,
   openMonaco,
+  setMonacoSetting,
   tallText,
   tokensReady,
   withEditor,
@@ -13,8 +14,13 @@ import {
 
 // The Monaco facts the Monaco Field rests on (docs/engine-seams.md, the
 // "Monaco: …" entries; CODING_STANDARDS rule 12), observed on the real package
-// with VimText standing down: the setting is off, so none of its code acts on
-// the editor. Each `describe` is named after its engine-seams entry.
+// with VimText standing down: the setting is switched off (it is on by default,
+// ADR 0011), so none of its code acts on the editor. Each `describe` is named
+// after its engine-seams entry.
+
+test.beforeEach(async ({ context }) => {
+  await setMonacoSetting(context, false);
+});
 
 /** Replaces the text from offset `from` to `to` with `text`, through the named API. */
 function edit(

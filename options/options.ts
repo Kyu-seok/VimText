@@ -73,7 +73,7 @@ function render(settings: Settings): void {
   renderVimrcErrors(checkVimrc(settings.vimrc));
   surround.checked = settings.plugins.surround;
   targets.checked = settings.plugins.targets;
-  monacoField.checked = settings.monaco;
+  monacoField.checked = settings.monacoField;
   renderSites(settings);
 }
 
@@ -104,7 +104,7 @@ monacoField.addEventListener(
   "change",
   () =>
     void updateSettings((s) => {
-      s.monaco = monacoField.checked;
+      s.monacoField = monacoField.checked;
     }),
 );
 

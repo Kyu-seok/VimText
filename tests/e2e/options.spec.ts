@@ -34,28 +34,25 @@ test("a saved vimrc with a bad line shows its error on the next open of the opti
   await expect(page.locator("#vimrc-errors li").first()).toContainText("Unknown option: suchoption");
 });
 
-// The Monaco Field's setting (ADR 0010; #113, Q7 and Q19): one checkbox, off
-// until the person switches it on.
+// The Monaco Field's setting (ADR 0010, ADR 0011): one checkbox, on until the
+// person switches it off, also for an install that stored it off while it
+// shipped off.
 
 test.describe("the Monaco code editors checkbox", () => {
   const stored = (page: import("@playwright/test").Page) =>
     page.evaluate(
-      async () => (await chrome.storage.sync.get("settings"))["settings"] as { monaco?: boolean },
+      async () => (await chrome.storage.sync.get("settings"))["settings"] as { monacoField?: boolean },
     );
 
-  test("is off for a fresh profile, marked experimental, with the note about the site's own Vim mode", async ({
-    page,
-  }) => {
+  test("is on for a fresh profile, with the note about the site's own Vim mode", async ({ page }) => {
     await page.goto(`chrome-extension://${extensionId}/options/options.html`);
-    const box = page.getByLabel("Vim in Monaco code editors");
-    await expect(box).not.toBeChecked();
-    await expect(page.locator("label", { has: box })).toContainText("experimental");
-    await expect(page.locator("#monaco-field-note")).toContainText("Turn off the site's own Vim mode");
+    await expect(page.getByLabel("Vim in Monaco code editors")).toBeChecked();
+    await expect(page.locator("#monaco-field-note")).toContainText("turn off the site's own Vim setting");
   });
 
-  test("is off for settings stored before it existed, and the other settings are kept", async ({ page }) => {
+  test("is on for settings stored before it existed, and the other settings are kept", async ({ page }) => {
     await page.goto(`chrome-extension://${extensionId}/options/options.html`);
-    // What 0.4.3 stored: no `monaco` key.
+    // What 0.4.3 stored: no key for it.
     await page.evaluate(() =>
       chrome.storage.sync.set({
         settings: {
@@ -69,19 +66,57 @@ test.describe("the Monaco code editors checkbox", () => {
     await page.reload();
     await expect(page.locator("#vimrc")).toHaveValue("nnoremap Y y$");
     await expect(page.locator("#plugin-surround")).toBeChecked();
-    await expect(page.getByLabel("Vim in Monaco code editors")).not.toBeChecked();
+    await expect(page.getByLabel("Vim in Monaco code editors")).toBeChecked();
   });
 
-  test("switched on it is stored and still on at the next open; switched off it is stored off", async ({
+  test("is on for an install that stored it off while it shipped off", async ({ page }) => {
+    await page.goto(`chrome-extension://${extensionId}/options/options.html`);
+    // What an install stored with the checkbox off, before 0.5 (ADR 0010).
+    await page.evaluate(() =>
+      chrome.storage.sync.set({
+        settings: {
+          enabled: true,
+          sites: {},
+          vimrc: "",
+          plugins: { surround: false, targets: false },
+          monaco: false,
+        },
+      }),
+    );
+    await page.reload();
+    await expect(page.getByLabel("Vim in Monaco code editors")).toBeChecked();
+  });
+
+  test("the monaco an install stored while it shipped off is gone after a save", async ({ page }) => {
+    await page.goto(`chrome-extension://${extensionId}/options/options.html`);
+    await page.evaluate(() =>
+      chrome.storage.sync.set({
+        settings: {
+          enabled: true,
+          sites: {},
+          vimrc: "",
+          plugins: { surround: false, targets: false },
+          monaco: false,
+        },
+      }),
+    );
+    await page.reload();
+    await page.getByLabel("Vim in Monaco code editors").uncheck();
+    await expect.poll(async () => (await stored(page))?.monacoField).toBe(false);
+    expect(await stored(page)).not.toHaveProperty("monaco");
+  });
+
+  test("switched off it is stored off and still off at the next open; switched on it is stored on", async ({
     page,
   }) => {
     await page.goto(`chrome-extension://${extensionId}/options/options.html`);
     const box = page.getByLabel("Vim in Monaco code editors");
-    await box.check();
-    await expect.poll(async () => (await stored(page))?.monaco).toBe(true);
-    await page.reload();
     await expect(box).toBeChecked();
     await box.uncheck();
-    await expect.poll(async () => (await stored(page))?.monaco).toBe(false);
+    await expect.poll(async () => (await stored(page))?.monacoField).toBe(false);
+    await page.reload();
+    await expect(box).not.toBeChecked();
+    await box.check();
+    await expect.poll(async () => (await stored(page))?.monacoField).toBe(true);
   });
 });

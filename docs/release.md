@@ -164,8 +164,10 @@ To tell a regression from an old gap, build `main` in a temporary worktree and r
 Added with the Monaco Field (#122, ADR 0010). The same blocker rule. Signed out is enough, and
 nothing is run or submitted: never press the site's Run or Submit.
 
-**Switch the setting on**: the options page, "Vim in Monaco code editors". Leave the site's own
-Vim mode off (LeetCode: Settings, Code Editor, Key binding; CodeBite: the editor's settings).
+**The setting at its default**: on (ADR 0011), in a fresh profile with nothing touched. Leave
+the site's own Vim setting off (LeetCode: Settings, Code Editor, Key binding; CodeBite: the
+editor's settings; NeetCode: the editor's settings): with both on,
+both act on every key, and the fix is to turn off the site's own Vim setting or this one.
 
 **On each site,** in the code editor, on the code the site starts with, with the console open.
 After each step the editor's whole text is what Vim gives for the text before it
@@ -190,8 +192,8 @@ After each step the editor's whole text is what Vim gives for the text before it
 12. `i`: the cursor is the site's own again, and Esc brings the block back.
 13. No console errors from VimText.
 
-**Then, with the setting switched off** (reload the tab): Esc shows no Status Line and `dd`
-types `dd` into the code, as 0.4.3.
+**Then, with the setting switched off** (the options page, "Vim in Monaco code editors"; reload
+the tab): Esc shows no Status Line and `dd` types `dd` into the code, as 0.4.3.
 
 **Which page, per site** (re-check when a site redesigns):
 
@@ -200,16 +202,20 @@ types `dd` into the code, as 0.4.3.
   then the Esc alone. The reset button is the arrow turning left above the editor.
 - **CodeBite**: any problem, e.g. `code-bite.com/problems/reverse-linked-list`. Monaco's
   EditContext input. The reset button (코드 초기화) asks to confirm.
-- **NeetCode**, with the setting on: `neetcode.io/problems/climbing-stairs/question` has no
-  `window.monaco`, so VimText stands down: no Status Line, `dd` typed as text.
+- **NeetCode**: `neetcode.io/problems/climbing-stairs/question`. Input through
+  `textarea.inputarea`. The site bundles Monaco and keeps it to itself: `window.monaco` is
+  there only because VimText's page-world script set Monaco's `globalAPI` option (ADR 0011),
+  so a console without VimText has none. The language picker is the button naming the
+  language above the editor; the reset button is "Reset Code" in the toolbar, and asks to
+  confirm.
 
 **No one at the browser**: `npm run build`, then
 `npm run dogfood:monaco -- <leetcode|code-bite|neetcode> [--off] [--out <dir>]`
-(`tools/dogfood-monaco.mjs`) walks steps 1 to 11, or the stand-down check with `--off` and on
-NeetCode, through the built extension in Playwright's Chromium with a fresh profile, compares
+(`tools/dogfood-monaco.mjs`) walks steps 1 to 11 with the setting at its default, which it
+leaves untouched, or the stand-down check with `--off`, through the built extension in Playwright's Chromium with a fresh profile, compares
 the whole text after each step and exits non-zero on a difference. `--out` keeps a video and
 the step log. LeetCode serves a Cloudflare challenge to headless Chromium, so the tool opens a
-window for it and for CodeBite; when a site redesigns, its picker and reset button are the
+window for it and for CodeBite, and NeetCode runs headless; when a site redesigns, its picker and reset button are the
 `SITES` entry at the top of the tool. Step 12 and a signed-in editor (its suggestions, the
 site's own Vim mode switched on by mistake) stay with a person.
 

@@ -90,3 +90,74 @@ test("setting on: focus on Monaco's input is the ask, and only then is window.mo
   // No Monaco behind the markup: not a Field.
   expect(await statusText(page)).toBe("");
 });
+
+// The one global the page-world script changes on every page (ADR 0011):
+// `window.MonacoEnvironment`, Monaco's own environment object, which Monaco
+// reads as its API module evaluates and puts its API on `window.monaco` when
+// `globalAPI` is true. What a page reads of it after its own script ran, on a
+// page with no Monaco, and that no script of the page throws. A function reads
+// as "function".
+test.describe("the page's MonacoEnvironment", () => {
+  const cases = [
+    { page: "sets none", script: "", reads: undefined },
+    {
+      page: "sets one only where none is set, with ||=",
+      script: "self.MonacoEnvironment ||= { getWorker() {} };",
+      reads: { getWorker: "function", globalAPI: true },
+    },
+    {
+      page: "sets one only where none is set, with if (!...)",
+      script: "if (!self.MonacoEnvironment) self.MonacoEnvironment = { getWorker() {} };",
+      reads: { getWorker: "function", globalAPI: true },
+    },
+    {
+      page: "assigns one without globalAPI",
+      script: "window.MonacoEnvironment = { baseUrl: 'x' };",
+      reads: { baseUrl: "x", globalAPI: true },
+    },
+    {
+      page: "declares one with var in a classic script",
+      script: "var MonacoEnvironment = { baseUrl: 'x' };",
+      reads: { baseUrl: "x", globalAPI: true },
+    },
+    {
+      page: "assigns one with globalAPI false",
+      script: "window.MonacoEnvironment = { baseUrl: 'x', globalAPI: false };",
+      reads: { baseUrl: "x", globalAPI: false },
+    },
+    {
+      page: "defines the property itself",
+      script:
+        "Object.defineProperty(window, 'MonacoEnvironment', { value: { baseUrl: 'x' }, writable: true, configurable: true });",
+      reads: { baseUrl: "x" },
+    },
+    {
+      page: "declares a let of that name at a script's top level",
+      script: "let MonacoEnvironment = { baseUrl: 'x' };",
+      reads: undefined,
+    },
+  ];
+  for (const { page: what, script, reads } of cases) {
+    test(`a page that ${what} reads ${JSON.stringify(reads)}`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.route("**/environment.html", (route) =>
+        route.fulfill({ contentType: "text/html", body: `<!doctype html><script>${script}</script>` }),
+      );
+      await page.goto("/environment.html");
+      await ready(page);
+      expect(
+        await page.evaluate(() => {
+          const environment = (window as { MonacoEnvironment?: unknown }).MonacoEnvironment;
+          if (environment === undefined) return undefined;
+          return JSON.parse(
+            JSON.stringify(environment, (_, value: unknown) =>
+              typeof value === "function" ? "function" : value,
+            ),
+          );
+        }),
+      ).toEqual(reads);
+      expect(errors).toEqual([]);
+    });
+  }
+});

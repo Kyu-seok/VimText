@@ -1,11 +1,13 @@
-// VimText's page-world script (ADR 0010): the one piece of VimText that runs
-// in the page's own JavaScript world, on every page. It is inert until
-// VimText's content script asks: its one listener is for VimText's own request
-// event, and it reads nothing, `window.monaco` included, before a request
-// arrives. It finds Monaco only through `window.monaco`, and answers with
-// offsets, text and one count only (src/field/monacoProtocol.ts). From its
-// first request for an editor it listens to that editor's flushes and language
-// changes, to count them.
+// VimText's page-world script (ADR 0010): the one piece of VimText that runs in
+// the page's own JavaScript world, on every page. It is inert until VimText's
+// content script asks: its one listener is for VimText's own request event, and
+// it reads nothing, `window.monaco` included, before a request arrives. The one
+// thing it changes before then is Monaco's environment global, so that a Monaco
+// the page keeps to itself puts itself on `window.monaco` (ADR 0011). It finds
+// Monaco only through `window.monaco`, and answers with offsets, text and one
+// count only (src/field/monacoProtocol.ts). From its first request for an
+// editor it listens to that editor's flushes and language changes, to count
+// them.
 import type * as Monaco from "monaco-editor";
 import {
   MONACO_ANSWER,
@@ -215,3 +217,30 @@ window.addEventListener(
   },
   true,
 );
+
+/**
+ * Monaco's ESM build puts its API on `window.monaco` itself when
+ * `MonacoEnvironment.globalAPI` is true as its API module evaluates (ADR 0011;
+ * docs/engine-seams.md, "Monaco: the globalAPI option"). A page that bundles
+ * Monaco and keeps it to itself (NeetCode) sets an environment without it. So
+ * an object the page sets as `window.MonacoEnvironment` gets `globalAPI: true`
+ * unless it says otherwise. Until the page sets one it reads `undefined`, so a
+ * page that sets its own only where none is set still does. Configurable, so a
+ * page that defines the property itself replaces this.
+ */
+let environment: unknown;
+Object.defineProperty(window, "MonacoEnvironment", {
+  configurable: true,
+  enumerable: true,
+  get: () => environment,
+  set(value: unknown) {
+    if (
+      typeof value === "object" &&
+      value !== null &&
+      (value as { globalAPI?: unknown }).globalAPI === undefined
+    ) {
+      Reflect.set(value, "globalAPI", true);
+    }
+    environment = value;
+  },
+});

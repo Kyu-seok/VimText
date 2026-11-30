@@ -118,9 +118,14 @@ test.describe("Monaco: the EditContext input", () => {
   });
 });
 
-// Observed with VimText standing down (the setting is off): the listener that
-// stops the keys is the test's own, in an isolated world of its own.
+// Observed with VimText standing down (the setting switched off; it is on by
+// default, ADR 0011): the listener that stops the keys is the test's own, in an
+// isolated world of its own.
 test.describe("Monaco: a stopped keydown", () => {
+  test.beforeEach(async ({ context }) => {
+    await setMonacoSetting(context, false);
+  });
+
   test("control, nothing stopped: Monaco's input is handed each key, and typing reaches it as input", async ({
     page,
   }) => {

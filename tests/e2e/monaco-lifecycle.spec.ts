@@ -395,7 +395,8 @@ test.describe("the Session's lifecycle on a Monaco Field, in each Mode", () => {
     ],
     [
       "the global switch off",
-      (context) => setSettings(context, { enabled: false, sites: {}, vimrc: "", plugins: {}, monaco: true }),
+      (context) =>
+        setSettings(context, { enabled: false, sites: {}, vimrc: "", plugins: {}, monacoField: true }),
     ],
   ];
 

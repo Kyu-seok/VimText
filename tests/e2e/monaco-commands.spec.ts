@@ -46,7 +46,7 @@ async function activate(
   context: BrowserContext,
   { offset = 0, vimrc = "", plugins = {} }: Opening = {},
 ): Promise<void> {
-  await setSettings(context, { enabled: true, sites: {}, vimrc, plugins, monaco: true });
+  await setSettings(context, { enabled: true, sites: {}, vimrc, plugins, monacoField: true });
   await openMonaco(page);
   await focusMonaco(page, offset);
   await page.keyboard.press("Escape");
