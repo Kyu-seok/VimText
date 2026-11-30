@@ -367,6 +367,29 @@ describe("the page's edits", () => {
     expect(field.getValue()).toBe("a {\n  x\n  y\n  x\n}");
   });
 
+  describe("on a host whose lines are \\n in one pre-wrap text node (#124)", () => {
+    it("o opens a line between two and keeps the line break after it", async () => {
+      const { field } = open("a {\n  y\n}");
+      current!.host.style.whiteSpace = "pre-wrap";
+      await keys("jo");
+      typeNatively("z");
+      await keydown("Escape");
+      // The engine's `o` keeps the line's indent, as on one <div> per line.
+      expect(field.getValue()).toBe("a {\n  y\n  z\n}");
+    });
+
+    it(". repeating a line put in by one input keeps the line break after it", async () => {
+      const { field } = open("a {\n  y\n}");
+      current!.host.style.whiteSpace = "pre-wrap";
+      await keys("A");
+      typeNatively("\n  x");
+      await keydown("Escape");
+      expect(field.getValue()).toBe("a {\n  x\n  y\n}");
+      await keys("j.");
+      expect(field.getValue()).toBe("a {\n  x\n  y\n  x\n}");
+    });
+  });
+
   it("an outside DOM change is picked up on the next key", async () => {
     const { host } = open();
     host.children[1]!.textContent = "changed";

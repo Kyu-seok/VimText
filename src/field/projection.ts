@@ -342,15 +342,18 @@ class Walker {
     return this.text.length > 0 || this.pieces.length > 0;
   }
 
-  /** Writes what content arriving now first needs: the held line break, or a block boundary's. */
+  /**
+   * Writes what content arriving now first needs: a block boundary's line
+   * break, then the held one. Both, when a break is first in its block: it
+   * renders an empty line below the line before the block (#124).
+   */
   private beforeContent(releaseBr = true): void {
+    if (this.breakPending && this.hasContent()) this.text += "\n";
     if (releaseBr && this.heldBreak) {
       const { kind, from, to } = this.heldBreak;
       this.heldBreak = null;
       if (kind === "text") this.pushText(from.node as Text, "\n", [from.offset, to.offset]);
       else this.push("node", "\n", from, to);
-    } else if (this.breakPending && this.hasContent()) {
-      this.text += "\n";
     }
     this.breakPending = false;
     this.markContent();
