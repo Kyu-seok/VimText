@@ -223,12 +223,12 @@ window.addEventListener(
  * `MonacoEnvironment.globalAPI` is true as its API module evaluates (ADR 0011;
  * docs/engine-seams.md, "Monaco: the globalAPI option"). A page that bundles
  * Monaco and keeps it to itself (NeetCode) sets an environment without it. So
- * `window.MonacoEnvironment` reads `{ globalAPI: true }` until the page sets
- * one, for a bundle that imports Monaco before the code that sets it runs, and
- * an object the page sets gets `globalAPI: true` unless it says otherwise.
- * Configurable, so a page that defines the property itself replaces this.
+ * an object the page sets as `window.MonacoEnvironment` gets `globalAPI: true`
+ * unless it says otherwise. Until the page sets one it reads `undefined`, so a
+ * page that sets its own only where none is set still does. Configurable, so a
+ * page that defines the property itself replaces this.
  */
-let environment: unknown = { globalAPI: true };
+let environment: unknown;
 Object.defineProperty(window, "MonacoEnvironment", {
   configurable: true,
   enumerable: true,
