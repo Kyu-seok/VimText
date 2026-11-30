@@ -56,19 +56,20 @@ Or load it unpacked from a clone: see [Develop](#develop).
   `Cmd`/`Ctrl+Enter`. When an editor refuses an edit, the editor's text stays
   and the Status Line says so. Password, number, date and file inputs never;
   canvas editors (Google Docs) are out of scope. A code editor that keeps its
-  own text (Monaco, as on LeetCode) is left alone unless you switch on the
-  setting below.
-- **Monaco code editors (experimental, off by default).** The options page has
-  a switch, "Vim in Monaco code editors": with it on, the code editor of sites
-  such as LeetCode and CodeBite is a Field like any other, with your vimrc,
+  own text (Monaco, as on LeetCode) is the Monaco Field below.
+- **Monaco code editors (on by default).** The code editor of sites such as
+  LeetCode, CodeBite and NeetCode is a Field like any other, with your vimrc,
   your Plugins, the Status Line and the Site Policy. In Insert the editor
   itself types, so its bracket closing, indenting and suggestions keep working;
-  one `Esc` closes a suggestion popup and goes to Normal. Turn off the site's
-  own Vim mode there: with both on, both act on every key. A Vim command acts
-  on the editor's primary cursor only, and no Vim key calls the editor's own
-  features (go to definition, folding, commenting). Where a site does not
-  expose Monaco to the page (NeetCode), and in read-only and diff editors,
-  VimText stays out, as it does with the switch off.
+  one `Esc` closes a suggestion popup and goes to Normal. Where the site has a
+  Vim setting of its own, turn off the site's own Vim setting, or turn off
+  "Vim in Monaco code editors" on the options page: with both on, both act on
+  every key. A Vim command acts on the editor's primary cursor only, and no
+  Vim key calls the editor's own features (go to definition, folding,
+  commenting). In read-only and diff editors, and where a site keeps Monaco
+  out of VimText's reach, VimText stays out, as it does with the switch off.
+  To reach a Monaco the site keeps to itself (NeetCode), VimText sets one
+  option of Monaco's on every page, `MonacoEnvironment.globalAPI` (ADR 0011).
 - **On contenteditable editors** VimText edits the text and leaves the
   formatting to the editor, which shows in a few places:
   - Yank and put carry plain text, never formatting. `Cmd+V` keeps the

@@ -14,15 +14,15 @@ contenteditable model in [docs/adr/0007](docs/adr/0007-contenteditable-is-plain-
 
 ## Scope
 
-| Surface                                                 | Status                                                                                                                                |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `<textarea>`                                            | first-class, M1                                                                                                                       |
-| `<input>` text/search/url/email/tel (Single-line Field) | first-class, M2                                                                                                                       |
-| contenteditable (Gmail, Slack, Notion, …)               | first-class, M4 (one Field per editing host, ADR 0007)                                                                                |
-| contenteditable inside a closed shadow root             | never (unreachable)                                                                                                                   |
-| password/number/date/color/file inputs                  | never                                                                                                                                 |
-| canvas editors (Google Docs)                            | impossible, out of scope                                                                                                              |
-| code editors with their own text model (Monaco)         | the Monaco Field behind its setting, off unless switched on (ADR 0010, #113); stood down where the page does not expose Monaco (#111) |
+| Surface                                                 | Status                                                                                                                              |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `<textarea>`                                            | first-class, M1                                                                                                                     |
+| `<input>` text/search/url/email/tel (Single-line Field) | first-class, M2                                                                                                                     |
+| contenteditable (Gmail, Slack, Notion, …)               | first-class, M4 (one Field per editing host, ADR 0007)                                                                              |
+| contenteditable inside a closed shadow root             | never (unreachable)                                                                                                                 |
+| password/number/date/color/file inputs                  | never                                                                                                                               |
+| canvas editors (Google Docs)                            | impossible, out of scope                                                                                                            |
+| code editors with their own text model (Monaco)         | the Monaco Field behind its setting, on unless switched off (ADR 0010, ADR 0011); stood down where Monaco stays out of reach (#111) |
 
 ## Architecture
 
@@ -427,7 +427,8 @@ it is outside the gate, so PNG churn never fails `npm run check`.
   any Field, or nothing. The view follows the Cursor on every move.
 - A site's own Vim mode (LeetCode, CodeBite and NeetCode each have one in their editor
   settings) is not detected: with it and the Monaco Field's setting both on, both act on
-  every key. Turn one of the two off; the options page says so beside the setting.
+  every key. Turn one of the two off; the options page says so beside the setting. The
+  setting is on by default (ADR 0011), so on such a site it is the person's to turn one off.
 - Visual block highlights only the primary range.
 - Engine deviation: a user mapping whose prefix is itself a bound key (e.g. `nnoremap <Space>x dd`
   while `<Space>` is `l`) never fires; the engine takes the full match at once instead of waiting
