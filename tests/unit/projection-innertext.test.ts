@@ -51,6 +51,15 @@ describe("projection matches innerText", () => {
     expect(matchesInnerText("<div>x<pre>a\tb</pre>y</div>")).toBe("x\na\tb\ny");
   });
 
+  it("a line break first in a block, with text after it, is an empty line of its own (#124)", () => {
+    // The first shape is what insertParagraph leaves at a pre-wrap line's end (chromium-facts, "innerText as the oracle").
+    const pre = (html: string) => `<div style="white-space:pre-wrap">${html}</div>`;
+    expect(matchesInnerText(pre("a {\n  y<div>\n}</div>"))).toBe("a {\n  y\n\n}");
+    expect(matchesInnerText(pre("<div>a</div><div>\n\nb</div>"))).toBe("a\n\n\nb");
+    expect(matchesInnerText(pre("<div>a</div>\nb"))).toBe("a\n\nb");
+    expect(matchesInnerText("<div>a</div><div><br>b</div>")).toBe("a\n\nb");
+  });
+
   it("table cells in a row are joined by a tab, rows are lines", () => {
     expect(matchesInnerText("<table><tr><td>a</td><td>b</td></tr><tr><td></td><td>d</td></tr></table>")).toBe(
       "a\tb\n\td",

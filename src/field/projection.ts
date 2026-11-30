@@ -175,7 +175,9 @@ function indexIn(node: Node): number {
  * trailing boundaries and the boundaries between nested blocks collapse to
  * one. A `<br>`, or a `\n` where breaks are preserved, is held (`heldBreak`)
  * until content follows it in its block: one that ends its block renders no
- * line (the block's placeholder) and is never a break. One alone on its line
+ * line (the block's placeholder) and is never a break. One first in its block
+ * with content after it gets both: the boundary's break, then its own (#124).
+ * One alone on its line
  * in front of a nested block renders an empty line (`one<div><br><div>two`,
  * #67), so a nested block opening keeps it as one.
  *
@@ -342,15 +344,18 @@ class Walker {
     return this.text.length > 0 || this.pieces.length > 0;
   }
 
-  /** Writes what content arriving now first needs: the held line break, or a block boundary's. */
+  /**
+   * Writes what content arriving now first needs: a block boundary's line
+   * break, then the held one. Both, when a break is first in its block: it
+   * renders an empty line below the line before the block (#124).
+   */
   private beforeContent(releaseBr = true): void {
+    if (this.breakPending && this.hasContent()) this.text += "\n";
     if (releaseBr && this.heldBreak) {
       const { kind, from, to } = this.heldBreak;
       this.heldBreak = null;
       if (kind === "text") this.pushText(from.node as Text, "\n", [from.offset, to.offset]);
       else this.push("node", "\n", from, to);
-    } else if (this.breakPending && this.hasContent()) {
-      this.text += "\n";
     }
     this.breakPending = false;
     this.markContent();
