@@ -49,7 +49,7 @@ export async function setMonacoSetting(
   on: boolean,
   rest: { sites?: Record<string, string>; vimrc?: string } = {},
 ): Promise<void> {
-  await setSettings(context, { enabled: true, sites: {}, vimrc: "", plugins: {}, ...rest, monaco: on });
+  await setSettings(context, { enabled: true, sites: {}, vimrc: "", plugins: {}, ...rest, monacoField: on });
 }
 
 /**

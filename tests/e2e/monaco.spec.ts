@@ -1,4 +1,4 @@
-import { test, expect, statusText, hostCount } from "./extension";
+import { test, expect, statusText, hostCount, setSettings } from "./extension";
 import {
   MONACO_TEXT,
   focusMonaco,
@@ -87,6 +87,31 @@ test.describe("with the setting on, Normal-mode commands edit the code", () => {
   });
 });
 
+// The setting is on unless the person switches it off, also on an install that
+// stored it off while the Monaco Field shipped off (ADR 0011).
+test.describe("the setting's default", () => {
+  async function expectField(page: import("@playwright/test").Page): Promise<void> {
+    await openMonaco(page);
+    await focusMonaco(page);
+    await page.keyboard.press("Escape");
+    await expect.poll(() => statusText(page)).toContain("NORMAL");
+    await page.keyboard.type("x");
+    expect(await monacoText(page)).toBe(MONACO_TEXT.slice(1));
+  }
+
+  test("a fresh profile: the editor is a Field", async ({ page }) => {
+    await expectField(page);
+  });
+
+  test("settings stored with the setting off while it shipped off: the editor is a Field", async ({
+    page,
+    context,
+  }) => {
+    await setSettings(context, { enabled: true, sites: {}, vimrc: "", plugins: {}, monaco: false });
+    await expectField(page);
+  });
+});
+
 test.describe("each Vim change is one step of Monaco's own undo stack", () => {
   test("two Vim changes are undone one at a time by Monaco's undo", async ({ page, context }) => {
     await activate(page, context);
@@ -128,11 +153,6 @@ test.describe("where the Monaco Field is refused, VimText stands down as 0.4.3 d
 
   test("setting off: no Status Line, and every key reaches the page", async ({ page, context }) => {
     await setMonacoSetting(context, false);
-    await openMonaco(page);
-    await expectStoodDown(page);
-  });
-
-  test("a fresh profile has the setting off", async ({ page }) => {
     await openMonaco(page);
     await expectStoodDown(page);
   });

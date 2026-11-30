@@ -118,7 +118,8 @@ test.describe("the page's cursor style is back when the Session hides or ends", 
     ["Site Policy off", (context) => setMonacoSetting(context, true, { sites: { [fixtureOrigin]: "off" } })],
     [
       "the global switch off",
-      (context) => setSettings(context, { enabled: false, sites: {}, vimrc: "", plugins: {}, monaco: true }),
+      (context) =>
+        setSettings(context, { enabled: false, sites: {}, vimrc: "", plugins: {}, monacoField: true }),
     ],
   ];
   for (const [name, end] of endings) {
