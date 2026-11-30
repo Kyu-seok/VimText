@@ -82,6 +82,12 @@ compose body mid-batch and the keys behind it ran Gmail's shortcuts on the inbox
 Start the console capture (`read_console_messages`) right after navigating: it records
 from its first call. Posting publicly is the user's call; ask before step 6.
 
+Keys go only to text the agent typed into the box itself, or to a throwaway profile signed
+out (Playwright's Chromium with a fresh profile, as `tools/dogfood-monaco.mjs` runs): the
+owner's signed-in sites hold their own work and save it as it changes. Read and keep the
+box's whole text before the first key. Repro of #111 sent `dd` into the owner's saved
+LeetCode and NeetCode solutions, which autosaved the damage and were rebuilt by hand.
+
 ### M4: contenteditable editors
 
 Added for 0.4.0 (#56). The same blocker rule; "traps the page" includes a key the site needs
