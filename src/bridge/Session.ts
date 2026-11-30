@@ -549,13 +549,16 @@ export class Session {
    * would land at the editor's stale selection (#64). A
    * character, Backspace and a multi-line Field's Enter are typed into the
    * mirror instead, as the Field's own typing would sync into it, and land
-   * with the merged render. Any other key stays the page's.
+   * with the merged render. Any other key stays the page's, and so does Enter
+   * in a nested Field while only the caret settles: there the page makes a
+   * new block, where the mirror's line break stays inside this one (#109).
    */
   private typeWhileWriting(e: KeyboardEvent): void {
     const plain = !e.ctrlKey && !e.metaKey && !e.altKey;
+    const typesBreak = !this.field.singleLine && (this.pendingWrite !== null || !this.field.nested);
     let insert: string;
     if (plain && e.key.length === 1) insert = e.key;
-    else if (plain && e.key === "Enter" && !this.field.singleLine) insert = "\n";
+    else if (plain && e.key === "Enter" && typesBreak) insert = "\n";
     else if (plain && e.key === "Backspace") insert = "";
     else return;
     e.preventDefault();

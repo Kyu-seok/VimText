@@ -169,6 +169,49 @@ describe("Slate puts a stale selection back over a cursor move", () => {
     await new Promise((r) => setTimeout(r, 50));
     expect(model()).toEqual(["the quick brown fox", "a heading", "first item", "second item", "Zlast line"]);
   });
+
+  /**
+   * Slate's Field is its editor's whole text, so its Enter is typed into the
+   * mirror while the caret settles, as a character is: typed natively it
+   * would land at `G`'s cursor and open the line above. A nested Field's
+   * Enter stays the page's (#109).
+   */
+  it("Enter typed right after A, before Slate has rendered the cursor it took late, opens a block below", async () => {
+    await open();
+    const { editor, host } = current!.slate;
+    await keys("G");
+    await new Promise<void>((resolve) => {
+      const onChange = editor.onChange;
+      editor.onChange = (...args: Parameters<typeof onChange>) => {
+        onChange(...args);
+        if (!editor.operations.every((op) => op.type === "set_selection")) return;
+        editor.onChange = onChange;
+        const press = (key: string) => {
+          const e = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+          current!.session!.handleKeydown(e);
+          return e;
+        };
+        press("A");
+        // Typed natively unless VimText took it: the browser's `beforeinput`.
+        if (!press("Enter").defaultPrevented) {
+          host.dispatchEvent(
+            new InputEvent("beforeinput", { inputType: "insertParagraph", bubbles: true, cancelable: true }),
+          );
+        }
+        resolve();
+      };
+    });
+    await current!.session!.settled();
+    await new Promise((r) => setTimeout(r, 250));
+    expect(model()).toEqual([
+      "the quick brown fox",
+      "a heading",
+      "first item",
+      "second item",
+      "last line",
+      "",
+    ]);
+  });
 });
 
 /**

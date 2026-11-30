@@ -650,6 +650,10 @@ export class ContentEditableField implements Field {
     return root;
   }
 
+  get nested(): boolean {
+    return this.focusTarget() !== this.element;
+  }
+
   hasFocus(): boolean {
     const target = this.focusTarget();
     if (!target.matches(":focus")) return false;
