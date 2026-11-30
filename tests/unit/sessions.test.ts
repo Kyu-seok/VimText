@@ -349,13 +349,13 @@ describe("The Monaco Field's setting switched off (#118)", () => {
     };
     window.addEventListener("vimtext:monaco:request", pageWorld, true);
     try {
-      port.arrive({ ...settingsFor(null), monaco: true });
+      port.arrive({ ...settingsFor(null), monacoField: true });
       await settle();
       input.focus();
       keydown(input, "Escape");
       expect(statusText()).toContain("NORMAL");
       expect(seen.filter((r) => r.op === "cursor")).toEqual([{ op: "cursor", block: true }]);
-      port.change({ ...settingsFor(null), monaco: false });
+      port.change({ ...settingsFor(null), monacoField: false });
       expect(hostCount()).toBe(0);
       expect(seen.at(-1)).toEqual({ op: "cursor", block: false });
       expect(keydown(input, "Escape").defaultPrevented).toBe(false); // the page's again
@@ -394,7 +394,7 @@ describe("A Monaco Field's element replaced by its editor, focus kept (#121)", (
   afterEach(() => window.removeEventListener("vimtext:monaco:request", pageWorld, true));
 
   it("from Normal, the new input is Activated at once in Normal and the old Session is gone", async () => {
-    port.arrive({ ...settingsFor(null), monaco: true });
+    port.arrive({ ...settingsFor(null), monacoField: true });
     await settle();
     const input = monacoInput();
     input.focus();
@@ -409,7 +409,7 @@ describe("A Monaco Field's element replaced by its editor, focus kept (#121)", (
   it.each([null, "normal"] as const)(
     "from Insert, the new input is left inert until Esc (Site Policy %s)",
     async (policy) => {
-      port.arrive({ ...settingsFor(policy), monaco: true });
+      port.arrive({ ...settingsFor(policy), monacoField: true });
       await settle();
       const input = monacoInput();
       input.focus();

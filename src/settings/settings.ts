@@ -10,10 +10,11 @@ export interface Settings {
   vimrc: string;
   plugins: { surround: boolean; targets: boolean };
   /**
-   * Monaco code editors are Fields (the Monaco Field; ADR 0010). Off unless
-   * switched on; settings stored before it existed read as off.
+   * Monaco code editors are Fields (the Monaco Field; ADR 0010). On unless
+   * switched off (ADR 0011). A key of its own: the `monaco` an install stored
+   * while the Monaco Field shipped off is not read, so that install reads on.
    */
-  monaco: boolean;
+  monacoField: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -21,7 +22,7 @@ export const DEFAULT_SETTINGS: Settings = {
   sites: {},
   vimrc: "",
   plugins: { surround: false, targets: false },
-  monaco: false,
+  monacoField: true,
 };
 
 export function policyFor(settings: Settings, origin: string): SitePolicy {

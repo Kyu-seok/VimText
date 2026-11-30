@@ -144,7 +144,7 @@ export class Sessions {
 
   /** `resolveField` under the settings as they stand: the one way this class asks what is a Field. */
   private resolve(target: EventTarget | null): ResolvedField | null {
-    return resolveField(target, { monaco: this.settings?.monaco ?? false });
+    return resolveField(target, { monaco: this.settings?.monacoField ?? false });
   }
 
   /**
