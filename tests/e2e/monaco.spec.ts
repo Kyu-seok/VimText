@@ -139,6 +139,26 @@ test.describe("each Vim change is one step of Monaco's own undo stack", () => {
   });
 });
 
+// A page that bundles Monaco and does not set `window.monaco` (NeetCode): the
+// page-world script has Monaco set it through Monaco's `globalAPI` option
+// (ADR 0011). The fixture sets its MonacoEnvironment, with no `globalAPI`,
+// before Monaco's modules evaluate, as NeetCode's bundle does.
+test.describe("a page that keeps Monaco to itself", () => {
+  test("Monaco sets window.monaco, and the editor is a Field", async ({ page, context }) => {
+    await setMonacoSetting(context, true);
+    await openMonaco(page, { expose: false });
+    expect(
+      await page.evaluate(() => typeof (window as { monaco?: { editor?: object } }).monaco?.editor),
+    ).toBe("object");
+    await focusMonaco(page);
+    await page.keyboard.press("Escape");
+    await expect.poll(() => statusText(page)).toContain("NORMAL");
+    await page.keyboard.type("dd");
+    expect(await monacoText(page)).toBe(WITHOUT_LINE_1);
+    expect(await pageKeys(page)).toEqual([]);
+  });
+});
+
 test.describe("where the Monaco Field is refused, VimText stands down as 0.4.3 does", () => {
   /** Esc, then `dd`, with the caret at the start: no Status Line, and Monaco types the keys. */
   async function expectStoodDown(page: import("@playwright/test").Page, editor = 0): Promise<void> {
@@ -157,9 +177,13 @@ test.describe("where the Monaco Field is refused, VimText stands down as 0.4.3 d
     await expectStoodDown(page);
   });
 
-  test("setting on, on a page without window.monaco: not a Field", async ({ page, context }) => {
+  test("setting on, on a page that keeps Monaco to itself and sets globalAPI false: not a Field", async ({
+    page,
+    context,
+  }) => {
     await setMonacoSetting(context, true);
-    await openMonaco(page, { expose: false });
+    await openMonaco(page, { expose: false, globalAPI: false });
+    expect(await page.evaluate(() => "monaco" in window)).toBe(false);
     await expectStoodDown(page);
   });
 

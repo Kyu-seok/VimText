@@ -26,8 +26,10 @@ export interface MonacoPage {
    * case is about one input kind.
    */
   editContext?: boolean;
-  /** False: the page keeps Monaco to itself, with no `window.monaco`. */
+  /** False: the page does not set `window.monaco` itself. */
   expose?: boolean;
+  /** False: the page's MonacoEnvironment says `globalAPI: false`. */
+  globalAPI?: boolean;
   readOnly?: boolean;
   /** A diff editor instead of a code editor. */
   diff?: boolean;
@@ -66,6 +68,7 @@ export async function openMonaco(page: Page, options: MonacoPage = {}): Promise<
   const query = new URLSearchParams();
   if (options.editContext ?? monacoInputKind() === "editContext") query.set("editContext", "1");
   if (options.expose === false) query.set("expose", "0");
+  if (options.globalAPI === false) query.set("globalAPI", "0");
   if (options.readOnly) query.set("readOnly", "1");
   if (options.diff) query.set("diff", "1");
   if (options.eol) query.set("eol", options.eol);
