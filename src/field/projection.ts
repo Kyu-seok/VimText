@@ -175,7 +175,9 @@ function indexIn(node: Node): number {
  * trailing boundaries and the boundaries between nested blocks collapse to
  * one. A `<br>`, or a `\n` where breaks are preserved, is held (`heldBreak`)
  * until content follows it in its block: one that ends its block renders no
- * line (the block's placeholder) and is never a break. One alone on its line
+ * line (the block's placeholder) and is never a break. One first in its block
+ * with content after it gets both: the boundary's break, then its own (#124).
+ * One alone on its line
  * in front of a nested block renders an empty line (`one<div><br><div>two`,
  * #67), so a nested block opening keeps it as one.
  *

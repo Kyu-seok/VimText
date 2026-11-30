@@ -211,6 +211,30 @@ describe("innerText as the oracle", () => {
   it("a break that ends its block reads as a trailing newline", () => {
     expect(host("<div>a<br></div>").innerText).toBe("a\n");
   });
+
+  it("insertParagraph at the end of a pre-wrap line in one text node moves the \\n after it into a new <div> (#124)", () => {
+    const el = host("a {\n  y\n}");
+    el.style.whiteSpace = "pre-wrap";
+    caretAt(el.firstChild!, 7);
+    document.execCommand("insertParagraph");
+    expect(el.innerHTML).toBe("a {\n  y<div>\n}</div>");
+  });
+
+  it("a break first in its block renders a line of its own below the block's boundary (#124)", () => {
+    const lines = (html: string, whiteSpace = "normal") => {
+      const el = host(html);
+      el.style.whiteSpace = whiteSpace;
+      el.style.minHeight = "0";
+      const style = getComputedStyle(el);
+      const count =
+        (el.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)) /
+        parseFloat(style.lineHeight);
+      el.remove();
+      return count;
+    };
+    expect(lines("a {\n  y<div>\n}</div>", "pre-wrap")).toBe(4);
+    expect(lines("<div>a</div><div><br>b</div>")).toBe(3);
+  });
 });
 
 describe("Zero-width no-break space", () => {
