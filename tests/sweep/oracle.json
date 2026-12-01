@@ -1,6 +1,6 @@
 {
   "nvim": "NVIM v0.10.0",
-  "set": "set startofline nrformats=bin,octal,hex shiftwidth=2 expandtab",
+  "set": "set startofline nrformats=bin,octal,hex formatoptions=tcq shiftwidth=2 expandtab autoindent backspace=indent,eol,start nojoinspaces",
   "cases": {
     "Normal: h on prose 0:4": {
       "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],

@@ -79,7 +79,7 @@ const WHY = {
   nativeEnter: {
     owner: "design",
     reason:
-      "Insert typing is the Field's own (DESIGN.md \"Ownership of text, by Mode\"): a textarea's or contenteditable's Enter has no autoindent",
+      "Insert typing is the Field's own (DESIGN.md \"Ownership of text, by Mode\"): a textarea's or contenteditable's Enter keeps no indent, where the oracle's autoindent, the engine's for o and O, keeps it",
   },
   arrowRace: {
     owner: "VimText",
