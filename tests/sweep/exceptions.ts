@@ -17,7 +17,7 @@ export type SweepKind = "textarea" | "input" | "contenteditable" | "monaco" | "m
  * the Field or the browser takes before VimText sees it, or a decision in
  * DESIGN.md.
  */
-export type Owner = "engine" | "VimText" | "page" | "design";
+type Owner = "engine" | "VimText" | "page" | "design";
 
 export interface Verdict {
   owner: Owner;
