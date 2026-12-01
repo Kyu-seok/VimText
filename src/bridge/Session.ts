@@ -679,12 +679,7 @@ export class Session {
       // Typing ends at the Field's caret, which tells where among the same
       // characters it went: the engine repeats that text with `.`.
       const { start, endOld, endNew } = insert ? diffTextAtCaret(doc, text, sel.head) : diffText(doc, text);
-      const changes = view.state.changes({ from: start, to: endOld, insert: text.slice(start, endNew) });
-      const newDoc = changes.apply(view.state.doc);
-      // The Field's caret is where the cursor goes, unless the engine's own
-      // focus left it there: then the cursor stays on its character (#88).
-      const kept = this.focusingForEngine;
-      const head = kept ? changes.mapPos(view.state.selection.main.head) : Math.min(sel.head, text.length);
+      const inserted = text.slice(start, endNew);
       let userEvent = provoked ? "input.type.compose" : "input.type";
       if (insert) {
         // A provoked rewrite joins the engine change that provoked it (a Ctrl-r
@@ -693,22 +688,26 @@ export class Session {
         userEvent = opensStep ? "input.type.compose.start" : "input.type.compose";
         this.firstInsertSync = false;
       }
-      const block = insert
-        ? this.atEveryCursor(start, endOld, text.slice(start, endNew), endNew - sel.head)
-        : null;
+      const block = insert ? this.atEveryCursor(start, endOld, inserted, endNew - sel.head) : null;
       if (block) {
         view.dispatch({ ...block, userEvent });
         this.scheduleRender();
-      } else
+      } else {
+        const changes = view.state.changes({ from: start, to: endOld, insert: inserted });
+        // The Field's caret is where the cursor goes, unless the engine's own
+        // focus left it there: then the cursor stays on its character (#88).
+        const kept = this.focusingForEngine;
+        const head = kept ? changes.mapPos(view.state.selection.main.head) : Math.min(sel.head, text.length);
         view.dispatch({
           changes,
           // A Visual selection kept through that focus maps through the change by itself.
           selection:
             kept && this.mirror.vim.visualMode
               ? undefined
-              : EditorSelection.cursor(insert ? head : clipToLine(newDoc, head)),
+              : EditorSelection.cursor(insert ? head : clipToLine(changes.apply(view.state.doc), head)),
           userEvent,
         });
+      }
     }
     if (changed || replaced) {
       if (replaced) this.mirror.forgetPast();
