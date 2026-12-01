@@ -346,14 +346,28 @@ async function runRow(page: Page, extension: Page, kind: FieldKind, c: SweepCase
     return { ...result, ...(mode ? { mode } : {}), ...(errors.length ? { errors: [...errors] } : {}) };
   };
   let got = await read();
-  // Read again until the result holds for 150 ms, then wait up to a second for it to become one that passes.
-  for (let again = got; kind.settles; got = again) {
+  // A write that lands after the key: read again until the result holds for 150 ms, for at most 3 s.
+  for (let reads = 0; kind.settles; reads++) {
+    if (reads === 20) {
+      got = { ...got, errors: [...(got.errors ?? []), "the result was still changing 3 s after the keys"] };
+      break;
+    }
     await page.waitForTimeout(150);
-    again = await read();
+    const again = await read();
     if (same(again, got)) break;
+    got = again;
   }
-  for (const deadline = Date.now() + 1000; !passes(got) && Date.now() < deadline;) {
+  // Then up to a second for it to become one that passes. A read that passes only here must hold
+  // 150 ms more, as the first one did, so a change after it fails the row. A change later than 150
+  // ms after the last one passes unseen: a VimText write settles a task or a frame after the key
+  // (ADR 0008, ADR 0010), well inside it, and a longer hold on every row would double the run.
+  let late = false;
+  for (const deadline = Date.now() + 1000; !passes(got) && Date.now() < deadline; late = true) {
     await page.waitForTimeout(25);
+    got = await read();
+  }
+  if (late && passes(got)) {
+    await page.waitForTimeout(150);
     got = await read();
   }
   page.off("pageerror", onError);
