@@ -580,20 +580,23 @@ export class Session {
    * typing to fill at once, and the Field has one caret, the first line's. A
    * change the Field made there (`from`..`to` becomes `insert`) goes in at
    * every cursor, as CodeMirror's own typing puts it, and the render writes
-   * the other lines into the Field. Null when the mirror holds one cursor, or
-   * the change is not at the first line's, or breaks a line: Vim repeats no
-   * block Insert that holds a line break.
+   * the other lines into the Field. Each cursor stands where the Field's caret
+   * does in its copy, `back` characters before the insert's end (Monaco closes
+   * a bracket after its caret). Null when the mirror holds one cursor, or the
+   * change is not at the first line's, or breaks a line: Vim repeats no block
+   * Insert that holds a line break.
    */
-  private atEveryCursor(from: number, to: number, insert: string): TransactionSpec | null {
+  private atEveryCursor(from: number, to: number, insert: string, back = 0): TransactionSpec | null {
     const state = this.mirror.view.state;
     const main = state.selection.main;
     if (state.selection.ranges.length < 2 || !main.empty || from > main.head || to < main.head) return null;
     if (insert.includes("\n")) return null;
+    const caret = insert.length - Math.min(insert.length, Math.max(0, back));
     return state.changeByRange((range) => {
       const line = state.doc.lineAt(range.head);
       const at = Math.max(line.from, range.head - (main.head - from));
       const end = Math.min(line.to, range.head + (to - main.head));
-      return { changes: { from: at, to: end, insert }, range: EditorSelection.cursor(at + insert.length) };
+      return { changes: { from: at, to: end, insert }, range: EditorSelection.cursor(at + caret) };
     });
   }
 
@@ -690,7 +693,9 @@ export class Session {
         userEvent = opensStep ? "input.type.compose.start" : "input.type.compose";
         this.firstInsertSync = false;
       }
-      const block = insert ? this.atEveryCursor(start, endOld, text.slice(start, endNew)) : null;
+      const block = insert
+        ? this.atEveryCursor(start, endOld, text.slice(start, endNew), endNew - sel.head)
+        : null;
       if (block) {
         view.dispatch({ ...block, userEvent });
         this.scheduleRender();
