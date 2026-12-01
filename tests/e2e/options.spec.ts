@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { test, expect, extensionId, openOptions, ready, slowStorageReads } from "./extension";
+import { test, expect, extensionId, openOptions, ready, setSettings, slowStorageReads } from "./extension";
 
 const optionsUrl = `chrome-extension://${extensionId}/options/options.html`;
 
@@ -151,5 +151,39 @@ test.describe("before the options page has read the settings", () => {
     await page.locator("#save-vimrc").click();
     await expect(page.locator("#vimrc-status")).toContainText("Saved");
     expect((await stored(page))?.vimrc).toBe("nnoremap Y y$");
+  });
+});
+
+// A failed first read must not lock the person out of the setting they need to
+// fix (#150): the controls take input and the page says the read failed.
+test.describe("when the options page cannot render the stored settings", () => {
+  test("a rejected read leaves the controls enabled and shows that the settings could not be read", async ({
+    page,
+    context,
+  }) => {
+    await context.addInitScript(() => {
+      const sync = globalThis.chrome?.storage?.sync;
+      if (sync) Object.assign(sync, { get: () => Promise.reject(new Error("storage unavailable")) });
+    });
+    await page.goto(optionsUrl);
+    await expect(page.locator("#vimrc")).toBeEnabled();
+    await expect(page.locator("#plugin-surround")).toBeEnabled();
+    await expect(page.locator("#load-error")).toContainText("The settings could not be read");
+  });
+
+  test("a stored vimrc that is not text leaves the controls enabled and shows that the settings could not be read", async ({
+    page,
+    context,
+  }) => {
+    await setSettings(context, {
+      enabled: true,
+      sites: {},
+      vimrc: 42,
+      plugins: { surround: false, targets: false },
+    });
+    await page.goto(optionsUrl);
+    await expect(page.locator("#vimrc")).toBeEnabled();
+    await expect(page.locator("#plugin-surround")).toBeEnabled();
+    await expect(page.locator("#load-error")).toContainText("The settings could not be read");
   });
 });
