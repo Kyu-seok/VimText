@@ -9,6 +9,7 @@ const dist = resolve("dist");
 
 import { fixtureOrigin } from "./fixture-port";
 import { decodePng } from "../png";
+import type { Settings } from "../../src/settings/settings";
 
 export { fixtureOrigin };
 
@@ -74,7 +75,8 @@ export async function setSettings(context: BrowserContext, settings: object): Pr
 
 /**
  * Resolves once the content script has run in `where` (a page or a frame) and
- * its settings have arrived: it marks its document for each, so no spec
+ * its settings have arrived (the options page marks the same once it shows
+ * them, see `openOptions`): it marks its document for each, so no spec
  * guesses how long `document_idle` and the storage read take. Before the
  * settings arrive an Esc is only remembered and the keys typed after it are
  * the page's, which a spec that types right after Esc read as a flake (#79:
@@ -116,12 +118,35 @@ export async function slowStorageReads(context: BrowserContext): Promise<void> {
   });
 }
 
-/** Toggles a Plugin in the options page; it applies at the next Activation, the rule the vimrc follows. */
-export async function setPlugin(page: Page, plugin: "surround" | "targets", on: boolean): Promise<void> {
+/**
+ * Opens the options page once it shows the stored settings and takes input: it
+ * marks its document as the content script does. A read before then sees the
+ * markup's defaults, so a `not.toBeChecked()` would pass on any setting (#150).
+ */
+export async function openOptions(page: Page): Promise<void> {
   await page.goto(`chrome-extension://${extensionId}/options/options.html`);
-  const toggle = page.locator(`#plugin-${plugin}`);
-  await toggle.setChecked(on);
-  await base.expect(toggle).toBeChecked({ checked: on });
+  await ready(page);
+}
+
+/**
+ * Toggles a Plugin in the options page and waits until it is stored; it applies at the next
+ * Activation, the rule the vimrc follows. The checkbox ticks before the write lands, and a
+ * page left then may never write it: the keys typed next met the Plugin off (#150).
+ */
+export async function setPlugin(page: Page, plugin: "surround" | "targets", on: boolean): Promise<void> {
+  await openOptions(page);
+  await page.locator(`#plugin-${plugin}`).setChecked(on);
+  await base.expect
+    .poll(() =>
+      page.evaluate(
+        async (name) =>
+          ((await chrome.storage.sync.get("settings"))["settings"] as Settings | undefined)?.plugins?.[
+            name
+          ] ?? false,
+        plugin,
+      ),
+    )
+    .toBe(on);
 }
 
 /** Opens the textarea fixture with VimText Activated on `#ta`, the caret at its start. */

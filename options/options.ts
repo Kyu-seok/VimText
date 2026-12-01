@@ -16,6 +16,7 @@ const surround = document.getElementById("plugin-surround") as HTMLInputElement;
 const targets = document.getElementById("plugin-targets") as HTMLInputElement;
 const monacoField = document.getElementById("monaco-field") as HTMLInputElement;
 const sitesBody = document.querySelector("#sites tbody") as HTMLTableSectionElement;
+const controls = document.getElementById("settings") as HTMLFieldSetElement;
 
 function renderSites(settings: Settings): void {
   sitesBody.textContent = "";
@@ -108,5 +109,10 @@ monacoField.addEventListener(
     }),
 );
 
-void loadSettings().then(render);
+void loadSettings().then((settings) => {
+  render(settings);
+  // Shown the stored settings, the controls take input; tests wait for the mark (#150).
+  controls.disabled = false;
+  document.documentElement.setAttribute("data-vimtext", "ready");
+});
 watchSettings(render);

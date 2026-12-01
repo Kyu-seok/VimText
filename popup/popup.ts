@@ -44,7 +44,6 @@ async function init(): Promise<void> {
   const origin = status?.origin ?? null;
   if (!origin) {
     originEl.textContent = "VimText is not running on this page.";
-    policy.disabled = true;
   } else {
     originEl.textContent = origin;
     modeEl.textContent = status?.mode ? modeLabel(status.mode) : "No Field activated";
@@ -62,6 +61,9 @@ async function init(): Promise<void> {
     const value = policy.value as SitePolicy;
     void updateSettings((s) => setSitePolicy(s, origin, value));
   });
+  // Disabled in popup.html until here: a change made before would not be stored (#150).
+  enabled.disabled = false;
+  policy.disabled = !origin;
   optionsLink.addEventListener("click", (e) => {
     e.preventDefault();
     void chrome.runtime.openOptionsPage();
