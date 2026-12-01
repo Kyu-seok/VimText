@@ -28,7 +28,8 @@ import { statusText } from "./dom";
  * Coverage (CODING_STANDARDS rule 5): Normal and Visual on a contenteditable
  * host in the document, Normal on a textarea and an input. Insert typing while
  * a write settles (`Session.typeWhileWriting`) on a multi-line host, a
- * Single-line host and a host in an open shadow root. Replace writes through
+ * Single-line host and a host in an open shadow root, a blockwise Insert's on
+ * the first and the last. Replace writes through
  * the same render, and its suite runs on this path too.
  */
 
@@ -131,6 +132,35 @@ describe("Keys pressed while a write is pending", () => {
     await session.settled();
     expect(blockTexts(host)).toEqual(["abc", "to", "y", "econd"]);
     expect(session.mode).toBe("normal");
+  });
+
+  // A blockwise Insert (docs/engine-seams.md "Blockwise Insert"): `x`'s write is pending while it is typed.
+  it("a blockwise Insert typed meanwhile goes in on every line of the block, and u takes it back in one step", async () => {
+    const { host, session } = open("<p>abcdef</p><p>second</p>");
+    keys("x");
+    keydown("v", { ctrlKey: true });
+    keys("jIzy");
+    keydown("Backspace");
+    keys("z");
+    keydown("Escape");
+    await session.settled();
+    expect(blockTexts(host)).toEqual(["zzbcdef", "zzsecond"]);
+    expect(session.mode).toBe("normal");
+    await settledKeys("u");
+    expect(blockTexts(host)).toEqual(["bcdef", "second"]);
+  });
+
+  it("on a host in an open shadow root, a blockwise Insert typed meanwhile goes in on every line of the block", async () => {
+    const component = document.createElement("div");
+    document.body.appendChild(component);
+    const root = component.attachShadow({ mode: "open" });
+    const { host, session } = open("<p>abcdef</p><p>second</p>", { parent: root });
+    keys("x");
+    keydown("v", { ctrlKey: true });
+    keys("jIzz");
+    keydown("Escape");
+    await session.settled();
+    expect(blockTexts(host)).toEqual(["zzbcdef", "zzsecond"]);
   });
 
   it("an Atom past the end of the text those keys shortened does not break the page's next rewrite", async () => {

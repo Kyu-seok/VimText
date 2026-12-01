@@ -478,6 +478,7 @@ rows(
   "<C-v>jC!<Esc>",
   "<C-v>jlx.",
   "<C-v>jIab<Esc>j.",
+  "!<C-v>jIab<Esc>u",
   "<C-v>jls!<Esc>",
   "<C-v>jlv<Esc>",
   "<C-v>jlV<Esc>",

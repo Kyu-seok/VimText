@@ -4038,6 +4038,15 @@
         "cursor": [1, 4]
       }
     },
+    "Visual block: <C-v>jIab<Esc>u on prose 0:4": {
+      "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+      "cursor": [0, 4],
+      "keys": "<C-v>jIab<Esc>u",
+      "result": {
+        "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
+        "cursor": [0, 4]
+      }
+    },
     "Visual block: <C-v>jls!<Esc> on prose 0:4": {
       "text": ["the quick brown fox", "jumps over the lazy dog", "third line here"],
       "cursor": [0, 4],
