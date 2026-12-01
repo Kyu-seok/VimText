@@ -121,7 +121,8 @@ void loadSettings()
     document.documentElement.setAttribute("data-vimtext", "ready");
   })
   .catch((e: unknown) => {
-    loadError.textContent = `The settings could not be read: ${String(e)}`;
+    console.error(e);
+    loadError.textContent = "The stored settings could not be shown. Saving a setting here replaces them.";
     loadError.hidden = false;
   })
   .finally(() => {

@@ -106,9 +106,12 @@ export function focusedId(page: Page): Promise<string | null> {
  * the test calls `releaseStorageReads` on that page, as a loaded machine delays
  * them (#150): a person can then act on the options page or the popup before its
  * first read of the settings lands. Held by the test, not for a fixed time, so a
- * stalled runner cannot let the read land before the test looks. Reads after the
- * release, the test's own `storedSettings` among them, pass straight through.
- * The content script's own reads are untouched: it runs in another world.
+ * stalled runner cannot let the read land before the test looks. Every read
+ * before the release waits for it, the test's own `storedSettings` included, so
+ * one made before `releaseStorageReads` waits until the test times out. Reads
+ * after it pass straight through. The hold starts again in each new document:
+ * after a reload or a navigation the page needs another release. The content
+ * script's own reads are untouched: it runs in another world.
  */
 export async function holdStorageReads(context: BrowserContext): Promise<void> {
   await context.addInitScript(() => {

@@ -1,4 +1,10 @@
-import { loadSettings, setSitePolicy, updateSettings, type SitePolicy } from "../src/settings/settings";
+import {
+  DEFAULT_SETTINGS,
+  loadSettings,
+  setSitePolicy,
+  updateSettings,
+  type SitePolicy,
+} from "../src/settings/settings";
 import { isMode, modeLabel, type Mode } from "../src/engine/mode";
 
 const enabled = document.getElementById("enabled") as HTMLInputElement;
@@ -40,10 +46,14 @@ async function currentStatus(): Promise<Status | null> {
 
 async function init(): Promise<void> {
   // Disabled in popup.html until the read lands: a change made before would not be stored (#150).
-  // Enabled even when the read fails, so it locks no one out.
-  const settings = await loadSettings().catch(() => null);
-  if (settings) enabled.checked = settings.enabled;
-  else loadError.hidden = false;
+  // Enabled even when the read fails, so it locks no one out, and then ticked as VimText
+  // most likely is, so a click turns it off.
+  const settings = await loadSettings().catch((e: unknown) => {
+    console.error(e);
+    return null;
+  });
+  enabled.checked = (settings ?? DEFAULT_SETTINGS).enabled;
+  loadError.hidden = settings !== null;
   enabled.disabled = false;
   enabled.addEventListener(
     "change",
