@@ -189,7 +189,9 @@ test.describe("when the options page cannot render the stored settings", () => {
     await page.goto(optionsUrl);
     await expect(page.locator("#vimrc")).toBeEnabled();
     await expect(page.locator("#plugin-surround")).toBeEnabled();
-    await expect(page.locator("#load-error")).toContainText("The settings could not be read");
+    await expect(page.locator("#load-error")).toHaveText(
+      "The stored settings could not be shown. Saving a setting here replaces them.",
+    );
     await page.locator("#vimrc").fill("nnoremap Y y$");
     await page.locator("#save-vimrc").click();
     await expect(page.locator("#vimrc-status")).toContainText("Saved");
@@ -209,6 +211,8 @@ test.describe("when the options page cannot render the stored settings", () => {
     await page.goto(optionsUrl);
     await expect(page.locator("#vimrc")).toBeEnabled();
     await expect(page.locator("#plugin-surround")).toBeEnabled();
-    await expect(page.locator("#load-error")).toContainText("The settings could not be read");
+    await expect(page.locator("#load-error")).toHaveText(
+      "The stored settings could not be shown. Saving a setting here replaces them.",
+    );
   });
 });
