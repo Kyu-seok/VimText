@@ -180,6 +180,24 @@ test.describe("what Monaco wrote in Insert is the Field's own typing", () => {
     expect(await monacoText(page)).toBe(MONACO_TEXT.replace("{", "{ foo()"));
     await expect.poll(() => statusText(page)).toContain("INSERT");
   });
+
+  test("a blockwise Insert goes in on every line, and Esc leaves the Cursor on the character typed last, before the bracket Monaco closed", async ({
+    page,
+    context,
+  }) => {
+    await activate(page, context, LINE_1_END);
+    await page.keyboard.press("Control+v");
+    await page.keyboard.type("j$");
+    await insertWith(page, "A");
+    await page.keyboard.type(" foo(bar");
+    // Monaco typed on the first line alone, and closed the bracket after its caret.
+    expect(await monacoText(page)).toBe(MONACO_TEXT.replace("{", "{ foo(bar)"));
+    await escToNormal(page);
+    const typed = MONACO_TEXT.replace("{", "{ foo(bar)").replace("b;", "b; foo(bar)");
+    expect(await monacoText(page)).toBe(typed);
+    const r = typed.indexOf("r)");
+    expect(await monacoSelections(page)).toEqual([{ anchor: r, head: r }]);
+  });
 });
 
 test.describe("a suggestion popup", () => {
