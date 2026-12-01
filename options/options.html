@@ -59,15 +59,17 @@
         font: inherit;
       }
       fieldset {
-        border: 0;
-        margin: 0;
-        padding: 0;
-        min-width: 0;
+        /* No box of its own: the margins around it collapse as they would without it. */
+        display: contents;
+      }
+      .load-error {
+        color: #b3261e;
       }
     </style>
   </head>
   <body>
     <h1>VimText options</h1>
+    <p id="load-error" class="load-error" role="alert" hidden></p>
 
     <fieldset id="settings" disabled>
       <h2>vimrc</h2>

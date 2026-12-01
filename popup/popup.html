@@ -41,6 +41,11 @@
         color: #444;
         margin: 4px 0;
       }
+      .load-error {
+        color: #b3261e;
+        font-size: 12px;
+        margin: 4px 0;
+      }
       a {
         color: #0b57d0;
         font-size: 12px;
@@ -50,6 +55,7 @@
   <body>
     <h1>VimText</h1>
     <label><input type="checkbox" id="enabled" disabled /> Enabled everywhere</label>
+    <div class="load-error" id="load-error" hidden>The settings could not be read.</div>
     <div class="origin" id="origin"></div>
     <div class="mode" id="mode"></div>
     <label

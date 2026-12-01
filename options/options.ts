@@ -16,7 +16,8 @@ const surround = document.getElementById("plugin-surround") as HTMLInputElement;
 const targets = document.getElementById("plugin-targets") as HTMLInputElement;
 const monacoField = document.getElementById("monaco-field") as HTMLInputElement;
 const sitesBody = document.querySelector("#sites tbody") as HTMLTableSectionElement;
-const controls = document.getElementById("settings") as HTMLFieldSetElement;
+const settingsFieldset = document.getElementById("settings") as HTMLFieldSetElement;
+const loadError = document.getElementById("load-error")!;
 
 function renderSites(settings: Settings): void {
   sitesBody.textContent = "";
@@ -109,10 +110,19 @@ monacoField.addEventListener(
     }),
 );
 
-void loadSettings().then((settings) => {
-  render(settings);
-  // Shown the stored settings, the controls take input; tests wait for the mark (#150).
-  controls.disabled = false;
-  document.documentElement.setAttribute("data-vimtext", "ready");
-});
+// Disabled in options.html until the first render, so what is entered before it is not
+// overwritten (#150); enabled whatever that render does, so a failed one locks no one out.
+void loadSettings()
+  .then((settings) => {
+    render(settings);
+    // Shown the stored settings, the controls take input; tests wait for the mark (#150).
+    document.documentElement.setAttribute("data-vimtext", "ready");
+  })
+  .catch((e: unknown) => {
+    loadError.textContent = `The settings could not be read: ${String(e)}`;
+    loadError.hidden = false;
+  })
+  .finally(() => {
+    settingsFieldset.disabled = false;
+  });
 watchSettings(render);

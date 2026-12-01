@@ -6,6 +6,7 @@ const policy = document.getElementById("policy") as HTMLSelectElement;
 const originEl = document.getElementById("origin")!;
 const modeEl = document.getElementById("mode")!;
 const optionsLink = document.getElementById("options")!;
+const loadError = document.getElementById("load-error")!;
 
 interface Status {
   origin: string;
@@ -38,17 +39,12 @@ async function currentStatus(): Promise<Status | null> {
 }
 
 async function init(): Promise<void> {
-  const settings = await loadSettings();
-  enabled.checked = settings.enabled;
-  const status = await currentStatus();
-  const origin = status?.origin ?? null;
-  if (!origin) {
-    originEl.textContent = "VimText is not running on this page.";
-  } else {
-    originEl.textContent = origin;
-    modeEl.textContent = status?.mode ? modeLabel(status.mode) : "No Field activated";
-    policy.value = settings.sites[origin] ?? "insert";
-  }
+  // Disabled in popup.html until the read lands: a change made before would not be stored (#150).
+  // Enabled even when the read fails, so it locks no one out.
+  const settings = await loadSettings().catch(() => null);
+  if (settings) enabled.checked = settings.enabled;
+  else loadError.hidden = false;
+  enabled.disabled = false;
   enabled.addEventListener(
     "change",
     () =>
@@ -56,18 +52,25 @@ async function init(): Promise<void> {
         s.enabled = enabled.checked;
       }),
   );
+  optionsLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    void chrome.runtime.openOptionsPage();
+  });
+  const status = await currentStatus();
+  const origin = status?.origin ?? null;
+  if (!origin) {
+    originEl.textContent = "VimText is not running on this page.";
+  } else {
+    originEl.textContent = origin;
+    modeEl.textContent = status?.mode ? modeLabel(status.mode) : "No Field activated";
+    policy.value = settings?.sites[origin] ?? "insert";
+  }
   policy.addEventListener("change", () => {
     if (!origin) return;
     const value = policy.value as SitePolicy;
     void updateSettings((s) => setSitePolicy(s, origin, value));
   });
-  // Disabled in popup.html until here: a change made before would not be stored (#150).
-  enabled.disabled = false;
   policy.disabled = !origin;
-  optionsLink.addEventListener("click", (e) => {
-    e.preventDefault();
-    void chrome.runtime.openOptionsPage();
-  });
 }
 
 void init();
