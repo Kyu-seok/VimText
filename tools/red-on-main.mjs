@@ -11,7 +11,7 @@
 // that was green on main sat in a file another new test made red, and three whole specs
 // (121 tests) ran on main to check the 30 new ones.
 //
-// src/ and popup/ are copied aside (untracked files included), set to main's version in the
+// src/, options/ and popup/ are copied aside (untracked files included), set to main's version in the
 // working tree only (the index is left alone), the tests run, and the copy comes back, then
 // a rebuild. Nothing goes through `git stash`: every worktree shares one stash list, and in
 // #75 two implementers popped each other's stash. A *.spec.ts runs on the built extension
@@ -34,7 +34,7 @@ if (!files.length || specs.length + units.length !== files.length || pattern ===
 }
 
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
-const dirs = ["src", "popup"];
+const dirs = ["src", "options", "popup"];
 // The worktree's own git dir, so parallel worktrees never share the copy.
 const aside = mkdtempSync(join(resolve(git("rev-parse", "--git-dir")), "red-on-main-"));
 for (const d of dirs) cpSync(d, join(aside, d), { recursive: true });

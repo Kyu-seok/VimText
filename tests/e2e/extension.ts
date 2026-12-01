@@ -9,6 +9,7 @@ const dist = resolve("dist");
 
 import { fixtureOrigin } from "./fixture-port";
 import { decodePng } from "../png";
+import type { Settings } from "../../src/settings/settings";
 
 export { fixtureOrigin };
 
@@ -74,7 +75,8 @@ export async function setSettings(context: BrowserContext, settings: object): Pr
 
 /**
  * Resolves once the content script has run in `where` (a page or a frame) and
- * its settings have arrived: it marks its document for each, so no spec
+ * its settings have arrived (the options page marks the same once it shows
+ * them, see `openOptions`): it marks its document for each, so no spec
  * guesses how long `document_idle` and the storage read take. Before the
  * settings arrive an Esc is only remembered and the keys typed after it are
  * the page's, which a spec that types right after Esc read as a flake (#79:
@@ -99,12 +101,63 @@ export function focusedId(page: Page): Promise<string | null> {
   return page.evaluate(() => document.activeElement?.id ?? null);
 }
 
-/** Toggles a Plugin in the options page; it applies at the next Activation, the rule the vimrc follows. */
-export async function setPlugin(page: Page, plugin: "surround" | "targets", on: boolean): Promise<void> {
+/**
+ * Holds every `chrome.storage.sync.get` in the context's extension pages until
+ * the test calls `releaseStorageReads` on that page, as a loaded machine delays
+ * them (#150): a person can then act on the options page or the popup before its
+ * first read of the settings lands. Held by the test, not for a fixed time, so a
+ * stalled runner cannot let the read land before the test looks. Every read
+ * before the release waits for it, the test's own `storedSettings` included, so
+ * one made before `releaseStorageReads` waits until the test times out. Reads
+ * after it pass straight through. The hold starts again in each new document:
+ * after a reload or a navigation the page needs another release. The content
+ * script's own reads are untouched: it runs in another world.
+ */
+export async function holdStorageReads(context: BrowserContext): Promise<void> {
+  await context.addInitScript(() => {
+    const sync = globalThis.chrome?.storage?.sync;
+    if (!sync) return;
+    const get = sync.get.bind(sync) as (...args: unknown[]) => Promise<unknown>;
+    let release!: () => void;
+    const released = new Promise<void>((r) => (release = r));
+    Object.assign(globalThis, { releaseStorageReads: release });
+    Object.assign(sync, { get: (...args: unknown[]) => released.then(() => get(...args)) });
+  });
+}
+
+/** Lets the reads `holdStorageReads` holds in the page `page` is on land. */
+export async function releaseStorageReads(page: Page): Promise<void> {
+  await page.evaluate(() =>
+    (globalThis as unknown as { releaseStorageReads: () => void }).releaseStorageReads(),
+  );
+}
+
+/** The settings as stored, read through the extension page `page` is on. */
+export function storedSettings(page: Page): Promise<Settings | undefined> {
+  return page.evaluate(
+    async () => (await chrome.storage.sync.get("settings"))["settings"] as Settings | undefined,
+  );
+}
+
+/**
+ * Opens the options page once it shows the stored settings and takes input: it
+ * marks its document as the content script does. A read before then sees the
+ * markup's defaults, so a `not.toBeChecked()` would pass on any setting (#150).
+ */
+export async function openOptions(page: Page): Promise<void> {
   await page.goto(`chrome-extension://${extensionId}/options/options.html`);
-  const toggle = page.locator(`#plugin-${plugin}`);
-  await toggle.setChecked(on);
-  await base.expect(toggle).toBeChecked({ checked: on });
+  await ready(page);
+}
+
+/**
+ * Toggles a Plugin in the options page and waits until it is stored; it applies at the next
+ * Activation, the rule the vimrc follows. The checkbox ticks before the write lands, and a
+ * page left then may never write it: the keys typed next met the Plugin off (#150).
+ */
+export async function setPlugin(page: Page, plugin: "surround" | "targets", on: boolean): Promise<void> {
+  await openOptions(page);
+  await page.locator(`#plugin-${plugin}`).setChecked(on);
+  await base.expect.poll(async () => (await storedSettings(page))?.plugins?.[plugin] ?? false).toBe(on);
 }
 
 /** Opens the textarea fixture with VimText Activated on `#ta`, the caret at its start. */

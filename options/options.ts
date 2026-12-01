@@ -16,6 +16,8 @@ const surround = document.getElementById("plugin-surround") as HTMLInputElement;
 const targets = document.getElementById("plugin-targets") as HTMLInputElement;
 const monacoField = document.getElementById("monaco-field") as HTMLInputElement;
 const sitesBody = document.querySelector("#sites tbody") as HTMLTableSectionElement;
+const settingsFieldset = document.getElementById("settings") as HTMLFieldSetElement;
+const loadError = document.getElementById("load-error")!;
 
 function renderSites(settings: Settings): void {
   sitesBody.textContent = "";
@@ -75,6 +77,8 @@ function render(settings: Settings): void {
   targets.checked = settings.plugins.targets;
   monacoField.checked = settings.monacoField;
   renderSites(settings);
+  // Rendered cleanly, the settings were read: an error a failed render showed is stale.
+  loadError.hidden = true;
 }
 
 saveVimrc.addEventListener("click", () => {
@@ -108,5 +112,20 @@ monacoField.addEventListener(
     }),
 );
 
-void loadSettings().then(render);
+// Disabled in options.html until the first render, so what is entered before it is not
+// overwritten (#150); enabled whatever that render does, so a failed one locks no one out.
+void loadSettings()
+  .then((settings) => {
+    render(settings);
+    // Shown the stored settings, the controls take input; tests wait for the mark (#150).
+    document.documentElement.setAttribute("data-vimtext", "ready");
+  })
+  .catch((e: unknown) => {
+    console.error(e);
+    loadError.textContent = "The stored settings could not be shown. Saving a setting here replaces them.";
+    loadError.hidden = false;
+  })
+  .finally(() => {
+    settingsFieldset.disabled = false;
+  });
 watchSettings(render);

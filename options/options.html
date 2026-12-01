@@ -58,48 +58,59 @@
       button {
         font: inherit;
       }
+      fieldset {
+        /* No box of its own: the margins around it collapse as they would without it. */
+        display: contents;
+      }
+      .load-error {
+        color: #b3261e;
+      }
     </style>
   </head>
   <body>
     <h1>VimText options</h1>
+    <p id="load-error" class="load-error" role="alert" hidden></p>
 
-    <h2>vimrc</h2>
-    <p class="muted">
-      Ex commands run on every Field activation: <code>map</code>, <code>noremap</code>, <code>set</code>, …
-    </p>
-    <textarea id="vimrc" spellcheck="false" placeholder="nnoremap Y y$&#10;nnoremap \x dd"></textarea>
-    <ul id="vimrc-errors" class="errors"></ul>
-    <p><button id="save-vimrc">Save vimrc</button> <span id="vimrc-status" class="muted"></span></p>
+    <fieldset id="settings" disabled>
+      <h2>vimrc</h2>
+      <p class="muted">
+        Ex commands run on every Field activation: <code>map</code>, <code>noremap</code>, <code>set</code>, …
+      </p>
+      <textarea id="vimrc" spellcheck="false" placeholder="nnoremap Y y$&#10;nnoremap \x dd"></textarea>
+      <ul id="vimrc-errors" class="errors"></ul>
+      <p><button id="save-vimrc">Save vimrc</button> <span id="vimrc-status" class="muted"></span></p>
 
-    <h2>Plugins</h2>
-    <label
-      ><input type="checkbox" id="plugin-surround" /> vim-surround (<code>ys</code> <code>cs</code>
-      <code>ds</code>)</label
-    ><br />
-    <label
-      ><input type="checkbox" id="plugin-targets" /> targets.vim (<code>cin(</code>
-      <code>dil"</code> …)</label
-    >
+      <h2>Plugins</h2>
+      <label
+        ><input type="checkbox" id="plugin-surround" /> vim-surround (<code>ys</code> <code>cs</code>
+        <code>ds</code>)</label
+      ><br />
+      <label
+        ><input type="checkbox" id="plugin-targets" /> targets.vim (<code>cin(</code>
+        <code>dil"</code> …)</label
+      >
 
-    <h2>Code editors</h2>
-    <label><input type="checkbox" id="monaco-field" /> Vim in Monaco code editors</label>
-    <p class="muted" id="monaco-field-note">
-      The code editor of sites such as LeetCode, CodeBite and NeetCode. Where the site has a Vim setting of
-      its own, turn off the site's own Vim setting, or turn this one off: with both on, both act on every key.
-    </p>
+      <h2>Code editors</h2>
+      <label><input type="checkbox" id="monaco-field" /> Vim in Monaco code editors</label>
+      <p class="muted" id="monaco-field-note">
+        The code editor of sites such as LeetCode, CodeBite and NeetCode. Where the site has a Vim setting of
+        its own, turn off the site's own Vim setting, or turn this one off: with both on, both act on every
+        key.
+      </p>
 
-    <h2>Site Policies</h2>
-    <p class="muted">Unknown sites are on and start in Insert.</p>
-    <table id="sites">
-      <thead>
-        <tr>
-          <th>Origin</th>
-          <th>Policy</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
+      <h2>Site Policies</h2>
+      <p class="muted">Unknown sites are on and start in Insert.</p>
+      <table id="sites">
+        <thead>
+          <tr>
+            <th>Origin</th>
+            <th>Policy</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </fieldset>
     <script src="options.js"></script>
   </body>
 </html>

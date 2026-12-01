@@ -1,4 +1,10 @@
-import { loadSettings, setSitePolicy, updateSettings, type SitePolicy } from "../src/settings/settings";
+import {
+  DEFAULT_SETTINGS,
+  loadSettings,
+  setSitePolicy,
+  updateSettings,
+  type SitePolicy,
+} from "../src/settings/settings";
 import { isMode, modeLabel, type Mode } from "../src/engine/mode";
 
 const enabled = document.getElementById("enabled") as HTMLInputElement;
@@ -6,6 +12,7 @@ const policy = document.getElementById("policy") as HTMLSelectElement;
 const originEl = document.getElementById("origin")!;
 const modeEl = document.getElementById("mode")!;
 const optionsLink = document.getElementById("options")!;
+const loadError = document.getElementById("load-error")!;
 
 interface Status {
   origin: string;
@@ -38,18 +45,16 @@ async function currentStatus(): Promise<Status | null> {
 }
 
 async function init(): Promise<void> {
-  const settings = await loadSettings();
-  enabled.checked = settings.enabled;
-  const status = await currentStatus();
-  const origin = status?.origin ?? null;
-  if (!origin) {
-    originEl.textContent = "VimText is not running on this page.";
-    policy.disabled = true;
-  } else {
-    originEl.textContent = origin;
-    modeEl.textContent = status?.mode ? modeLabel(status.mode) : "No Field activated";
-    policy.value = settings.sites[origin] ?? "insert";
-  }
+  // Disabled in popup.html until the read lands: a change made before would not be stored (#150).
+  // Enabled even when the read fails, so it locks no one out, and then ticked as VimText
+  // most likely is, so a click turns it off.
+  const settings = await loadSettings().catch((e: unknown) => {
+    console.error(e);
+    return null;
+  });
+  enabled.checked = (settings ?? DEFAULT_SETTINGS).enabled;
+  loadError.hidden = settings !== null;
+  enabled.disabled = false;
   enabled.addEventListener(
     "change",
     () =>
@@ -57,15 +62,25 @@ async function init(): Promise<void> {
         s.enabled = enabled.checked;
       }),
   );
+  optionsLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    void chrome.runtime.openOptionsPage();
+  });
+  const status = await currentStatus();
+  const origin = status?.origin ?? null;
+  if (!origin) {
+    originEl.textContent = "VimText is not running on this page.";
+  } else {
+    originEl.textContent = origin;
+    modeEl.textContent = status?.mode ? modeLabel(status.mode) : "No Field activated";
+    policy.value = settings?.sites[origin] ?? "insert";
+  }
   policy.addEventListener("change", () => {
     if (!origin) return;
     const value = policy.value as SitePolicy;
     void updateSettings((s) => setSitePolicy(s, origin, value));
   });
-  optionsLink.addEventListener("click", (e) => {
-    e.preventDefault();
-    void chrome.runtime.openOptionsPage();
-  });
+  policy.disabled = !origin;
 }
 
 void init();

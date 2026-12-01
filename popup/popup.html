@@ -41,6 +41,11 @@
         color: #444;
         margin: 4px 0;
       }
+      .load-error {
+        color: #b3261e;
+        font-size: 12px;
+        margin: 4px 0;
+      }
       a {
         color: #0b57d0;
         font-size: 12px;
@@ -49,12 +54,15 @@
   </head>
   <body>
     <h1>VimText</h1>
-    <label><input type="checkbox" id="enabled" /> Enabled everywhere</label>
+    <label><input type="checkbox" id="enabled" disabled /> Enabled everywhere</label>
+    <div class="load-error" id="load-error" role="alert" hidden>
+      The stored settings could not be shown. Changing a setting here replaces them.
+    </div>
     <div class="origin" id="origin"></div>
     <div class="mode" id="mode"></div>
     <label
       >This site
-      <select id="policy">
+      <select id="policy" disabled>
         <option value="insert">On, start in Insert</option>
         <option value="normal">On, start in Normal</option>
         <option value="off">Off</option>
