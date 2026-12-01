@@ -168,18 +168,32 @@ test.describe("before the options page has read the settings", () => {
 // A failed first read must not lock the person out of the setting they need to
 // fix (#150): the controls take input and the page says the read failed.
 test.describe("when the options page cannot render the stored settings", () => {
-  test("a rejected read leaves the controls enabled and shows that the settings could not be read", async ({
+  test("a rejected read leaves the controls enabled and shows that the settings could not be read, until a save renders", async ({
     page,
     context,
   }) => {
+    // Only the page's first read fails; the save's own read then succeeds.
     await context.addInitScript(() => {
       const sync = globalThis.chrome?.storage?.sync;
-      if (sync) Object.assign(sync, { get: () => Promise.reject(new Error("storage unavailable")) });
+      if (!sync) return;
+      const get = sync.get.bind(sync) as (...args: unknown[]) => Promise<unknown>;
+      let failed = false;
+      Object.assign(sync, {
+        get: (...args: unknown[]) => {
+          if (failed) return get(...args);
+          failed = true;
+          return Promise.reject(new Error("storage unavailable"));
+        },
+      });
     });
     await page.goto(optionsUrl);
     await expect(page.locator("#vimrc")).toBeEnabled();
     await expect(page.locator("#plugin-surround")).toBeEnabled();
     await expect(page.locator("#load-error")).toContainText("The settings could not be read");
+    await page.locator("#vimrc").fill("nnoremap Y y$");
+    await page.locator("#save-vimrc").click();
+    await expect(page.locator("#vimrc-status")).toContainText("Saved");
+    await expect(page.locator("#load-error")).toBeHidden();
   });
 
   test("a stored vimrc that is not text leaves the controls enabled and shows that the settings could not be read", async ({
