@@ -21,7 +21,7 @@ function walk(dir) {
     if (statSync(p).isDirectory()) walk(p);
     else if (/\.ts$/.test(name)) {
       const rel = relative(process.cwd(), p);
-      // The key sweep's reference page is the engine on a plain CodeMirror, with no VimText.
+      // The key sweep's reference page is the engine on a plain CodeMirror, with no VimText (#145).
       if (rel.startsWith("src/engine/") || rel === "tests/fixtures/codemirror.ts") continue;
       readFileSync(p, "utf8")
         .split("\n")
