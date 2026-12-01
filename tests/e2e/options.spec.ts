@@ -1,15 +1,15 @@
-import type { Page } from "@playwright/test";
-import { test, expect, extensionId, openOptions, ready, setSettings, slowStorageReads } from "./extension";
+import {
+  test,
+  expect,
+  extensionId,
+  openOptions,
+  ready,
+  setSettings,
+  slowStorageReads,
+  storedSettings,
+} from "./extension";
 
 const optionsUrl = `chrome-extension://${extensionId}/options/options.html`;
-
-/** The settings as stored, read through the extension page `page` is on. */
-const stored = (page: Page) =>
-  page.evaluate(
-    async () =>
-      (await chrome.storage.sync.get("settings"))["settings"] as
-        { vimrc?: string; plugins?: { surround?: boolean }; monacoField?: boolean } | undefined,
-  );
 
 // The options page runs a saved vimrc through the engine and lists the lines
 // that fail under the text box (DESIGN.md "Settings"); a clean save lists nothing.
@@ -112,8 +112,8 @@ test.describe("the Monaco code editors checkbox", () => {
     await page.reload();
     await ready(page);
     await page.getByLabel("Vim in Monaco code editors").uncheck();
-    await expect.poll(async () => (await stored(page))?.monacoField).toBe(false);
-    expect(await stored(page)).not.toHaveProperty("monaco");
+    await expect.poll(async () => (await storedSettings(page))?.monacoField).toBe(false);
+    expect(await storedSettings(page)).not.toHaveProperty("monaco");
   });
 
   test("switched off it is stored off and still off at the next open; switched on it is stored on", async ({
@@ -123,34 +123,42 @@ test.describe("the Monaco code editors checkbox", () => {
     const box = page.getByLabel("Vim in Monaco code editors");
     await expect(box).toBeChecked();
     await box.uncheck();
-    await expect.poll(async () => (await stored(page))?.monacoField).toBe(false);
+    await expect.poll(async () => (await storedSettings(page))?.monacoField).toBe(false);
     await page.reload();
     await ready(page);
     await expect(box).not.toBeChecked();
     await box.check();
-    await expect.poll(async () => (await stored(page))?.monacoField).toBe(true);
+    await expect.poll(async () => (await storedSettings(page))?.monacoField).toBe(true);
   });
 });
 
 // The page reads the settings once as it opens; a person can act before that
-// read lands, the more so on a loaded machine (#150). What they enter then is
-// kept: the stored value the read returns does not overwrite it.
+// read lands, the more so on a loaded machine (#150). Its controls take no input
+// until then, so the stored values the read returns overwrite nothing.
 test.describe("before the options page has read the settings", () => {
   test.beforeEach(({ context }) => slowStorageReads(context));
 
-  test("a Plugin ticked is stored and stays ticked", async ({ page }) => {
+  test("a Plugin checkbox is disabled until the read lands; ticked then, it is stored and stays ticked", async ({
+    page,
+  }) => {
     await page.goto(optionsUrl);
+    await expect(page.locator("#plugin-surround")).toBeDisabled();
+    // `check` waits for the checkbox to be enabled.
     await page.locator("#plugin-surround").check();
-    await expect.poll(async () => (await stored(page))?.plugins?.surround).toBe(true);
+    await expect.poll(async () => (await storedSettings(page))?.plugins?.surround).toBe(true);
     await expect(page.locator("#plugin-surround")).toBeChecked();
   });
 
-  test("a vimrc typed and saved is stored", async ({ page }) => {
+  test("the vimrc box is disabled until the read lands; a vimrc typed and saved then is stored", async ({
+    page,
+  }) => {
     await page.goto(optionsUrl);
+    await expect(page.locator("#vimrc")).toBeDisabled();
+    // `fill` waits for the text box to be enabled.
     await page.locator("#vimrc").fill("nnoremap Y y$");
     await page.locator("#save-vimrc").click();
     await expect(page.locator("#vimrc-status")).toContainText("Saved");
-    expect((await stored(page))?.vimrc).toBe("nnoremap Y y$");
+    expect((await storedSettings(page))?.vimrc).toBe("nnoremap Y y$");
   });
 });
 

@@ -105,7 +105,8 @@ export function focusedId(page: Page): Promise<string | null> {
  * Makes every `chrome.storage.sync.get` in the context's extension pages answer
  * a second late, as a loaded machine does (#150): a person can then act on the
  * options page or the popup before its first read of the settings lands. The
- * content script's own reads are untouched: it runs in another world.
+ * test's own reads through those pages (`storedSettings`) are a second late too.
+ * The content script's own reads are untouched: it runs in another world.
  */
 export async function slowStorageReads(context: BrowserContext): Promise<void> {
   await context.addInitScript(() => {
@@ -116,6 +117,13 @@ export async function slowStorageReads(context: BrowserContext): Promise<void> {
       get: (...args: unknown[]) => new Promise((r) => setTimeout(r, 1000)).then(() => get(...args)),
     });
   });
+}
+
+/** The settings as stored, read through the extension page `page` is on. */
+export function storedSettings(page: Page): Promise<Settings | undefined> {
+  return page.evaluate(
+    async () => (await chrome.storage.sync.get("settings"))["settings"] as Settings | undefined,
+  );
 }
 
 /**
@@ -136,17 +144,7 @@ export async function openOptions(page: Page): Promise<void> {
 export async function setPlugin(page: Page, plugin: "surround" | "targets", on: boolean): Promise<void> {
   await openOptions(page);
   await page.locator(`#plugin-${plugin}`).setChecked(on);
-  await base.expect
-    .poll(() =>
-      page.evaluate(
-        async (name) =>
-          ((await chrome.storage.sync.get("settings"))["settings"] as Settings | undefined)?.plugins?.[
-            name
-          ] ?? false,
-        plugin,
-      ),
-    )
-    .toBe(on);
+  await base.expect.poll(async () => (await storedSettings(page))?.plugins?.[plugin] ?? false).toBe(on);
 }
 
 /** Opens the textarea fixture with VimText Activated on `#ta`, the caret at its start. */
