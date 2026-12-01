@@ -77,6 +77,8 @@ function render(settings: Settings): void {
   targets.checked = settings.plugins.targets;
   monacoField.checked = settings.monacoField;
   renderSites(settings);
+  // Rendered cleanly, the settings were read: an error a failed render showed is stale.
+  loadError.hidden = true;
 }
 
 saveVimrc.addEventListener("click", () => {
