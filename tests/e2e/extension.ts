@@ -99,6 +99,23 @@ export function focusedId(page: Page): Promise<string | null> {
   return page.evaluate(() => document.activeElement?.id ?? null);
 }
 
+/**
+ * Makes every `chrome.storage.sync.get` in the context's extension pages answer
+ * a second late, as a loaded machine does (#150): a person can then act on the
+ * options page or the popup before its first read of the settings lands. The
+ * content script's own reads are untouched: it runs in another world.
+ */
+export async function slowStorageReads(context: BrowserContext): Promise<void> {
+  await context.addInitScript(() => {
+    const sync = globalThis.chrome?.storage?.sync;
+    if (!sync) return;
+    const get = sync.get.bind(sync) as (...args: unknown[]) => Promise<unknown>;
+    Object.assign(sync, {
+      get: (...args: unknown[]) => new Promise((r) => setTimeout(r, 1000)).then(() => get(...args)),
+    });
+  });
+}
+
 /** Toggles a Plugin in the options page; it applies at the next Activation, the rule the vimrc follows. */
 export async function setPlugin(page: Page, plugin: "surround" | "targets", on: boolean): Promise<void> {
   await page.goto(`chrome-extension://${extensionId}/options/options.html`);

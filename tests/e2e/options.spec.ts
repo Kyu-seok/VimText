@@ -1,4 +1,15 @@
-import { test, expect, extensionId } from "./extension";
+import type { Page } from "@playwright/test";
+import { test, expect, extensionId, slowStorageReads } from "./extension";
+
+const optionsUrl = `chrome-extension://${extensionId}/options/options.html`;
+
+/** The settings as stored, read through the extension page `page` is on. */
+const stored = (page: Page) =>
+  page.evaluate(
+    async () =>
+      (await chrome.storage.sync.get("settings"))["settings"] as
+        { vimrc?: string; plugins?: { surround?: boolean }; monacoField?: boolean } | undefined,
+  );
 
 // The options page runs a saved vimrc through the engine and lists the lines
 // that fail under the text box (DESIGN.md "Settings"); a clean save lists nothing.
@@ -39,11 +50,6 @@ test("a saved vimrc with a bad line shows its error on the next open of the opti
 // shipped off.
 
 test.describe("the Monaco code editors checkbox", () => {
-  const stored = (page: import("@playwright/test").Page) =>
-    page.evaluate(
-      async () => (await chrome.storage.sync.get("settings"))["settings"] as { monacoField?: boolean },
-    );
-
   test("is on for a fresh profile, with the note about the site's own Vim mode", async ({ page }) => {
     await page.goto(`chrome-extension://${extensionId}/options/options.html`);
     await expect(page.getByLabel("Vim in Monaco code editors")).toBeChecked();
@@ -118,5 +124,27 @@ test.describe("the Monaco code editors checkbox", () => {
     await expect(box).not.toBeChecked();
     await box.check();
     await expect.poll(async () => (await stored(page))?.monacoField).toBe(true);
+  });
+});
+
+// The page reads the settings once as it opens; a person can act before that
+// read lands, the more so on a loaded machine (#150). What they enter then is
+// kept: the stored value the read returns does not overwrite it.
+test.describe("before the options page has read the settings", () => {
+  test.beforeEach(({ context }) => slowStorageReads(context));
+
+  test("a Plugin ticked is stored and stays ticked", async ({ page }) => {
+    await page.goto(optionsUrl);
+    await page.locator("#plugin-surround").check();
+    await expect.poll(async () => (await stored(page))?.plugins?.surround).toBe(true);
+    await expect(page.locator("#plugin-surround")).toBeChecked();
+  });
+
+  test("a vimrc typed and saved is stored", async ({ page }) => {
+    await page.goto(optionsUrl);
+    await page.locator("#vimrc").fill("nnoremap Y y$");
+    await page.locator("#save-vimrc").click();
+    await expect(page.locator("#vimrc-status")).toContainText("Saved");
+    expect((await stored(page))?.vimrc).toBe("nnoremap Y y$");
   });
 });
