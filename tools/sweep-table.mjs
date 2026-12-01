@@ -1,6 +1,8 @@
 // Prints the last key sweep's differences from Neovim as a Markdown table: one
-// line per row and result, the Field kinds that gave it grouped together.
-// Reads test-results/sweep/*.json, which tests/e2e/sweep.spec.ts writes.
+// line per row and result, the Field kinds that gave it grouped together. Then
+// every row whose keys reached the page's own listener, a row that matched
+// Neovim's included. Reads test-results/sweep/*.json, which
+// tests/e2e/sweep.spec.ts writes.
 //
 //   npm run sweep && npm run sweep:table
 //   npm run sweep:table -- --unexpected     only the rows no exception names
@@ -53,3 +55,18 @@ for (const g of [...groups.values()].sort((a, b) => a.row.localeCompare(b.row)))
   console.log(
     `| ${esc(`\`${g.row}\``)} | ${g.kinds.join(", ")} | ${esc(cell(g.got))} | ${esc(cell(g.nvim))} | ${esc(source(g))} | ${esc(g.why || "unexplained")} | ${esc([...g.pageKeys].join(" "))} |`,
   );
+
+// Every row whose keys reached the page, by row and keys, the Field kinds grouped.
+const seen = new Map();
+for (const run of runs.filter((r) => r.kind !== "engine alone"))
+  for (const [row, keys] of Object.entries(run.pageKeys ?? {})) {
+    const key = JSON.stringify([row, keys]);
+    const group = seen.get(key) ?? { row, keys, kinds: [] };
+    group.kinds.push(run.kind);
+    seen.set(key, group);
+  }
+console.log(`\n${seen.size} rows whose keys reached the page\n`);
+console.log("| Row | Kinds | Page saw |");
+console.log("| --- | --- | --- |");
+for (const g of [...seen.values()].sort((a, b) => a.row.localeCompare(b.row)))
+  console.log(`| ${esc(`\`${g.row}\``)} | ${g.kinds.join(", ")} | ${esc(g.keys.join(" "))} |`);

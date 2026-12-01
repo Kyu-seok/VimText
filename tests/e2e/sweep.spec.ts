@@ -419,10 +419,14 @@ for (const kind of kinds) {
       for (const c of rows) outcomes.push(await runRow(rowPage, page, kind, c));
       const differs = outcomes.filter((o) => !same(o.got, o.nvim));
       const unexpected = outcomes.filter((o) => !o.expected.some((e) => same(o.got, e)));
+      // Every row's keys that reached the page, a row that matched Neovim's included.
+      const pageKeys = Object.fromEntries(
+        outcomes.filter((o) => o.pageKeys.length).map((o) => [o.row, o.pageKeys]),
+      );
       mkdirSync("test-results/sweep", { recursive: true });
       writeFileSync(
         `test-results/sweep/${kind.name} ${mode}.json`.replace(/ /g, "-"),
-        JSON.stringify({ kind: kind.name, mode, rows: rows.length, differs, unexpected }, null, 1),
+        JSON.stringify({ kind: kind.name, mode, rows: rows.length, differs, unexpected, pageKeys }, null, 1),
       );
       if (kind.reference) {
         expect(
