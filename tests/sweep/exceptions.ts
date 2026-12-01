@@ -2,10 +2,10 @@
 // row, the Field kinds it holds on, VimText's exact result there, and whose the
 // difference is. The sweep expects that result where an exception names the
 // row and kind, and Neovim's everywhere else, so a difference that changes, or
-// goes away, fails the sweep until this table says so. `npm run sweep` also
-// runs each row on the engine alone (tests/fixtures/codemirror.ts) and fails
-// where an owner is wrong: the engine's difference is the engine alone's
-// result, and VimText's is not.
+// goes away, fails the sweep until this table says so. The sweep also runs
+// each row on the engine alone (tests/fixtures/codemirror.ts), the gate's
+// smoke rows included, and fails where an owner is wrong: the engine's
+// difference is the engine alone's result, and VimText's is not.
 import type { SweepResult } from "./oracle";
 
 /** A Field kind the sweep drives (tests/e2e/sweep.spec.ts). */
@@ -35,6 +35,7 @@ export type SweepException = {
   | {
       /** VimText's result on those kinds. */
       got: SweepResult;
+      race?: never;
     }
   | {
       /**

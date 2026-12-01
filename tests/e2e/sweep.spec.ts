@@ -14,7 +14,8 @@ import type { Oracle, SweepResult } from "../sweep/oracle";
  * page, so no undo history, register, mark or last change carries over, as
  * none does between the oracle's Neovim runs.
  *
- * The gate runs the rows marked smoke; `npm run sweep` runs them all
+ * The gate runs the rows marked smoke, on the engine alone too, so an
+ * exception's owner is checked there; `npm run sweep` runs them all
  * (VIMTEXT_SWEEP=full) and `npm run sweep:table` prints what differed.
  * VIMTEXT_SWEEP_ROWS=<regex> runs only the rows whose names match.
  */
@@ -45,8 +46,10 @@ interface FieldKind {
   load(page: Page, c: SweepCase): Promise<void>;
   /**
    * The text and the Cursor: in Normal the character it is on (ADR 0009), in
-   * a Visual mode (`visual`) the selection's head, the end the motions move,
-   * as the engine and Monaco both report it.
+   * a Visual mode (`visual`) CodeMirror's selection head, as the engine and
+   * Monaco both report it. That head is not Vim's cursor: in a forward
+   * selection it is one past the character Vim's cursor is on, so it is not
+   * comparable with Neovim's.
    */
   read(page: Page, visual: boolean): Promise<SweepResult>;
 }
@@ -245,7 +248,7 @@ const kinds: FieldKind[] = [
   contenteditable,
   monaco("monaco", false),
   monaco("monaco edit-context", true),
-  ...(full ? [engineAlone] : []),
+  engineAlone,
 ];
 
 /** Vim's key notation as Playwright key presses: `<C-a>` is `Control+a`, a run of plain characters is typed. */
@@ -286,6 +289,8 @@ interface Outcome {
   expected: SweepResult[];
   /** The exception's verdict, when one names the row and kind. */
   why?: string;
+  /** The race exception's results, when the one naming the row and kind is a race. */
+  race?: readonly ("nvim" | SweepResult)[];
   /** Ctrl and named keys whose keydown reached the page's own listener unprevented. */
   pageKeys: string[];
 }
@@ -347,9 +352,12 @@ async function runRow(page: Page, extension: Page, kind: FieldKind, c: SweepCase
   };
   let got = await read();
   // A write that lands after the key: read again until the result holds for 150 ms, for at most 3 s.
+  // A result still changing then fails the row, with no late read to replace it.
+  let capped = false;
   for (let reads = 0; kind.settles; reads++) {
     if (reads === 20) {
       got = { ...got, errors: [...(got.errors ?? []), "the result was still changing 3 s after the keys"] };
+      capped = true;
       break;
     }
     await page.waitForTimeout(150);
@@ -362,7 +370,7 @@ async function runRow(page: Page, extension: Page, kind: FieldKind, c: SweepCase
   // ms after the last one passes unseen: a VimText write settles a task or a frame after the key
   // (ADR 0008, ADR 0010), well inside it, and a longer hold on every row would double the run.
   let late = false;
-  for (const deadline = Date.now() + 1000; !passes(got) && Date.now() < deadline; late = true) {
+  for (const deadline = Date.now() + 1000; !capped && !passes(got) && Date.now() < deadline; late = true) {
     await page.waitForTimeout(25);
     got = await read();
   }
@@ -373,7 +381,8 @@ async function runRow(page: Page, extension: Page, kind: FieldKind, c: SweepCase
   page.off("pageerror", onError);
   const pageKeys = await page.evaluate(() => (window as unknown as { sweepKeys: string[] }).sweepKeys);
   const why = exception && verdictText(exception.why);
-  return { row: c.name, kind: kind.name, got, nvim: entry.result, expected, why, pageKeys };
+  const race = exception && "race" in exception ? exception.race : undefined;
+  return { row: c.name, kind: kind.name, got, nvim: entry.result, expected, why, race, pageKeys };
 }
 
 /**
@@ -440,7 +449,7 @@ for (const kind of kinds) {
           (o) =>
             `${o.row}: VimText ${fmt(o.got)}, expected ${o.expected.map(fmt).join(" or ")}${o.why ? "" : " (Neovim)"}` +
             `${o.pageKeys.length ? `, the page saw ${o.pageKeys.join(" ")}` : ""}` +
-            `\n  exception: ${JSON.stringify({ row: o.row, kinds: [o.kind], got: o.got })}`,
+            `\n  exception: ${JSON.stringify({ row: o.row, kinds: [o.kind], ...(o.race ? { race: [...o.race, o.got] } : { got: o.got }) })}`,
         ),
         `${testInfo.title}: rows whose result is neither Neovim's nor a known exception's`,
       ).toEqual([]);
