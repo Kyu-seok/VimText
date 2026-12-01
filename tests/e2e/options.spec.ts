@@ -5,7 +5,8 @@ import {
   openOptions,
   ready,
   setSettings,
-  slowStorageReads,
+  holdStorageReads,
+  releaseStorageReads,
   storedSettings,
 } from "./extension";
 
@@ -136,13 +137,14 @@ test.describe("the Monaco code editors checkbox", () => {
 // read lands, the more so on a loaded machine (#150). Its controls take no input
 // until then, so the stored values the read returns overwrite nothing.
 test.describe("before the options page has read the settings", () => {
-  test.beforeEach(({ context }) => slowStorageReads(context));
+  test.beforeEach(({ context }) => holdStorageReads(context));
 
   test("a Plugin checkbox is disabled until the read lands; ticked then, it is stored and stays ticked", async ({
     page,
   }) => {
     await page.goto(optionsUrl);
     await expect(page.locator("#plugin-surround")).toBeDisabled();
+    await releaseStorageReads(page);
     // `check` waits for the checkbox to be enabled.
     await page.locator("#plugin-surround").check();
     await expect.poll(async () => (await storedSettings(page))?.plugins?.surround).toBe(true);
@@ -154,6 +156,7 @@ test.describe("before the options page has read the settings", () => {
   }) => {
     await page.goto(optionsUrl);
     await expect(page.locator("#vimrc")).toBeDisabled();
+    await releaseStorageReads(page);
     // `fill` waits for the text box to be enabled.
     await page.locator("#vimrc").fill("nnoremap Y y$");
     await page.locator("#save-vimrc").click();

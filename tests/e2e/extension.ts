@@ -102,21 +102,31 @@ export function focusedId(page: Page): Promise<string | null> {
 }
 
 /**
- * Makes every `chrome.storage.sync.get` in the context's extension pages answer
- * a second late, as a loaded machine does (#150): a person can then act on the
- * options page or the popup before its first read of the settings lands. The
- * test's own reads through those pages (`storedSettings`) are a second late too.
+ * Holds every `chrome.storage.sync.get` in the context's extension pages until
+ * the test calls `releaseStorageReads` on that page, as a loaded machine delays
+ * them (#150): a person can then act on the options page or the popup before its
+ * first read of the settings lands. Held by the test, not for a fixed time, so a
+ * stalled runner cannot let the read land before the test looks. Reads after the
+ * release, the test's own `storedSettings` among them, pass straight through.
  * The content script's own reads are untouched: it runs in another world.
  */
-export async function slowStorageReads(context: BrowserContext): Promise<void> {
+export async function holdStorageReads(context: BrowserContext): Promise<void> {
   await context.addInitScript(() => {
     const sync = globalThis.chrome?.storage?.sync;
     if (!sync) return;
     const get = sync.get.bind(sync) as (...args: unknown[]) => Promise<unknown>;
-    Object.assign(sync, {
-      get: (...args: unknown[]) => new Promise((r) => setTimeout(r, 1000)).then(() => get(...args)),
-    });
+    let release!: () => void;
+    const released = new Promise<void>((r) => (release = r));
+    Object.assign(globalThis, { releaseStorageReads: release });
+    Object.assign(sync, { get: (...args: unknown[]) => released.then(() => get(...args)) });
   });
+}
+
+/** Lets the reads `holdStorageReads` holds in the page `page` is on land. */
+export async function releaseStorageReads(page: Page): Promise<void> {
+  await page.evaluate(() =>
+    (globalThis as unknown as { releaseStorageReads: () => void }).releaseStorageReads(),
+  );
 }
 
 /** The settings as stored, read through the extension page `page` is on. */
