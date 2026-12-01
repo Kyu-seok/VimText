@@ -39,11 +39,9 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 /** Whose the difference is, by what the engine alone did with the row. */
 function source(g) {
   if (!engineRan) return "";
-  // The engine alone's page has no Status Line to read a Mode from: text and cursor are compared.
-  const place = (r) => ({ text: r.text, cursor: r.cursor });
-  const alone = place(engine.get(g.row) ?? g.nvim);
-  if (same(alone, place(g.got))) return "engine";
-  return same(alone, place(g.nvim)) ? "VimText" : `both (engine alone: ${cell(alone)})`;
+  const alone = engine.get(g.row) ?? g.nvim;
+  if (same(alone, g.got)) return "engine";
+  return same(alone, g.nvim) ? "VimText" : `both (engine alone: ${cell(alone)})`;
 }
 const cell = (r) =>
   `\`${JSON.stringify(r.text.join("\n")).slice(1, -1)}\` @${r.cursor.join(":")}${r.mode ? ` in ${r.mode}` : ""}${r.errors ? `, throws ${r.errors.join("; ")}` : ""}`;

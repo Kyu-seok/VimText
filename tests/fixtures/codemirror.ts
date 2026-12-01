@@ -6,11 +6,13 @@
 // codemirror.html, which the sweep opens from another origin with VimText's
 // Site Policy off.
 //   window.sweepEditor(text, offset)  makes the editor, the cursor at `offset`, focused
-//   window.sweepRead()                its text and cursor offset
+//   window.sweepRead()                its text, cursor offset and Mode, the
+//                                     adapter's `vim.mode` (docs/engine-seams.md "Mode"):
+//                                     the page has no Status Line to read it from
 import { EditorState } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
 import { history } from "@codemirror/commands";
-import { vim } from "@replit/codemirror-vim";
+import { getCM, vim } from "@replit/codemirror-vim";
 
 let view: EditorView | null = null;
 
@@ -28,6 +30,7 @@ Object.assign(window, {
     view.focus();
   },
   sweepRead() {
-    return { text: view!.state.doc.toString(), head: view!.state.selection.main.head };
+    const mode = (getCM(view!)?.state.vim as { mode?: string } | undefined)?.mode;
+    return { text: view!.state.doc.toString(), head: view!.state.selection.main.head, mode };
   },
 });

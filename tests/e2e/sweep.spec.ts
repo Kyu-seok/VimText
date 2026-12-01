@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { test, expect, ready, statusText, setSettings, fixtureOrigin, extensionId } from "./extension";
 import { openMonaco, focusMonaco, withEditor } from "./monaco";
 import { sweepCases, type SweepCase, type SweepMode } from "../sweep/cases";
-import { sweepExceptions, type SweepKind } from "../sweep/exceptions";
+import { sweepExceptions, verdictText, type SweepKind } from "../sweep/exceptions";
 import type { Oracle, SweepResult } from "../sweep/oracle";
 
 /**
@@ -29,7 +29,11 @@ interface FieldKind {
   name: SweepKind | "engine alone";
   /** Takes only the rows whose text is one line. */
   singleLine?: boolean;
-  /** No VimText: what the engine itself does with a row, reported beside the Fields' results and never failing the sweep. */
+  /**
+   * No VimText: what the engine itself does with a row, reported beside the
+   * Fields' results. It fails the sweep only where an exception's owner is
+   * wrong (`wrongOwners`).
+   */
   reference?: boolean;
   /**
    * VimText's write lands after the key (ADR 0008, ADR 0010), so a read right
@@ -39,7 +43,12 @@ interface FieldKind {
   settles?: boolean;
   /** Loads a fresh page with the row's text in the Field and the caret on the row's cursor, not yet Activated. */
   load(page: Page, c: SweepCase): Promise<void>;
-  read(page: Page): Promise<SweepResult>;
+  /**
+   * The text and the Cursor: in Normal the character it is on (ADR 0009), in
+   * a Visual mode (`visual`) the selection's head, the end the motions move,
+   * as the engine and Monaco both report it.
+   */
+  read(page: Page, visual: boolean): Promise<SweepResult>;
 }
 
 /** The (line, column) of `offset` in `text`. */
@@ -52,7 +61,7 @@ function offsetOf(text: readonly string[], [line, col]: readonly [number, number
   return text.slice(0, line).reduce((n, l) => n + l.length + 1, 0) + col;
 }
 
-/** A textarea or input: the Normal-mode cursor is the selection's start (the character selected, or a caret at a line's end). */
+/** A textarea or input: the Normal-mode cursor is the selection's start (the character selected, or a caret at a line's end); in Visual, the end its direction names. */
 function nativeField(name: SweepKind, selector: string, singleLine: boolean): FieldKind {
   return {
     name,
@@ -69,11 +78,15 @@ function nativeField(name: SweepKind, selector: string, singleLine: boolean): Fi
         [c.text.join("\n"), offsetOf(c.text, c.cursor)] as const,
       );
     },
-    async read(page) {
-      const { value, start } = await page
-        .locator(selector)
-        .evaluate((el: HTMLTextAreaElement) => ({ value: el.value, start: el.selectionStart }));
-      return { text: value.split("\n"), cursor: lineCol(value, start) };
+    async read(page, visual) {
+      const { value, at } = await page.locator(selector).evaluate(
+        (el: HTMLTextAreaElement, visual) => ({
+          value: el.value,
+          at: visual && el.selectionDirection !== "backward" ? el.selectionEnd : el.selectionStart,
+        }),
+        visual,
+      );
+      return { text: value.split("\n"), cursor: lineCol(value, at) };
     },
   };
 }
@@ -82,7 +95,7 @@ function nativeField(name: SweepKind, selector: string, singleLine: boolean): Fi
  * A contenteditable host of one `<div>` per line, `white-space: pre-wrap` so
  * an indent is text. Read back as lines (a block or a `<br>` that is not a
  * block's last node ends one) and the Normal-mode cursor as the caret before
- * its character (ADR 0009).
+ * its character (ADR 0009); in Visual, the selection's focus.
  */
 const contenteditable: FieldKind = {
   name: "contenteditable",
@@ -109,10 +122,14 @@ const contenteditable: FieldKind = {
       [c.text, c.cursor] as const,
     );
   },
-  read(page) {
-    return page.locator("#ce").evaluate((host: HTMLElement) => {
+  read(page, visual) {
+    return page.locator("#ce").evaluate((host: HTMLElement, visual) => {
       const sel = document.getSelection()!;
-      const caret = sel.rangeCount ? { node: sel.anchorNode, offset: sel.anchorOffset } : null;
+      const caret = !sel.rangeCount
+        ? null
+        : visual
+          ? { node: sel.focusNode, offset: sel.focusOffset }
+          : { node: sel.anchorNode, offset: sel.anchorOffset };
       const lines = [""];
       let cursor: [number, number] = [-1, -1];
       // True at the start of a line nothing has been put on yet.
@@ -155,7 +172,7 @@ const contenteditable: FieldKind = {
       };
       walk(host);
       return { text: lines, cursor };
-    });
+    }, visual);
   },
 };
 
@@ -212,10 +229,11 @@ const engineAlone: FieldKind = {
     );
   },
   async read(page) {
-    const { text, head } = await page.evaluate(() =>
-      (window as unknown as { sweepRead(): { text: string; head: number } }).sweepRead(),
+    const { text, head, mode } = await page.evaluate(() =>
+      (window as unknown as { sweepRead(): { text: string; head: number; mode?: string } }).sweepRead(),
     );
-    return { text: text.split("\n"), cursor: lineCol(text, head) };
+    const label = mode && mode !== "normal" ? mode.toUpperCase() : null;
+    return { text: text.split("\n"), cursor: lineCol(text, head), ...(label ? { mode: label } : {}) };
   },
 };
 const referenceOrigin = fixtureOrigin.replace("localhost", "127.0.0.1");
@@ -264,8 +282,9 @@ interface Outcome {
   kind: FieldKind["name"];
   got: SweepResult;
   nvim: SweepResult;
-  expected: SweepResult;
-  /** The exception's reason, when one names the row and kind. */
+  /** The results that pass: Neovim's, or the exception's, or each of a race's. */
+  expected: SweepResult[];
+  /** The exception's verdict, when one names the row and kind. */
   why?: string;
   /** Ctrl and named keys whose keydown reached the page's own listener unprevented. */
   pageKeys: string[];
@@ -287,7 +306,12 @@ async function runRow(page: Page, extension: Page, kind: FieldKind, c: SweepCase
       `tests/sweep/oracle.json has no result for "${c.name}" as it is: run npm run sweep:oracle`,
     );
   const exception = sweepExceptions.find((e) => e.row === c.name && e.kinds.includes(kind.name as SweepKind));
-  const expected = exception?.got ?? entry.result;
+  const expected = !exception
+    ? [entry.result]
+    : "got" in exception
+      ? [exception.got]
+      : exception.race.map((r) => (r === "nvim" ? entry.result : r));
+  const passes = (r: SweepResult) => expected.some((e) => same(r, e));
 
   await page.goto("about:blank");
   await extension.evaluate(() => chrome.storage.session.clear());
@@ -315,26 +339,46 @@ async function runRow(page: Page, extension: Page, kind: FieldKind, c: SweepCase
   }
   /** The kind's text and cursor, with the Mode when it is not Normal and the page errors when there are any. */
   const read = async (): Promise<SweepResult> => {
-    const result = await kind.read(page);
     const mode = kind.reference
       ? null
       : /VISUAL( LINE| BLOCK)?|INSERT|REPLACE/.exec(await statusText(page))?.[0];
+    const result = await kind.read(page, !!mode?.startsWith("VISUAL"));
     return { ...result, ...(mode ? { mode } : {}), ...(errors.length ? { errors: [...errors] } : {}) };
   };
   let got = await read();
-  // Read again until the result holds for 150 ms, then wait up to a second for it to become the expected one.
+  // Read again until the result holds for 150 ms, then wait up to a second for it to become one that passes.
   for (let again = got; kind.settles; got = again) {
     await page.waitForTimeout(150);
     again = await read();
     if (same(again, got)) break;
   }
-  for (const deadline = Date.now() + 1000; !same(got, expected) && Date.now() < deadline;) {
+  for (const deadline = Date.now() + 1000; !passes(got) && Date.now() < deadline;) {
     await page.waitForTimeout(25);
     got = await read();
   }
   page.off("pageerror", onError);
   const pageKeys = await page.evaluate(() => (window as unknown as { sweepKeys: string[] }).sweepKeys);
-  return { row: c.name, kind: kind.name, got, nvim: entry.result, expected, why: exception?.why, pageKeys };
+  const why = exception && verdictText(exception.why);
+  return { row: c.name, kind: kind.name, got, nvim: entry.result, expected, why, pageKeys };
+}
+
+/**
+ * The exceptions the engine alone's outcomes contradict: one owned by the
+ * engine whose result is not the engine alone's, or one owned by VimText whose
+ * result is. A race's Neovim outcome is left out: it is the result with no race.
+ */
+function wrongOwners(outcomes: Outcome[]): string[] {
+  const wrong: string[] = [];
+  for (const o of outcomes)
+    for (const e of sweepExceptions.filter((e) => e.row === o.row)) {
+      const results = "got" in e ? [e.got] : e.race.filter((r) => r !== "nvim");
+      const where = `${o.row} on ${e.kinds.join(", ")} (${verdictText(e.why)})`;
+      if (e.why.owner === "engine" && !results.every((r) => same(r, o.got)))
+        wrong.push(`${where}: the engine alone gives ${fmt(o.got)}, not ${results.map(fmt).join(" or ")}`);
+      if (e.why.owner === "VimText" && results.some((r) => same(r, o.got)))
+        wrong.push(`${where}: the engine alone gives the same, ${fmt(o.got)}`);
+    }
+  return wrong;
 }
 
 const modes: SweepMode[] = ["Normal", "Visual", "Visual line", "Visual block", "Insert", "Replace"];
@@ -360,17 +404,23 @@ for (const kind of kinds) {
       const outcomes: Outcome[] = [];
       for (const c of rows) outcomes.push(await runRow(rowPage, page, kind, c));
       const differs = outcomes.filter((o) => !same(o.got, o.nvim));
-      const unexpected = outcomes.filter((o) => !same(o.got, o.expected));
+      const unexpected = outcomes.filter((o) => !o.expected.some((e) => same(o.got, e)));
       mkdirSync("test-results/sweep", { recursive: true });
       writeFileSync(
         `test-results/sweep/${kind.name} ${mode}.json`.replace(/ /g, "-"),
         JSON.stringify({ kind: kind.name, mode, rows: rows.length, differs, unexpected }, null, 1),
       );
-      if (kind.reference) return;
+      if (kind.reference) {
+        expect(
+          wrongOwners(outcomes),
+          `${testInfo.title}: exceptions whose owner the engine alone's result contradicts`,
+        ).toEqual([]);
+        return;
+      }
       expect(
         unexpected.map(
           (o) =>
-            `${o.row}: VimText ${fmt(o.got)}, expected ${fmt(o.expected)}${o.why ? "" : " (Neovim)"}` +
+            `${o.row}: VimText ${fmt(o.got)}, expected ${o.expected.map(fmt).join(" or ")}${o.why ? "" : " (Neovim)"}` +
             `${o.pageKeys.length ? `, the page saw ${o.pageKeys.join(" ")}` : ""}` +
             `\n  exception: ${JSON.stringify({ row: o.row, kinds: [o.kind], got: o.got })}`,
         ),

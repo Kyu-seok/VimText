@@ -573,7 +573,7 @@ rows(
   "Rx<Esc>.",
   "Rab<Esc>u",
   "Rab<Esc>j.",
-  "!Rab<CR>c<Esc>",
+  "Rab<CR>c<Esc>",
   "Rab<C-w><Esc>",
   "Rab<C-u><Esc>",
   "R<C-o>wZ<Esc>",
