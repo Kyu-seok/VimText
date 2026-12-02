@@ -72,7 +72,11 @@ const MAX_LINE_PAIRS = 1_000_000;
  * out, and each run of changed lines is narrowed like `diffText`. Several
  * changes made at once (two `dd` far apart) are then written as several small
  * edits, never as one that rewrites the unchanged lines between them, an
- * Atom's among them.
+ * Atom's among them. A run with as many lines on each side, lines changed in
+ * place (`>` or a blockwise Insert over several lines), is narrowed line by
+ * line, so no span crosses a line break both texts keep: written as one, from
+ * a line's start to the next line's, Slate kept the break the span replaced
+ * and the span's own break added a block (#149).
  */
 export function diffHunks(oldText: string, newText: string): Hunk[] {
   const a = oldText.split("\n");
@@ -106,13 +110,8 @@ export function diffHunks(oldText: string, newText: string): Hunk[] {
     }
   }
   const common = (i: number, j: number) => lcs[i - pre]![j - pre]!;
-  // A run of unmatched lines spans from the end of the shared line before it
-  // to the start of the shared line after it, the newlines between included.
   const hunks: Hunk[] = [];
-  let fromOld = pre > 0 ? startA[pre - 1]! + a[pre - 1]!.length : 0;
-  let fromNew = pre > 0 ? startB[pre - 1]! + b[pre - 1]!.length : 0;
-  const close = (toOld: number, toNew: number) => {
-    if (fromOld === toOld && fromNew === toNew) return;
+  const narrow = (fromOld: number, toOld: number, fromNew: number, toNew: number) => {
     const d = diffText(oldText.slice(fromOld, toOld), newText.slice(fromNew, toNew));
     if (d.start === d.endOld && d.start === d.endNew) return;
     hunks.push({
@@ -122,22 +121,45 @@ export function diffHunks(oldText: string, newText: string): Hunk[] {
       toNew: fromNew + d.endNew,
     });
   };
+  /** The run of unmatched lines `a[i0..i1)` and `b[j0..j1)`. */
+  const close = (i0: number, i1: number, j0: number, j1: number) => {
+    if (i1 - i0 === j1 - j0) {
+      for (let k = 0; k < i1 - i0; k++)
+        narrow(
+          startA[i0 + k]!,
+          startA[i0 + k]! + a[i0 + k]!.length,
+          startB[j0 + k]!,
+          startB[j0 + k]! + b[j0 + k]!.length,
+        );
+      return;
+    }
+    // From the end of the shared line before the run to the start of the one
+    // after it, the newlines between included.
+    narrow(
+      i0 > 0 ? startA[i0]! - 1 : 0,
+      i1 < a.length ? startA[i1]! : oldText.length,
+      j0 > 0 ? startB[j0]! - 1 : 0,
+      j1 < b.length ? startB[j1]! : newText.length,
+    );
+  };
   let i = pre;
   let j = pre;
+  // Where the run of unmatched lines being walked starts.
+  let i0 = pre;
+  let j0 = pre;
   while (i < n || j < m) {
     if (i < n && j < m && a[i] === b[j]) {
-      close(startA[i]!, startB[j]!);
-      fromOld = startA[i]! + a[i]!.length;
-      fromNew = startB[j]! + b[j]!.length;
+      close(i0, i, j0, j);
       i++;
       j++;
+      i0 = i;
+      j0 = j;
     } else if (j < m && (i === n || common(i, j + 1) >= common(i + 1, j))) {
       j++;
     } else {
       i++;
     }
   }
-  if (suf > 0) close(startA[n]!, startB[m]!);
-  else close(oldText.length, newText.length);
+  close(i0, n, j0, m);
   return hunks;
 }

@@ -189,6 +189,42 @@ test("o and linewise p open a new block below; r<CR> splits a line without losin
 });
 
 /**
+ * An edit at the start of two blocks is two edits, one in each block (#149).
+ * Written as one, from the first block's start to the second's, Slate would
+ * keep the break between them (its `unhangRange` ends such a range at the
+ * first block's end) and the write's own break would add a block.
+ */
+test("Vj> indents both blocks, each keeping its kind (#149)", async ({ page }) => {
+  await page.keyboard.type("Vj>");
+  await expect
+    .poll(() => slateDoc(page))
+    .toEqual([
+      "  the <b>quick brown</b> fox",
+      "h1:  a heading",
+      "li:first item",
+      "li:second item",
+      "last line",
+    ]);
+});
+
+test("a blockwise Insert at the start of two blocks goes in at the start of each (#149)", async ({
+  page,
+}) => {
+  await page.keyboard.press("Control+v");
+  await page.keyboard.type("jIab");
+  await page.keyboard.press("Escape");
+  await expect
+    .poll(() => slateDoc(page))
+    .toEqual([
+      "abthe <b>quick brown</b> fox",
+      "h1:aba heading",
+      "li:first item",
+      "li:second item",
+      "last line",
+    ]);
+});
+
+/**
  * Writes back to back: a count, `.` and a macro typed as fast as Playwright
  * types make each write follow the one before with no key's worth of time
  * between them, and a macro that edits two lines makes one write of two
