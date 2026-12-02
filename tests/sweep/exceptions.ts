@@ -82,11 +82,6 @@ const WHY = {
     reason:
       "Insert typing is the Field's own (DESIGN.md \"Ownership of text, by Mode\"): a textarea's or contenteditable's Enter keeps no indent, where the oracle's autoindent, the engine's for o and O, keeps it",
   },
-  ctrlTD: {
-    owner: "page",
-    issue: 141,
-    reason: "Insert-mode Ctrl-T and Ctrl-D reach the Field instead of indenting",
-  },
   ctrlC: {
     owner: "design",
     reason:
@@ -199,30 +194,6 @@ export const sweepExceptions: readonly SweepException[] = [
     kinds: ["contenteditable", "monaco", "monaco edit-context", "textarea"],
     got: { text: ["", "jumps over the lazy dog", "third line here"], cursor: [0, 0] },
     why: WHY.insertCtrlW,
-  },
-  {
-    row: "Insert: i<C-d><Esc> on indent 1:4",
-    kinds: ["contenteditable", "monaco", "monaco edit-context", "textarea"],
-    got: { text: ["  if x:", "     = 1", "  end"], cursor: [1, 3] },
-    why: WHY.ctrlTD,
-  },
-  {
-    row: "Insert: i<C-d><Esc> on prose 0:4",
-    kinds: ["contenteditable", "monaco", "monaco edit-context", "textarea"],
-    got: { text: ["the uick brown fox", "jumps over the lazy dog", "third line here"], cursor: [0, 3] },
-    why: WHY.ctrlTD,
-  },
-  {
-    row: "Insert: i<C-t><Esc> on indent 1:4",
-    kinds: ["contenteditable", "monaco", "monaco edit-context", "textarea"],
-    got: { text: ["  if x:", "   y  = 1", "  end"], cursor: [1, 4] },
-    why: WHY.ctrlTD,
-  },
-  {
-    row: "Insert: i<C-t><Esc> on prose 0:4",
-    kinds: ["contenteditable", "monaco", "monaco edit-context", "textarea"],
-    got: { text: ["theq uick brown fox", "jumps over the lazy dog", "third line here"], cursor: [0, 4] },
-    why: WHY.ctrlTD,
   },
   {
     row: "Insert: ihi<C-c> on prose 0:4",

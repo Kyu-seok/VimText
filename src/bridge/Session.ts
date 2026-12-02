@@ -32,7 +32,7 @@ function isEscape(e: KeyboardEvent): boolean {
 function isInsertModeVimKey(e: KeyboardEvent): boolean {
   if (isEscape(e)) return true;
   if (!e.ctrlKey || e.metaKey || e.altKey) return false;
-  return e.key === "o" || e.key === "r" || e.key === "u" || e.key === "w";
+  return ["d", "o", "r", "t", "u", "w"].includes(e.key);
 }
 
 /** A key that would type a character if the page saw it. */

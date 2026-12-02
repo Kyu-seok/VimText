@@ -51,8 +51,9 @@ documented escape hatch (ADR 0001).
 
 - _Insert_: the real Field owns typing (IME, autocomplete, site handlers all native). The
   mirror follows via `input` events. VimText intercepts only the mode-switch keys (`Esc`,
-  `Ctrl+[`) and a whitelist of Vim insert keys: `Ctrl-o`, `Ctrl-r {reg}`, `Ctrl-u`, and
-  `Ctrl-w` where the platform lets a page see it. While the engine is waiting for the rest
+  `Ctrl+[`) and a whitelist of Vim insert keys: `Ctrl-o`, `Ctrl-r {reg}`, `Ctrl-d`, `Ctrl-u`,
+  and `Ctrl-t` and `Ctrl-w` where the platform lets a page see them. `Ctrl-t` and `Ctrl-d`
+  indent and unindent the line (#141). While the engine is waiting for the rest
   of a whitelisted key (the register after `Ctrl-r`), the keys that complete it are its too.
   A Monaco Field (ADR 0010) has no `input` event to follow: the mirror takes what Monaco
   wrote, its closed brackets, indents and accepted suggestions with it, when the next key
