@@ -58,6 +58,9 @@ documented escape hatch (ADR 0001).
   wrote, its closed brackets, indents and accepted suggestions with it, when the next key
   VimText takes reads the Field, Esc at the latest, as one change of the Insert's undo step
   (#120). That Esc also closes Monaco's suggestion popup, which Monaco's own Esc would have.
+  In a blockwise Insert (`<C-v>` then `I`, `A`, `c`) the Field types on the block's first
+  line and the mirror puts the same change in on every line of the block, which the render
+  writes into the Field as it is typed (docs/engine-seams.md, "Blockwise Insert").
 - _Every other Mode_ (Normal, Visual ×3, Replace, Command-line): the engine owns the text.
   VimText writes through to the Field with the native value setter + synthetic `input`
   event (framework-safe; React/Vue-controlled inputs keep our edits).
@@ -389,7 +392,14 @@ restarts at 0.1.0. Upstream engine tests are not re-run here. A second Playwrigh
 the e2e config, so a bare `playwright test` runs `e2e` alone), drives the same launcher at
 1280×800 against a comment-form fixture and rewrites the store screenshots under `docs/store/`,
 and renders the store icon and promo tiles from their sources there (`store-art.spec.ts`);
-it is outside the gate, so PNG churn never fails `npm run check`.
+it is outside the gate, so PNG churn never fails `npm run check`. The key sweep
+(`tests/e2e/sweep.spec.ts`) runs each row of a case table (`tests/sweep/cases.ts`: keys, a
+start text and cursor) on every Field kind and compares the text, cursor and Mode with Neovim's
+(`tests/sweep/oracle.json`, which `npm run sweep:oracle` writes from `nvim -u NONE`, so neither
+the gate nor CI needs Neovim), or with the row's known difference (`tests/sweep/exceptions.ts`,
+each with its issue or reason). The gate runs the rows marked smoke; `npm run sweep` runs all of
+them beside the engine alone on a plain CodeMirror page (`tests/fixtures/codemirror.ts`), and
+`npm run sweep:table` prints each difference with whose it is.
 
 ## Accepted limitations
 

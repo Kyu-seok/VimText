@@ -1,4 +1,4 @@
-import { ChangeSet, EditorSelection, Text } from "@codemirror/state";
+import { ChangeSet, EditorSelection, Text, type TransactionSpec } from "@codemirror/state";
 import type { Field } from "../field/Field";
 import { diffText, diffTextAtCaret } from "../field/diff";
 import { ATOM_CHAR } from "../field/atoms";
@@ -566,9 +566,37 @@ export class Session {
     const opensStep = this.firstInsertSync && !this.joinNextInsert;
     this.firstInsertSync = false;
     view.dispatch({
-      changes: { from, to: main.to, insert },
-      selection: EditorSelection.cursor(from + insert.length),
+      ...(this.atEveryCursor(from, main.to, insert) ?? {
+        changes: { from, to: main.to, insert },
+        selection: EditorSelection.cursor(from + insert.length),
+      }),
       userEvent: opensStep ? "input.type.compose.start" : "input.type.compose",
+    });
+  }
+
+  /**
+   * A blockwise Insert (`<C-v>` then `I`, `A`, `c`): the engine leaves a
+   * cursor on each line of the block (`selectForInsert`) for CodeMirror's
+   * typing to fill at once, and the Field has one caret, the first line's. A
+   * change the Field made there (`from`..`to` becomes `insert`) goes in at
+   * every cursor, as CodeMirror's own typing puts it, and the render writes
+   * the other lines into the Field. Each cursor stands where the Field's caret
+   * does in its copy, `back` characters before the insert's end (Monaco closes
+   * a bracket after its caret). Null when the mirror holds one cursor, or the
+   * change is not at the first line's, or breaks a line: Vim repeats no block
+   * Insert that holds a line break.
+   */
+  private atEveryCursor(from: number, to: number, insert: string, back = 0): TransactionSpec | null {
+    const state = this.mirror.view.state;
+    const main = state.selection.main;
+    if (state.selection.ranges.length < 2 || !main.empty || from > main.head || to < main.head) return null;
+    if (insert.includes("\n")) return null;
+    const caret = insert.length - Math.min(insert.length, Math.max(0, back));
+    return state.changeByRange((range) => {
+      const line = state.doc.lineAt(range.head);
+      const at = Math.max(line.from, range.head - (main.head - from));
+      const end = Math.min(line.to, range.head + (to - main.head));
+      return { changes: { from: at, to: end, insert }, range: EditorSelection.cursor(at + caret) };
     });
   }
 
@@ -651,12 +679,7 @@ export class Session {
       // Typing ends at the Field's caret, which tells where among the same
       // characters it went: the engine repeats that text with `.`.
       const { start, endOld, endNew } = insert ? diffTextAtCaret(doc, text, sel.head) : diffText(doc, text);
-      const changes = view.state.changes({ from: start, to: endOld, insert: text.slice(start, endNew) });
-      const newDoc = changes.apply(view.state.doc);
-      // The Field's caret is where the cursor goes, unless the engine's own
-      // focus left it there: then the cursor stays on its character (#88).
-      const kept = this.focusingForEngine;
-      const head = kept ? changes.mapPos(view.state.selection.main.head) : Math.min(sel.head, text.length);
+      const inserted = text.slice(start, endNew);
       let userEvent = provoked ? "input.type.compose" : "input.type";
       if (insert) {
         // A provoked rewrite joins the engine change that provoked it (a Ctrl-r
@@ -665,15 +688,26 @@ export class Session {
         userEvent = opensStep ? "input.type.compose.start" : "input.type.compose";
         this.firstInsertSync = false;
       }
-      view.dispatch({
-        changes,
-        // A Visual selection kept through that focus maps through the change by itself.
-        selection:
-          kept && this.mirror.vim.visualMode
-            ? undefined
-            : EditorSelection.cursor(insert ? head : clipToLine(newDoc, head)),
-        userEvent,
-      });
+      const block = insert ? this.atEveryCursor(start, endOld, inserted, endNew - sel.head) : null;
+      if (block) {
+        view.dispatch({ ...block, userEvent });
+        this.scheduleRender();
+      } else {
+        const changes = view.state.changes({ from: start, to: endOld, insert: inserted });
+        // The Field's caret is where the cursor goes, unless the engine's own
+        // focus left it there: then the cursor stays on its character (#88).
+        const kept = this.focusingForEngine;
+        const head = kept ? changes.mapPos(view.state.selection.main.head) : Math.min(sel.head, text.length);
+        view.dispatch({
+          changes,
+          // A Visual selection kept through that focus maps through the change by itself.
+          selection:
+            kept && this.mirror.vim.visualMode
+              ? undefined
+              : EditorSelection.cursor(insert ? head : clipToLine(changes.apply(view.state.doc), head)),
+          userEvent,
+        });
+      }
     }
     if (changed || replaced) {
       if (replaced) this.mirror.forgetPast();

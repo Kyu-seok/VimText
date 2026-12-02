@@ -7,12 +7,21 @@
     "popup/popup.ts",
     "options/options.ts",
     "tools/*.mjs",
+    "tools/*.ts",
     "tests/fixtures/react.tsx",
     "tests/fixtures/prosemirror.ts",
     "tests/fixtures/quill.ts",
     "tests/fixtures/lexical.ts",
     "tests/fixtures/slate.ts",
-    "tests/fixtures/monaco.ts"
+    "tests/fixtures/monaco.ts",
+    "tests/fixtures/codemirror.ts"
   ],
-  "project": ["src/**/*.ts", "popup/**/*.ts", "options/**/*.ts", "tools/**/*.mjs", "tests/**/*.{ts,tsx}"]
+  "project": [
+    "src/**/*.ts",
+    "popup/**/*.ts",
+    "options/**/*.ts",
+    "tools/**/*.mjs",
+    "tools/**/*.ts",
+    "tests/**/*.{ts,tsx}"
+  ]
 }

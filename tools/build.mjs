@@ -35,7 +35,8 @@ const ctx = await esbuild.context({
 // ProseMirror, Quill, Lexical and Slate builds are npm modules, the first two with
 // their stylesheets (tests/fixtures/prosemirror.ts, quill.ts, lexical.ts, slate.ts).
 // Monaco (tests/fixtures/monaco.ts) comes with its stylesheet, its icon font
-// inlined in it, and its editor worker as a file of its own.
+// inlined in it, and its editor worker as a file of its own. The Vim engine
+// alone on a plain CodeMirror (tests/fixtures/codemirror.ts) is the key sweep's reference.
 async function buildFixtures() {
   await esbuild.build({
     ...common,
@@ -46,6 +47,7 @@ async function buildFixtures() {
       lexical: "tests/fixtures/lexical.ts",
       slate: "tests/fixtures/slate.ts",
       monaco: "tests/fixtures/monaco.ts",
+      codemirror: "tests/fixtures/codemirror.ts",
       "monaco.worker": "monaco-editor/esm/vs/editor/editor.worker.js",
     },
     loader: { ".ttf": "dataurl" },

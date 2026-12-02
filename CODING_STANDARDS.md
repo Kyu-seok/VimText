@@ -23,7 +23,7 @@ Read during review. Terms as defined in `GLOSSARY.md`.
 
 Enforced in `npm run check`, listed here so the reviewer knows it is covered:
 
-- `tools/check-imports.mjs`: `@replit/codemirror-vim` and `@codemirror/{view,commands,language,search}` are imported only under `src/engine/`. `@codemirror/state` is shared vocabulary (positions, selections) and may be used anywhere in `src/`.
+- `tools/check-imports.mjs`: `@replit/codemirror-vim` and `@codemirror/{view,commands,language,search}` are imported only under `src/engine/`, and in one test fixture, `tests/fixtures/codemirror.ts`, the engine alone with no VimText that the key sweep checks its verdicts against (#145). `@codemirror/state` is shared vocabulary (positions, selections) and may be used anywhere in `src/`.
 - `tools/check-imports.mjs`: `chrome.*` appears under `src/` only in the adapter files its `chromeAdapters` set names (the tool is the one list). Everything else, `src/content/` included, runs in a plain Chromium page so the unit suite can drive it.
 - Playwright `failOnFlakyTests` (`playwright.config.ts`): an e2e test that passes only on its retry fails the gate; the retry stays so its trace tells a flake from a regression.
 - `.husky/commit-msg` (`tools/check-owner-decision.mjs`): a commit that changes this file or an existing ADR carries an `Owner-decision: #<issue>` trailer (rule 10).

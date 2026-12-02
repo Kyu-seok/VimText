@@ -15,4 +15,5 @@ tests/fixtures/slate.js
 tests/fixtures/monaco.js
 tests/fixtures/monaco.css
 tests/fixtures/monaco.worker.js
+tests/fixtures/codemirror.js
 .claude/worktrees/
