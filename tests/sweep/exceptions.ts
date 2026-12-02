@@ -82,11 +82,6 @@ const WHY = {
     reason:
       "Insert typing is the Field's own (DESIGN.md \"Ownership of text, by Mode\"): a textarea's or contenteditable's Enter keeps no indent, where the oracle's autoindent, the engine's for o and O, keeps it",
   },
-  arrowRace: {
-    owner: "VimText",
-    issue: 142,
-    reason: "contenteditable: an arrow key typed while VimText's write settles goes to the stale caret",
-  },
   ctrlTD: {
     owner: "page",
     issue: 141,
@@ -206,15 +201,6 @@ export const sweepExceptions: readonly SweepException[] = [
     why: WHY.insertCtrlW,
   },
   {
-    row: "Insert: ahi<Left>X<Esc> on prose 0:4",
-    kinds: ["contenteditable"],
-    race: [
-      "nvim",
-      { text: ["the qhiXuick brown fox", "jumps over the lazy dog", "third line here"], cursor: [0, 7] },
-    ],
-    why: WHY.arrowRace,
-  },
-  {
     row: "Insert: i<C-d><Esc> on indent 1:4",
     kinds: ["contenteditable", "monaco", "monaco edit-context", "textarea"],
     got: { text: ["  if x:", "     = 1", "  end"], cursor: [1, 3] },
@@ -247,15 +233,6 @@ export const sweepExceptions: readonly SweepException[] = [
       mode: "INSERT",
     },
     why: WHY.ctrlC,
-  },
-  {
-    row: "Insert: ihi<Down>X<Esc> on prose 0:4",
-    kinds: ["contenteditable"],
-    race: [
-      "nvim",
-      { text: ["the hiXquick brown fox", "jumps over the lazy dog", "third line here"], cursor: [0, 6] },
-    ],
-    why: WHY.arrowRace,
   },
   {
     row: "Insert: Ox<Esc> on indent 1:4",

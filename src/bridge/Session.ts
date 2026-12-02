@@ -40,6 +40,22 @@ function isUnmodifiedPrintable(e: KeyboardEvent): boolean {
   return !e.ctrlKey && !e.metaKey && e.key.length === 1;
 }
 
+/**
+ * Where an arrow key typed in Insert moves a caret at `head`: a character
+ * left or right, or the same column a line up or down, clipped to that line.
+ * Null for any other key.
+ */
+function arrowTarget(doc: Text, head: number, key: string): number | null {
+  if (key === "ArrowLeft") return Math.max(0, head - 1);
+  if (key === "ArrowRight") return Math.min(doc.length, head + 1);
+  if (key !== "ArrowUp" && key !== "ArrowDown") return null;
+  const line = doc.lineAt(head);
+  const to = line.number + (key === "ArrowUp" ? -1 : 1);
+  if (to < 1 || to > doc.lines) return head;
+  const target = doc.line(to);
+  return Math.min(target.to, target.from + head - line.from);
+}
+
 /** The browser's own undo/redo. Outside Insert the engine's history is the only one. */
 function isNativeHistoryKey(e: KeyboardEvent): boolean {
   if (e.altKey || !(e.ctrlKey || e.metaKey)) return false;
@@ -548,11 +564,21 @@ export class Session {
    * the page's editor may not have taken it yet, and typed natively the key
    * would land at the editor's stale selection (#64). A
    * character, Backspace and a multi-line Field's Enter are typed into the
-   * mirror instead, as the Field's own typing would sync into it, and land
-   * with the merged render. Any other key stays the page's.
+   * mirror instead, as the Field's own typing would sync into it, and an
+   * arrow moves the mirror's cursor (#142); they land with the merged render.
+   * Any other key stays the page's.
    */
   private typeWhileWriting(e: KeyboardEvent): void {
     const plain = !e.ctrlKey && !e.metaKey && !e.altKey;
+    const view = this.mirror.view;
+    const main = view.state.selection.main;
+    const moved = plain && !e.shiftKey ? arrowTarget(view.state.doc, main.head, e.key) : null;
+    if (moved !== null) {
+      e.preventDefault();
+      e.stopPropagation();
+      view.dispatch({ selection: EditorSelection.cursor(moved) });
+      return;
+    }
     let insert: string;
     if (plain && e.key.length === 1) insert = e.key;
     else if (plain && e.key === "Enter" && !this.field.singleLine) insert = "\n";
@@ -560,8 +586,6 @@ export class Session {
     else return;
     e.preventDefault();
     e.stopPropagation();
-    const view = this.mirror.view;
-    const main = view.state.selection.main;
     const from = main.empty && !insert ? Math.max(0, main.from - 1) : main.from;
     const opensStep = this.firstInsertSync && !this.joinNextInsert;
     this.firstInsertSync = false;
