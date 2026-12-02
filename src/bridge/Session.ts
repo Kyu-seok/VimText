@@ -56,6 +56,11 @@ function arrowTarget(doc: Text, head: number, key: string): number | null {
   return Math.min(target.to, target.from + head - line.from);
 }
 
+/** A Cmd or Ctrl combo (Key Policy row 3), not the modifier pressed alone. */
+function isCombo(e: KeyboardEvent): boolean {
+  return (e.ctrlKey || e.metaKey) && e.key !== "Control" && e.key !== "Meta";
+}
+
 /** The browser's own undo/redo. Outside Insert the engine's history is the only one. */
 function isNativeHistoryKey(e: KeyboardEvent): boolean {
   if (e.altKey || !(e.ctrlKey || e.metaKey)) return false;
@@ -552,9 +557,24 @@ export class Session {
       // in a textarea. In Replace mode Enter breaks the line, as Vim's does.
       e.preventDefault();
       e.stopPropagation();
+    } else if (!this.nativeInsert && isCombo(e)) {
+      // Key Policy row 3: the key is the page's, and its answer (macOS's
+      // Ctrl-A moving the caret) lands after this listener has returned.
+      setTimeout(this.readFieldAfterPage);
     }
     this.render();
   }
+
+  /**
+   * The page has answered a key VimText left it: the Field is read, as the
+   * next key would read it, so a caret the answer moved ends a Visual
+   * selection now and the Cursor is drawn there (#148).
+   */
+  private readFieldAfterPage = (): void => {
+    if (this.destroyed || !this.field.hasFocus()) return;
+    this.syncFromField();
+    this.render();
+  };
 
   /**
    * A key typed in Insert while a write is pending (ADR 0008): the Field's

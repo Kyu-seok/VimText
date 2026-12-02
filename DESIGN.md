@@ -99,6 +99,8 @@ reaches them:
 1. Keys the engine knows: consumed.
 2. Printable keys the engine doesn't know: swallowed (Vim beeps).
 3. Cmd/Ctrl combos the engine doesn't bind: Pass-through (Cmd+C/V/X, Cmd/Ctrl+Enter, Cmd+W, Cmd+L…), except the undo/redo shortcuts above.
+   The Field is read once the page has answered the key, as the next key would read it: a
+   caret the answer moved ends a Visual selection then, not at the next key (#148).
 4. `Tab`/`Shift+Tab`: Pass-through (focus navigation).
 5. `Esc`/`Ctrl+[` while already in Normal: Pass-through (lets site modals close on 2nd press).
 6. `Enter` on a Single-line Field in plain Normal (no pending count or operator): Pass-through
