@@ -70,11 +70,23 @@ async function saveSettings(settings: Settings): Promise<void> {
   await chrome.storage.sync.set({ settings });
 }
 
-export async function updateSettings(patch: (s: Settings) => void): Promise<Settings> {
-  const s = await loadSettings();
-  patch(s);
-  await saveSettings(s);
-  return s;
+/** The last update this context started; the next one reads the settings after it is stored. */
+let lastUpdate: Promise<unknown> = Promise.resolve();
+
+/**
+ * Reads the settings, applies `patch` and stores them whole, after every update this context
+ * started before it: two run side by side would read the same settings, and the later write
+ * would drop the earlier change (#152). A failed update does not stop the next one.
+ */
+export function updateSettings(patch: (s: Settings) => void): Promise<Settings> {
+  const update = lastUpdate.then(async () => {
+    const s = await loadSettings();
+    patch(s);
+    await saveSettings(s);
+    return s;
+  });
+  lastUpdate = update.catch(() => {});
+  return update;
 }
 
 /** Calls `handler` with fresh settings whenever they change in any context. */

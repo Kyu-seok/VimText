@@ -81,36 +81,36 @@ function render(settings: Settings): void {
   loadError.hidden = true;
 }
 
+// Each change takes the control's value as the person leaves it: its update may wait for an
+// earlier one, whose stored settings `render` puts back in the controls first (#152).
 saveVimrc.addEventListener("click", () => {
+  const text = vimrc.value;
   void updateSettings((s) => {
-    s.vimrc = vimrc.value;
+    s.vimrc = text;
   }).then(() => {
     // The errors render from the storage change the save triggers (`watchSettings`).
     vimrcStatus.textContent = "Saved. Applies on the next Field activation.";
     setTimeout(() => (vimrcStatus.textContent = ""), 3000);
   });
 });
-surround.addEventListener(
-  "change",
-  () =>
-    void updateSettings((s) => {
-      s.plugins.surround = surround.checked;
-    }),
-);
-targets.addEventListener(
-  "change",
-  () =>
-    void updateSettings((s) => {
-      s.plugins.targets = targets.checked;
-    }),
-);
-monacoField.addEventListener(
-  "change",
-  () =>
-    void updateSettings((s) => {
-      s.monacoField = monacoField.checked;
-    }),
-);
+surround.addEventListener("change", () => {
+  const on = surround.checked;
+  void updateSettings((s) => {
+    s.plugins.surround = on;
+  });
+});
+targets.addEventListener("change", () => {
+  const on = targets.checked;
+  void updateSettings((s) => {
+    s.plugins.targets = on;
+  });
+});
+monacoField.addEventListener("change", () => {
+  const on = monacoField.checked;
+  void updateSettings((s) => {
+    s.monacoField = on;
+  });
+});
 
 // Disabled in options.html until the first render, so what is entered before it is not
 // overwritten (#150); enabled whatever that render does, so a failed one locks no one out.
