@@ -1,3 +1,8 @@
 # A merge that changed the lockfile (a branch adding a dev dependency) leaves
 # node_modules stale, and the next typecheck fails on missing modules.
 git diff --quiet ORIG_HEAD HEAD -- package-lock.json || npm ci
+
+# The extension loaded unpacked is this checkout's dist/: rebuilt after every merge or pull,
+# so it is never older than the code. A stale dist/ was reloaded and tested by hand after
+# the Monaco Field landed (2026-11-30).
+npm run build >/dev/null 2>&1 || echo "post-merge: npm run build failed; dist/ is stale. Run it to see why."
