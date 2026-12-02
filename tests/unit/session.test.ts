@@ -158,6 +158,16 @@ describe("Insert mode", () => {
     keydown("u", { ctrlKey: true });
     expect(ta.value).toMatch(/^\njumps/);
   });
+
+  it("Ctrl-t and Ctrl-d indent and unindent the line, and Insert goes on (#141)", () => {
+    keys("wi");
+    expect(keydown("t", { ctrlKey: true }).defaultPrevented).toBe(true);
+    expect(ta.value).toMatch(/^ {2}the quick brown fox\n/);
+    expect(session.mode).toBe("insert");
+    expect(keydown("d", { ctrlKey: true }).defaultPrevented).toBe(true);
+    expect(ta.value).toMatch(/^the quick brown fox\n/);
+    expect(session.mode).toBe("insert");
+  });
 });
 
 describe("Replace mode", () => {
