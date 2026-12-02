@@ -9,8 +9,9 @@ done
 [ "$only_deletes" = yes ] && exit 0
 
 # A run that already passed on the very tree being pushed is not made again
-# (tools/tree-stamp.mjs): any other tree, or anything uncommitted, gets the run.
-node tools/tree-stamp.mjs passed || npm run check
+# (tools/tree-stamp.mjs): any other tree, or anything uncommitted, gets the run. It runs under the
+# lock every worktree shares (tools/gate-lock.mjs): two gates at once overload the machine.
+node tools/tree-stamp.mjs passed || node tools/gate-lock.mjs npm run check
 
 # The rich-editor specs again, repeated on four workers, when the push touches
 # the write path (the Monaco Field's page-world script included), the fixtures,
@@ -20,5 +21,5 @@ node tools/tree-stamp.mjs passed || npm run check
 # passed four implementers' gates and the review, and surfaced only by chance.
 base=$(git merge-base HEAD origin/main 2>/dev/null || echo "")
 if [ -z "$base" ] || ! git diff --quiet "$base" HEAD -- src/field src/bridge src/ui src/page tests/fixtures tests/e2e/extension.ts tests/e2e/monaco.ts; then
-  node tools/tree-stamp.mjs passed editors || npm run test:e2e:editors
+  node tools/tree-stamp.mjs passed editors || node tools/gate-lock.mjs npm run test:e2e:editors
 fi
