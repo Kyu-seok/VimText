@@ -133,6 +133,20 @@ test.describe("the Monaco code editors checkbox", () => {
   });
 });
 
+// Each change reads the stored settings, applies itself and writes them all back
+// (#152). A second change made before the first is stored keeps the first.
+test("two Plugin checkboxes ticked back to back are both stored", async ({ page }) => {
+  await openOptions(page);
+  // One script, so the second click comes before the first change's read lands.
+  await page.evaluate(() => {
+    document.getElementById("plugin-surround")!.click();
+    document.getElementById("plugin-targets")!.click();
+  });
+  await expect
+    .poll(async () => (await storedSettings(page))?.plugins)
+    .toEqual({ surround: true, targets: true });
+});
+
 // The page reads the settings once as it opens; a person can act before that
 // read lands, the more so on a loaded machine (#150). Its controls take no input
 // until then, so the stored values the read returns overwrite nothing.
