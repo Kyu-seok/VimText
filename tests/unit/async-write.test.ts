@@ -27,8 +27,8 @@ import { statusText } from "./dom";
  *
  * Coverage (CODING_STANDARDS rule 5): Normal and Visual on a contenteditable
  * host in the document, Normal on a textarea and an input. Insert typing while
- * a write settles (`Session.typeWhileWriting`) on a multi-line host, a
- * Single-line host and a host in an open shadow root, a blockwise Insert's on
+ * a write settles (`Session.typeWhileWriting`), an arrow key among it (#142),
+ * on a multi-line host, a Single-line host and a host in an open shadow root, a blockwise Insert's on
  * the first and the last. Replace writes through
  * the same render, and its suite runs on this path too.
  */
@@ -132,6 +132,62 @@ describe("Keys pressed while a write is pending", () => {
     await session.settled();
     expect(blockTexts(host)).toEqual(["abc", "to", "y", "econd"]);
     expect(session.mode).toBe("normal");
+  });
+
+  it("an arrow typed in Insert meanwhile moves the engine's cursor, and the text after it lands there (#142)", async () => {
+    // `a` sets the caret, which the `x` write ahead of it has not let land:
+    // the Field's caret, where the page's own Left would act, is stale.
+    const { host, session } = open("<p>abc</p><p>second</p>");
+    keys("xahi");
+    expect(keydown("ArrowLeft").defaultPrevented).toBe(true);
+    keys("X");
+    keydown("Escape");
+    await session.settled();
+    expect(blockTexts(host)).toEqual(["bhXic", "second"]);
+  });
+
+  it("Down typed in Insert meanwhile moves the engine's cursor to the line below (#142)", async () => {
+    const { host, session } = open("<p>abc</p><p>second</p>");
+    keys("xihi");
+    expect(keydown("ArrowDown").defaultPrevented).toBe(true);
+    keys("X");
+    keydown("Escape");
+    await session.settled();
+    expect(blockTexts(host)).toEqual(["hibc", "seXcond"]);
+  });
+
+  it("on a Single-line host, an arrow typed in Insert meanwhile moves the engine's cursor (#142)", async () => {
+    const host = editableHost("<p>abc</p>", { attrs: { "aria-multiline": "false" } });
+    host.focus();
+    caretAt(host, 0);
+    const field = new ContentEditableField(host, true);
+    const session = new Session(field, { vimrc: "" });
+    current = {
+      session,
+      destroy() {
+        session.destroy();
+        field.destroy();
+      },
+    };
+    keys("xahi");
+    keydown("ArrowLeft");
+    keys("X");
+    keydown("Escape");
+    await session.settled();
+    expect(blockTexts(host)).toEqual(["bhXic"]);
+  });
+
+  it("on a host in an open shadow root, an arrow typed in Insert meanwhile moves the engine's cursor (#142)", async () => {
+    const component = document.createElement("div");
+    document.body.appendChild(component);
+    const root = component.attachShadow({ mode: "open" });
+    const { host, session } = open("<p>abc</p><p>second</p>", { parent: root });
+    keys("xahi");
+    keydown("ArrowLeft");
+    keys("X");
+    keydown("Escape");
+    await session.settled();
+    expect(blockTexts(host)).toEqual(["bhXic", "second"]);
   });
 
   // A blockwise Insert (docs/engine-seams.md "Blockwise Insert"): `x`'s write is pending while it is typed.

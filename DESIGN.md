@@ -255,7 +255,9 @@ but only the primary range is highlighted. The Normal-mode Cursor depends on the
   is a key typed while a write is still settling (the `o` or `cw` that entered Insert has
   not landed, so the caret is not yet where the text goes): a character, Backspace and a
   multi-line host's Enter are taken from the page and typed into the mirror, and land with
-  the merged write (#52); any other key stays the page's.
+  the merged write (#52); an unmodified arrow key moves the mirror's cursor, a character
+  left or right or the same column a line up or down, so the typing after it lands there
+  (#142); any other key stays the page's.
 - _Keys during a write_ (#52): a page that refuses a write also refuses what keys pressed
   while it settled made on top of it (the Status Line says so); a page that rewrites it
   keeps both, its rewrite mapped under the keys' change and joined to that change's undo
