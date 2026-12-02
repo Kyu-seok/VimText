@@ -129,11 +129,11 @@ const WHY = {
     reason:
       "u after o and typing takes back the Insert joined to o, and leaves the cursor where o moved it, the line's end",
   },
-  visualGCtrlA: {
-    owner: "VimText",
-    issue: 148,
+  monacoCtrlA: {
+    owner: "page",
+    issue: 136,
     reason:
-      "g Ctrl-A, which the engine does not bind (#136), leaves VimText in Visual, where the engine alone ends in Normal",
+      "g Ctrl-A, which the engine does not bind, is the page's key: Monaco's Ctrl-A puts the cursor at its line's start",
   },
   replaceEnterRace: {
     owner: "VimText",
@@ -641,8 +641,8 @@ export const sweepExceptions: readonly SweepException[] = [
   {
     row: "Visual block: <C-v>jjg<C-a> on nums 0:0",
     kinds: ["contenteditable", "monaco", "monaco edit-context", "textarea"],
-    got: { text: ["5", "10", "-1"], cursor: [2, 0], mode: "VISUAL BLOCK" },
-    why: WHY.visualGCtrlA,
+    got: { text: ["5", "10", "-1"], cursor: [2, 0] },
+    why: WHY.visualIncrement,
   },
   {
     row: "Visual block: <C-v>jjIx <Esc> on prose 0:0",
@@ -774,14 +774,14 @@ export const sweepExceptions: readonly SweepException[] = [
   {
     row: "Visual: vjjg<C-a> on nums 0:0",
     kinds: ["contenteditable", "textarea"],
-    got: { text: ["5", "10", "-1"], cursor: [0, 0], mode: "VISUAL" },
-    why: WHY.visualGCtrlA,
+    got: { text: ["5", "10", "-1"], cursor: [0, 0] },
+    why: WHY.visualIncrement,
   },
   {
     row: "Visual: vjjg<C-a> on nums 0:0",
     kinds: ["monaco", "monaco edit-context"],
-    got: { text: ["5", "10", "-1"], cursor: [2, 0], mode: "VISUAL" },
-    why: WHY.visualGCtrlA,
+    got: { text: ["5", "10", "-1"], cursor: [2, 0] },
+    why: WHY.monacoCtrlA,
   },
   {
     row: "Visual: vkd on prose 0:4",
