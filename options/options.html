@@ -62,7 +62,8 @@
         /* No box of its own: the margins around it collapse as they would without it. */
         display: contents;
       }
-      .load-error {
+      .load-error,
+      .notice {
         color: #b3261e;
       }
     </style>
@@ -79,6 +80,10 @@
       <textarea id="vimrc" spellcheck="false" placeholder="nnoremap Y y$&#10;nnoremap \x dd"></textarea>
       <ul id="vimrc-errors" class="errors"></ul>
       <p><button id="save-vimrc">Save vimrc</button> <span id="vimrc-status" class="muted"></span></p>
+      <p id="vimrc-changed" class="notice" role="status" hidden>
+        A vimrc was saved elsewhere while you edited this one. Save stores the text above in its place; reload
+        the page to see the other.
+      </p>
 
       <h2>Plugins</h2>
       <label

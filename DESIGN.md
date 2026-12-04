@@ -323,7 +323,9 @@ access to session storage (`setAccessLevel`). Nothing else runs there.
   also binds wins (as a user's vimrc beats a plugin's default maps in Vim). On save (and on open) the
   options page runs the text through a scratch mirror line by line and lists each failing line
   with the engine's message under the text box; a clean vimrc lists nothing. The content script
-  reports nothing for a bad line.
+  reports nothing for a bad line. Text typed into the box is kept until it is saved (#159): a
+  change to another setting leaves it, and a vimrc saved elsewhere replaces only a box holding
+  no edit; over an edit the page says one was saved instead.
 - Plugin toggles (surround, targets), off by default. A toggle takes effect at the next
   Activation in every tab, the rule the vimrc follows.
 - Popup: global on/off, Site Policy for the current Site, Mode of the focused Field. Two
