@@ -12,6 +12,7 @@ const vimrc = document.getElementById("vimrc") as HTMLTextAreaElement;
 const saveVimrc = document.getElementById("save-vimrc") as HTMLButtonElement;
 const vimrcStatus = document.getElementById("vimrc-status")!;
 const vimrcErrors = document.getElementById("vimrc-errors") as HTMLUListElement;
+const vimrcChanged = document.getElementById("vimrc-changed")!;
 const surround = document.getElementById("plugin-surround") as HTMLInputElement;
 const targets = document.getElementById("plugin-targets") as HTMLInputElement;
 const monacoField = document.getElementById("monaco-field") as HTMLInputElement;
@@ -70,8 +71,26 @@ function renderVimrcErrors(errors: VimrcError[]): void {
   }
 }
 
+/**
+ * The stored vimrc the box's text starts from: the one it last showed, or the text last saved
+ * from it. The box holds an edit while its text differs from this one (#159).
+ */
+let shownVimrc = "";
+
+/**
+ * Shows the stored vimrc in the box unless the box holds an edit, which is the person's until
+ * they save it; an edit a vimrc saved elsewhere would replace is kept, and the page says so.
+ */
+function renderVimrc(stored: string): void {
+  if (vimrc.value === shownVimrc || vimrc.value === stored) {
+    vimrc.value = stored;
+    shownVimrc = stored;
+  }
+  vimrcChanged.hidden = stored === shownVimrc;
+}
+
 function render(settings: Settings): void {
-  if (document.activeElement !== vimrc) vimrc.value = settings.vimrc;
+  renderVimrc(settings.vimrc);
   renderVimrcErrors(checkVimrc(settings.vimrc));
   surround.checked = settings.plugins.surround;
   targets.checked = settings.plugins.targets;
@@ -88,6 +107,9 @@ saveVimrc.addEventListener("click", () => {
   void updateSettings((s) => {
     s.vimrc = text;
   }).then(() => {
+    // Stored, the text is what the box starts from, also when the person typed on meanwhile.
+    shownVimrc = text;
+    vimrcChanged.hidden = true;
     // The errors render from the storage change the save triggers (`watchSettings`).
     vimrcStatus.textContent = "Saved. Applies on the next Field activation.";
     setTimeout(() => (vimrcStatus.textContent = ""), 3000);
