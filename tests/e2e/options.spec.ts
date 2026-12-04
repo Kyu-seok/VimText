@@ -1,9 +1,11 @@
+import type { BrowserContext } from "@playwright/test";
 import {
   test,
   expect,
   extensionId,
   openOptions,
   ready,
+  setPlugin,
   setSettings,
   holdStorageReads,
   releaseStorageReads,
@@ -234,9 +236,18 @@ test.describe("when the options page cannot render the stored settings", () => {
 // The page renders the stored settings on every change to them (`watchSettings`). A vimrc
 // typed and not saved is the person's until they save it (#159): a change to another setting
 // leaves it, and a vimrc saved elsewhere replaces only a box that holds no edit.
-test.describe("a vimrc typed and not saved", () => {
-  const typed = "nnoremap Y y$";
+const typed = "nnoremap Y y$";
+const savedElsewhere = "nnoremap Q q";
 
+/** Saves `text` as the vimrc from a second options page, another context than the test's page. */
+async function saveVimrcElsewhere(context: BrowserContext, text: string): Promise<void> {
+  const other = await context.newPage();
+  await openOptions(other);
+  await other.locator("#vimrc").fill(text);
+  await other.locator("#save-vimrc").click();
+}
+
+test.describe("a vimrc typed and not saved", () => {
   test("survives ticking a Plugin checkbox (#159)", async ({ page }) => {
     await openOptions(page);
     await page.locator("#vimrc").fill(typed);
@@ -272,17 +283,26 @@ test.describe("a vimrc typed and not saved", () => {
     await expect(page.locator("#vimrc")).toHaveValue(typed);
   });
 
+  test("survives a Plugin ticked in another options page (#159)", async ({ page, context }) => {
+    await openOptions(page);
+    await page.locator("#vimrc").fill(typed);
+    // The person moved on from the box before the other context's change.
+    await page.locator("#vimrc").blur();
+    await setPlugin(await context.newPage(), "surround", true);
+    // Rendered: the page shows the other context's change.
+    await expect(page.locator("#plugin-surround")).toBeChecked();
+    await expect(page.locator("#vimrc")).toHaveValue(typed);
+    await expect(page.locator("#vimrc-changed")).toBeHidden();
+  });
+
   test("is kept when a vimrc is saved in another options page, which the page says (#159)", async ({
     page,
     context,
   }) => {
     await openOptions(page);
     await page.locator("#vimrc").fill(typed);
-    const other = await context.newPage();
-    await openOptions(other);
-    await other.locator("#vimrc").fill("nnoremap Q q");
-    await other.locator("#save-vimrc").click();
-    await expect.poll(async () => (await storedSettings(page))?.vimrc).toBe("nnoremap Q q");
+    await saveVimrcElsewhere(context, savedElsewhere);
+    await expect.poll(async () => (await storedSettings(page))?.vimrc).toBe(savedElsewhere);
     await expect(page.locator("#vimrc-changed")).toBeVisible();
     await expect(page.locator("#vimrc-changed")).toContainText("saved elsewhere");
     await expect(page.locator("#vimrc")).toHaveValue(typed);
@@ -291,6 +311,49 @@ test.describe("a vimrc typed and not saved", () => {
     await page.locator("#save-vimrc").click();
     await expect.poll(async () => (await storedSettings(page))?.vimrc).toBe(typed);
     await expect(page.locator("#vimrc-changed")).toBeHidden();
+  });
+
+  test("typed on after Save is kept, and this page's save shows no notice when it renders before its write resolves (#159)", async ({
+    page,
+    context,
+  }) => {
+    // Holds this page's write twice, each until the test releases it: before it lands, so the
+    // person types on after Save first; then before its promise resolves, so the page renders
+    // the stored save (`watchSettings`) before the save's own `.then` runs.
+    await context.addInitScript(() => {
+      const sync = globalThis.chrome?.storage?.sync;
+      if (!sync) return;
+      const set = sync.set.bind(sync) as (...args: unknown[]) => Promise<void>;
+      let releaseWrite!: () => void;
+      const written = new Promise<void>((r) => (releaseWrite = r));
+      let releaseReply!: () => void;
+      const replied = new Promise<void>((r) => (releaseReply = r));
+      Object.assign(globalThis, { releaseWrite, releaseReply });
+      Object.assign(sync, {
+        set: async (...args: unknown[]) => {
+          await written;
+          await set(...args);
+          await replied;
+        },
+      });
+    });
+    // A bad line, so the page's render of the stored save shows: it lists the line.
+    const saved = `${typed}\nnotacommand foo`;
+    const typedOn = `${saved}\n${savedElsewhere}`;
+    await openOptions(page);
+    await page.locator("#vimrc").fill(saved);
+    await page.locator("#save-vimrc").click();
+    await page.locator("#vimrc").fill(typedOn);
+    await page.evaluate(() => (globalThis as unknown as { releaseWrite: () => void }).releaseWrite());
+    await expect(page.locator("#vimrc-errors li")).toHaveCount(1);
+    await expect(page.locator("#vimrc-changed")).toBeHidden();
+    await expect(page.locator("#vimrc")).toHaveValue(typedOn);
+
+    await page.evaluate(() => (globalThis as unknown as { releaseReply: () => void }).releaseReply());
+    await expect(page.locator("#vimrc-status")).toContainText("Saved");
+    await expect(page.locator("#vimrc-changed")).toBeHidden();
+    await expect(page.locator("#vimrc")).toHaveValue(typedOn);
+    expect((await storedSettings(page))?.vimrc).toBe(saved);
   });
 });
 
@@ -301,11 +364,8 @@ test("a vimrc saved in another options page replaces this page's box when it hol
   await openOptions(page);
   // Focused and not typed in: still no edit.
   await page.locator("#vimrc").focus();
-  const other = await context.newPage();
-  await openOptions(other);
-  await other.locator("#vimrc").fill("nnoremap Q q");
-  await other.locator("#save-vimrc").click();
-  await expect(page.locator("#vimrc")).toHaveValue("nnoremap Q q");
+  await saveVimrcElsewhere(context, savedElsewhere);
+  await expect(page.locator("#vimrc")).toHaveValue(savedElsewhere);
   await expect(page.locator("#vimrc-changed")).toBeHidden();
 });
 
@@ -314,16 +374,13 @@ test("a saved vimrc counts as no edit: a vimrc saved in another options page the
   context,
 }) => {
   await openOptions(page);
-  await page.locator("#vimrc").fill("nnoremap Y y$");
+  await page.locator("#vimrc").fill(typed);
   await page.locator("#save-vimrc").click();
   await expect(page.locator("#vimrc-status")).toContainText("Saved");
-  expect((await storedSettings(page))?.vimrc).toBe("nnoremap Y y$");
+  expect((await storedSettings(page))?.vimrc).toBe(typed);
   // Back in the box, as a person who goes on editing after a save.
   await page.locator("#vimrc").focus();
-  const other = await context.newPage();
-  await openOptions(other);
-  await other.locator("#vimrc").fill("nnoremap Q q");
-  await other.locator("#save-vimrc").click();
-  await expect(page.locator("#vimrc")).toHaveValue("nnoremap Q q");
+  await saveVimrcElsewhere(context, savedElsewhere);
+  await expect(page.locator("#vimrc")).toHaveValue(savedElsewhere);
   await expect(page.locator("#vimrc-changed")).toBeHidden();
 });
