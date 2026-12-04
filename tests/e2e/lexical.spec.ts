@@ -131,6 +131,24 @@ test("dd removes a block from Lexical's model; a real keystroke after it lands a
   await expect.poll(async () => (await modelText(page))[4]).toBe(`Qa cat ${ATOM} here`);
 });
 
+/**
+ * The keys that leave an empty block on Slate (#158, DESIGN.md "Accepted
+ * limitations") give Vim's text here, and one `u` brings it back.
+ */
+for (const [keys, deleted] of [
+  ["dd", 1],
+  ["2dd", 2],
+  ["Vjd", 2],
+] as const) {
+  test(`${keys} from the first line leaves Vim's text and u restores it (#158)`, async ({ page }) => {
+    const original = await modelText(page);
+    await page.keyboard.type(keys);
+    await expect.poll(() => modelText(page)).toEqual(original.slice(deleted));
+    await page.keyboard.type("u");
+    await expect.poll(() => modelText(page)).toEqual(original);
+  });
+}
+
 test("J and a Visual delete across lines merge Lexical's blocks; a real keystroke after each keeps them", async ({
   page,
 }) => {

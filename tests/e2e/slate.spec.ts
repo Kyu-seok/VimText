@@ -4,6 +4,7 @@ import {
   ready,
   activateAtStart,
   modelText,
+  modelSelection,
   statusText,
   submitForNotice,
   noticeLines,
@@ -139,6 +140,77 @@ test("dd removes a block from Slate's model; a real keystroke after it lands at 
   await expect.poll(() => modelText(page)).toEqual(["Za heading", "first item", "second item"]);
   await typeAfter(page, "Q");
   await expect.poll(async () => (await modelText(page))[2]).toBe("Qsecond item");
+});
+
+/**
+ * A linewise delete from the first line is one deletion from the text's start
+ * to the start of the line after it (#158; docs/engine-seams.md, "A range from
+ * a block's start to the next block's"). `dd` ends at the heading, a sibling
+ * of the first paragraph, and Slate's `deleteFragment` removes the whole
+ * block: Vim's result.
+ */
+test("dd from the first line removes its block, the heading below keeping its kind (#158)", async ({
+  page,
+}) => {
+  await page.keyboard.type("dd");
+  await expect
+    .poll(() => slateDoc(page))
+    .toEqual(["h1:a heading", "li:first item", "li:second item", "last line"]);
+});
+
+/**
+ * Accepted limitation (#158, DESIGN.md "Accepted limitations"): `2dd` and
+ * `Vjd` end at a list item nested in the `ul`, so Slate unhangs the range to
+ * the end of the heading and leaves it empty. These tests, and the `u` and
+ * Backspace ones below, assert what Slate gives today, not Vim's result, on
+ * purpose: a Slate change that fixes it turns them red, and the DESIGN.md line
+ * is then revisited.
+ */
+for (const keys of ["2dd", "Vjd"]) {
+  test(`accepted limitation: ${keys} from the first line leaves an empty heading above the list (#158)`, async ({
+    page,
+  }) => {
+    await page.keyboard.type(keys);
+    await expect.poll(() => slateDoc(page)).toEqual(["h1:", "li:first item", "li:second item", "last line"]);
+  });
+}
+
+/**
+ * `u` writes the deleted lines back into the empty heading Slate left, so
+ * they come back as headings: the text is restored, the first line's kind and
+ * bold are not (DESIGN.md, the #158 line under "Accepted limitations").
+ */
+test("accepted limitation: u after Vjd from the first line restores the text; the first line comes back a heading without its bold (#158)", async ({
+  page,
+}) => {
+  await page.keyboard.type("Vjd");
+  await expect.poll(() => slateDoc(page)).toEqual(["h1:", "li:first item", "li:second item", "last line"]);
+  await page.keyboard.type("u");
+  await expect.poll(() => modelText(page)).toEqual(ORIGINAL);
+  await expect
+    .poll(() => slateDoc(page))
+    .toEqual(["h1:the quick brown fox", "h1:a heading", "li:first item", "li:second item", "last line"]);
+});
+
+/** The same range deleted by Slate alone: the page reloaded and never Activated, a real Backspace. */
+test("accepted limitation: Backspace over the first two lines, VimText inert, leaves the same empty heading (#158)", async ({
+  page,
+}) => {
+  await page.reload();
+  await ready(page);
+  await page.locator(HOST).focus();
+  await page.evaluate(() => {
+    const host = document.getElementById("editor")!;
+    const first = host.querySelector("[data-slate-string]")!.firstChild!;
+    const item = host.querySelector("li [data-slate-string]")!.firstChild!;
+    document.getSelection()!.setBaseAndExtent(first, 0, item, 0);
+  });
+  await expect
+    .poll(() => modelSelection(page))
+    .toEqual({ anchor: { path: [0, 0], offset: 0 }, focus: { path: [2, 0, 0], offset: 0 } });
+  await page.keyboard.press("Backspace");
+  await expect.poll(() => slateDoc(page)).toEqual(["h1:", "li:first item", "li:second item", "last line"]);
+  expect(await statusText(page)).toBe("");
 });
 
 /**
