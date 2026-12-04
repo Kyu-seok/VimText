@@ -163,11 +163,11 @@ test("u and Ctrl-r walk VimText's history and restore the text exactly", async (
 
 /**
  * The keys that leave an empty block on Slate (#158, DESIGN.md "Accepted
- * limitations") give Vim's lines here, and one `u` brings them back. Deleting
- * the two <p>s above the <div> leaves its first line in a <p> of its own, so
- * its two lines read as two blocks from then on.
+ * limitations") give Vim's lines here, and one `u` brings their text back.
+ * Deleting the two <p>s above the <div> leaves its first line in a <p> of its
+ * own, so its two lines read as two blocks from then on.
  */
-const SPLIT = [
+const ORIGINAL_DIV_SPLIT = [
   "the quick brown fox",
   "jumps over the lazy dog",
   "third line",
@@ -177,10 +177,12 @@ const SPLIT = [
 ];
 for (const [keys, deleted, undone] of [
   ["dd", ORIGINAL.slice(1), ORIGINAL],
-  ["2dd", SPLIT.slice(2), SPLIT],
-  ["Vjd", SPLIT.slice(2), SPLIT],
+  ["2dd", ORIGINAL_DIV_SPLIT.slice(2), ORIGINAL_DIV_SPLIT],
+  ["Vjd", ORIGINAL_DIV_SPLIT.slice(2), ORIGINAL_DIV_SPLIT],
 ] as const) {
-  test(`${keys} from the first line leaves Vim's lines and u restores them (#158)`, async ({ page }) => {
+  test(`${keys} from the first line leaves Vim's lines and u restores their text (#158)`, async ({
+    page,
+  }) => {
     await activateAtStart(page, "#ce");
     await page.keyboard.type(keys);
     await expect.poll(() => blockTexts(page, "#ce")).toEqual(deleted);
