@@ -548,6 +548,15 @@ them beside the engine alone on a plain CodeMirror page (`tests/fixtures/codemir
   depends on timing", pins only that the text is kept (under the pre-push load it ends plain,
   `one <b>two</b> three` or all bold); "Cmd+B pressed once the write has landed bolds what is
   typed after it" pins the shortcut once the write is in.
+- contenteditable on Slate (#158): a linewise delete from the text's first line that ends at a
+  list item (`2dd` or `Vjd` on a paragraph and a heading above a list) leaves an empty block of
+  the last deleted top-level line's kind, an empty heading, where Vim leaves no line; `u` then
+  brings the deleted lines back in that kind. Slate's default editor does this to any deletion
+  of that range, and a person who selects those lines and presses Backspace gets the same: no
+  text write removes the top-level blocks above a list item and keeps the item's kind
+  (docs/engine-seams.md, "A range from a block's start to the next block's"). Pinned by
+  tests/e2e/slate.spec.ts, "accepted limitation: 2dd from the first line leaves an empty
+  heading above the list (#158)" and its `Vjd` and `u` neighbours.
 
 ## Milestones
 
