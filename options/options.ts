@@ -79,7 +79,8 @@ let vimrcBase = "";
 
 /**
  * The texts this page's Save sent and has not seen stored yet, oldest first. A stored vimrc
- * that is one of them is this page's own save, whatever the person typed after the click.
+ * that is one of them is this page's own save, whatever the person typed after the click,
+ * until a render puts other text in the box: the box then holds nothing typed on from a click.
  */
 const vimrcSaves: string[] = [];
 
@@ -94,6 +95,7 @@ function renderVimrc(stored: string): void {
     vimrcSaves.splice(0, own + 1);
     vimrcBase = stored;
   } else if (vimrc.value === vimrcBase || vimrc.value === stored) {
+    if (vimrc.value !== stored) vimrcSaves.length = 0;
     vimrc.value = stored;
     vimrcBase = stored;
   }
@@ -120,14 +122,22 @@ saveVimrc.addEventListener("click", () => {
   vimrcSaves.push(text);
   void updateSettings((s) => {
     s.vimrc = text;
-  }).then(() => {
-    // Still unseen when the write's storage change comes after this, or never comes because
-    // the text was stored already.
-    if (vimrcSaves.includes(text)) renderVimrc(text);
-    // The errors render from the storage change the save triggers (`watchSettings`).
-    vimrcStatus.textContent = "Saved. Applies on the next Field activation.";
-    setTimeout(() => (vimrcStatus.textContent = ""), 3000);
-  });
+  }).then(
+    () => {
+      // Still unseen when the write's storage change comes after this, or never comes because
+      // the text was stored already.
+      if (vimrcSaves.includes(text)) renderVimrc(text);
+      // The errors render from the storage change the save triggers (`watchSettings`).
+      vimrcStatus.textContent = "Saved. Applies on the next Field activation.";
+      setTimeout(() => (vimrcStatus.textContent = ""), 3000);
+    },
+    (e: unknown) => {
+      // Never stored: the same text stored later is another context's save.
+      const i = vimrcSaves.indexOf(text);
+      if (i >= 0) vimrcSaves.splice(i, 1);
+      console.error(e);
+    },
+  );
 });
 surround.addEventListener("change", () => {
   const on = surround.checked;
