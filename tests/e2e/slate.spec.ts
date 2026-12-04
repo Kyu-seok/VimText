@@ -142,6 +142,53 @@ test("dd removes a block from Slate's model; a real keystroke after it lands at 
 });
 
 /**
+ * Accepted limitation (#158, DESIGN.md "Accepted limitations"): a linewise
+ * delete from the first line is one deletion from the text's start to the
+ * start of the line after it. `dd` ends at the heading, a sibling of the first
+ * paragraph, and Slate's `deleteFragment` removes the whole block. `2dd` and
+ * `Vjd` end at a list item nested in the `ul`, so Slate unhangs the range to
+ * the end of the heading and leaves it empty (docs/engine-seams.md, "A range
+ * from a block's start to the next block's"). These tests assert what Slate
+ * gives today, not Vim's result, on purpose: a Slate change that fixes it
+ * turns them red, and the DESIGN.md line is then revisited.
+ */
+test("dd from the first line removes its block, the heading below keeping its kind (#158)", async ({
+  page,
+}) => {
+  await page.keyboard.type("dd");
+  await expect
+    .poll(() => slateDoc(page))
+    .toEqual(["h1:a heading", "li:first item", "li:second item", "last line"]);
+});
+
+for (const keys of ["2dd", "Vjd"]) {
+  test(`accepted limitation: ${keys} from the first line leaves an empty heading above the list (#158)`, async ({
+    page,
+  }) => {
+    await page.keyboard.type(keys);
+    await expect.poll(() => slateDoc(page)).toEqual(["h1:", "li:first item", "li:second item", "last line"]);
+  });
+}
+
+/**
+ * `u` writes the deleted lines back into the empty heading Slate left, so
+ * they come back as headings: the text is restored, the first line's kind and
+ * bold are not (DESIGN.md, "`u` restores the text, not always its markup or
+ * marks"). Asserted as today's result for the same reason as above.
+ */
+test("accepted limitation: u after Vjd from the first line restores the text; the first line comes back a heading without its bold (#158)", async ({
+  page,
+}) => {
+  await page.keyboard.type("Vjd");
+  await expect.poll(() => slateDoc(page)).toEqual(["h1:", "li:first item", "li:second item", "last line"]);
+  await page.keyboard.type("u");
+  await expect.poll(() => modelText(page)).toEqual(ORIGINAL);
+  await expect
+    .poll(() => slateDoc(page))
+    .toEqual(["h1:the quick brown fox", "h1:a heading", "li:first item", "li:second item", "last line"]);
+});
+
+/**
  * `J` is a boundary delete Slate takes over, then the joining space: in the
  * spike, with no task between the two steps, the space went to DOM Slate had
  * not re-rendered yet, which duplicated the joined line and threw a React

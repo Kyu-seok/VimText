@@ -103,6 +103,24 @@ test("o, dd, linewise p and J split and merge paragraphs and list items in Prose
     ]);
 });
 
+/**
+ * The keys that leave an empty block on Slate (#158, DESIGN.md "Accepted
+ * limitations") give Vim's text here, and one `u` brings it back.
+ */
+for (const [keys, deleted] of [
+  ["dd", 1],
+  ["2dd", 2],
+  ["Vjd", 2],
+] as const) {
+  test(`${keys} from the first line leaves Vim's text and u restores it (#158)`, async ({ page }) => {
+    const original = await modelText(page);
+    await page.keyboard.type(keys);
+    await expect.poll(() => modelText(page)).toEqual(original.slice(deleted));
+    await page.keyboard.type("u");
+    await expect.poll(() => modelText(page)).toEqual(original);
+  });
+}
+
 // `u` restores ProseMirror's text (`modelText`, its marks left out): a
 // re-inserted character takes the marks of where it is typed
 // (docs/engine-seams.md, "Block merges and splits").
