@@ -72,21 +72,32 @@ function renderVimrcErrors(errors: VimrcError[]): void {
 }
 
 /**
- * The stored vimrc the box's text starts from: the one it last showed, or the text last saved
- * from it. The box holds an edit while its text differs from this one (#159).
+ * The stored vimrc the box's text starts from: the one it last showed, or this page's last
+ * save. The box holds an edit while its text differs from this one (#159).
  */
-let shownVimrc = "";
+let vimrcBase = "";
+
+/**
+ * The texts this page's Save sent and has not seen stored yet, oldest first. A stored vimrc
+ * that is one of them is this page's own save, whatever the person typed after the click.
+ */
+const vimrcSaves: string[] = [];
 
 /**
  * Shows the stored vimrc in the box unless the box holds an edit, which is the person's until
  * they save it; an edit a vimrc saved elsewhere would replace is kept, and the page says so.
  */
 function renderVimrc(stored: string): void {
-  if (vimrc.value === shownVimrc || vimrc.value === stored) {
+  const own = vimrcSaves.indexOf(stored);
+  if (own >= 0) {
+    // The box held this text at the click: what it holds now was typed on from it.
+    vimrcSaves.splice(0, own + 1);
+    vimrcBase = stored;
+  } else if (vimrc.value === vimrcBase || vimrc.value === stored) {
     vimrc.value = stored;
-    shownVimrc = stored;
+    vimrcBase = stored;
   }
-  vimrcChanged.hidden = stored === shownVimrc;
+  vimrcChanged.hidden = stored === vimrcBase;
 }
 
 function render(settings: Settings): void {
@@ -104,12 +115,15 @@ function render(settings: Settings): void {
 // earlier one, whose stored settings `render` puts back in the controls first (#152).
 saveVimrc.addEventListener("click", () => {
   const text = vimrc.value;
+  // Not the box's base until stored: the render of an earlier queued update would then count
+  // the box as holding no edit and put that update's older vimrc in it (#152).
+  vimrcSaves.push(text);
   void updateSettings((s) => {
     s.vimrc = text;
   }).then(() => {
-    // Stored, the text is what the box starts from, also when the person typed on meanwhile.
-    shownVimrc = text;
-    vimrcChanged.hidden = true;
+    // Still unseen when the write's storage change comes after this, or never comes because
+    // the text was stored already.
+    if (vimrcSaves.includes(text)) renderVimrc(text);
     // The errors render from the storage change the save triggers (`watchSettings`).
     vimrcStatus.textContent = "Saved. Applies on the next Field activation.";
     setTimeout(() => (vimrcStatus.textContent = ""), 3000);
