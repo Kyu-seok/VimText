@@ -259,6 +259,11 @@ export class StatusLine {
     });
   }
 
+  /** The Field's box in this frame's viewport: the editor's, for a Monaco Field (`boxElement`). */
+  private fieldRect(): DOMRect {
+    return (this.field.boxElement?.() ?? this.field.element).getBoundingClientRect();
+  }
+
   /**
    * The Cursor's box in this frame's viewport (in Insert, the caret's), null
    * where nothing is laid out: a contenteditable Field measures it in the page
@@ -266,11 +271,6 @@ export class StatusLine {
    * keeps at the caret (`boxElement` names the editor's box); a textarea or
    * input is measured from a copy of its text (`textCaretBox`).
    */
-  /** The Field's box in this frame's viewport: the editor's, for a Monaco Field (`boxElement`). */
-  private fieldRect(): DOMRect {
-    return (this.field.boxElement?.() ?? this.field.element).getBoundingClientRect();
-  }
-
   private cursorBox(): DOMRect | null {
     const field = this.field;
     const offset = this.cursorOffset();

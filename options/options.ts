@@ -2,10 +2,10 @@ import {
   loadSettings,
   setSitePolicy,
   updateSettings,
+  isStatusLineStyle,
   watchSettings,
   type Settings,
   type SitePolicy,
-  type StatusLineStyle,
 } from "../src/settings/settings";
 import { checkVimrc, type VimrcError } from "../src/engine/vimrc";
 
@@ -156,8 +156,8 @@ targets.addEventListener("change", () => {
 });
 for (const radio of styleRadios) {
   radio.addEventListener("change", () => {
-    if (!radio.checked) return;
-    const style = radio.value as StatusLineStyle;
+    const style = radio.value;
+    if (!radio.checked || !isStatusLineStyle(style)) return;
     void updateSettings((s) => {
       s.statusLineStyle = style;
     });

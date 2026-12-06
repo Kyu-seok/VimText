@@ -6,6 +6,11 @@ export type StatusLineStyle = "strip" | "compact" | "minimal";
 
 const STYLES: readonly StatusLineStyle[] = ["strip", "compact", "minimal"];
 
+/** Whether `value` is a Status Line Style this version knows. */
+export function isStatusLineStyle(value: unknown): value is StatusLineStyle {
+  return STYLES.includes(value as StatusLineStyle);
+}
+
 export interface Settings {
   /** Global kill switch. */
   enabled: boolean;
@@ -70,8 +75,8 @@ function merge(stored: (Partial<Settings> & { monaco?: unknown }) | undefined): 
     sites: { ...(kept.sites ?? {}) },
     plugins: { ...DEFAULT_SETTINGS.plugins, ...(kept.plugins ?? {}) },
     // A value this version does not know (one a later version stored) reads as the default.
-    statusLineStyle: STYLES.includes(kept.statusLineStyle as StatusLineStyle)
-      ? kept.statusLineStyle!
+    statusLineStyle: isStatusLineStyle(kept.statusLineStyle)
+      ? kept.statusLineStyle
       : DEFAULT_SETTINGS.statusLineStyle,
   };
 }

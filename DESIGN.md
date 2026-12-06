@@ -172,8 +172,9 @@ Field is on screen. It catches no mouse, and fades to about 12% opacity while th
 over it or the Cursor (the caret, in Insert) is under it: the mouse's place is read by a
 window capture `mousemove` listener, since a badge that catches no mouse has no `:hover`
 (docs/engine-seams.md, "The badge and the mouse"). The Cursor's box is a contenteditable
-Field's `cursorBox`, a Monaco Field's input at its caret, and on a textarea or input a copy of its text up to the
-Cursor, laid out in VimText's shadow root in the control's font, padding and width. Nothing of the Status
+Field's `cursorBox`, a Monaco Field's input at its caret, and on a textarea or input a copy
+of its whole text, the Cursor's character in a span of its own, laid out in VimText's shadow
+root with the control's layout CSS and content width (`textCaretBox`). Nothing of the Status
 Line shows means nothing is painted, while the host (the mirror, the drawn Cursor) stays.
 
 **Frames.** The content script runs in every frame; each frame owns its Fields, Sessions
