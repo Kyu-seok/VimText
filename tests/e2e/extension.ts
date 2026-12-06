@@ -414,6 +414,48 @@ export async function brightness(page: Page, box: Box): Promise<number> {
   return sum / (png.width * png.height);
 }
 
+/**
+ * The box (viewport px) of a solid patch Chromium painted in `rgb` inside
+ * `area`, null when none is there (CODING_STANDARDS rule 14). A pixel counts
+ * within 12 of `rgb` on each channel and holding its tint (blue minus red);
+ * a row or column counts with a run of 8 such pixels. A text's antialiased
+ * edges, grey on white or tinted over a selection highlight, come near a dark
+ * colour here and there, never in a solid run: #164's badge detector matched
+ * both before it counted runs.
+ */
+export async function paintedBox(
+  page: Page,
+  area: Box,
+  rgb: readonly [number, number, number],
+): Promise<Box | null> {
+  const clip = {
+    x: Math.round(area.left),
+    y: Math.round(area.top),
+    width: Math.round(area.width),
+    height: Math.round(area.height),
+  };
+  const png = decodePng(await page.screenshot({ clip, animations: "disabled" }));
+  const tint = rgb[2] - rgb[0];
+  const near = ([r, g, b]: readonly number[]) =>
+    Math.abs(r! - rgb[0]) <= 12 &&
+    Math.abs(g! - rgb[1]) <= 12 &&
+    Math.abs(b! - rgb[2]) <= 12 &&
+    Math.abs(b! - r! - tint) <= 6;
+  const rows = new Array<number>(png.height).fill(0);
+  const cols = new Array<number>(png.width).fill(0);
+  for (let y = 0; y < png.height; y++)
+    for (let x = 0; x < png.width; x++) {
+      if (!near(png.at(x, y))) continue;
+      rows[y]!++;
+      cols[x]!++;
+    }
+  const solid = (counts: number[]) => counts.flatMap((n, i) => (n >= 8 ? [i] : []));
+  const [ys, xs] = [solid(rows), solid(cols)];
+  if (!ys.length || !xs.length) return null;
+  const [left, right, top, bottom] = [xs[0]!, xs.at(-1)!, ys[0]!, ys.at(-1)!];
+  return { left: clip.x + left, top: clip.y + top, width: right - left + 1, height: bottom - top + 1 };
+}
+
 /** How many Status Line hosts VimText has on the page; one per live Session. */
 export function hostCount(page: Page | Frame): Promise<number> {
   return page.evaluate(() => document.querySelectorAll("vimtext-status").length);

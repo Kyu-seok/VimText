@@ -1,6 +1,6 @@
 import type { Frame, Page } from "@playwright/test";
-import { decodePng } from "../png";
 import {
+  paintedBox,
   test,
   expect,
   ready,
@@ -25,19 +25,8 @@ import { focusMonaco, openMonaco } from "./monaco";
 
 test.use({ statusLineStyle: "compact" });
 
-/**
- * A pixel of the badge's background: #1f2430 at 92% over a white Field paints
- * about (49, 54, 65). A text's antialiased edges, grey on white or tinted
- * over the page's selection highlight, come near that colour here and there,
- * never in a solid run.
- */
-function isBadgePixel([r, g, b]: readonly number[]): boolean {
-  // Blue-tinted as the badge is: the grey edges of black text are not.
-  return Math.abs(r! - 49) <= 12 && Math.abs(g! - 54) <= 12 && Math.abs(b! - 65) <= 12 && b! - r! >= 10;
-}
-
-/** A row or column of the badge holds at least this many of its pixels; a stray match does not. */
-const RUN = 8;
+/** The badge's background, #1f2430 at 92% over a white Field, as Chromium paints it. */
+const BADGE_RGB = [49, 54, 65] as const;
 
 /** The box of the Field at `selector` in `where`, a page or one of its frames, in the page's viewport. */
 async function fieldBox(where: Page | Frame, selector: string): Promise<Box> {
@@ -45,31 +34,9 @@ async function fieldBox(where: Page | Frame, selector: string): Promise<Box> {
   return { left: box.x, top: box.y, width: box.width, height: box.height };
 }
 
-/**
- * The box of the badge's pixels inside `area` (viewport px), null when none is
- * painted there: the badge read from what Chromium paints, not from the host.
- */
-async function paintedBadge(page: Page, area: Box): Promise<Box | null> {
-  const clip = {
-    x: Math.round(area.left),
-    y: Math.round(area.top),
-    width: Math.round(area.width),
-    height: Math.round(area.height),
-  };
-  const png = decodePng(await page.screenshot({ clip, animations: "disabled" }));
-  const rows = new Array<number>(png.height).fill(0);
-  const cols = new Array<number>(png.width).fill(0);
-  for (let y = 0; y < png.height; y++)
-    for (let x = 0; x < png.width; x++) {
-      if (!isBadgePixel(png.at(x, y))) continue;
-      rows[y]!++;
-      cols[x]!++;
-    }
-  const solid = (counts: number[]) => counts.flatMap((n, i) => (n >= RUN ? [i] : []));
-  const [ys, xs] = [solid(rows), solid(cols)];
-  if (!ys.length || !xs.length) return null;
-  const [left, right, top, bottom] = [xs[0]!, xs.at(-1)!, ys[0]!, ys.at(-1)!];
-  return { left: clip.x + left, top: clip.y + top, width: right - left + 1, height: bottom - top + 1 };
+/** The box of the badge's pixels inside `area`, null when none is painted there. */
+function paintedBadge(page: Page, area: Box): Promise<Box | null> {
+  return paintedBox(page, area, BADGE_RGB);
 }
 
 /** Polls until the Field shows a painted badge, and returns its box. */
