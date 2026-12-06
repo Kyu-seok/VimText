@@ -341,3 +341,26 @@ test("Compact on a Monaco Field: the badge is painted inside the editor's bottom
   await expect.poll(() => statusText(page)).toBe("");
   await expect.poll(() => paintedBadge(page, field)).toBeNull();
 });
+
+test.describe("Strip", () => {
+  test.use({ statusLineStyle: "strip" });
+
+  test("the strip is painted at 55% opacity in Insert, over a white page", async ({ page }) => {
+    await page.goto("/textarea.html");
+    await ready(page);
+    await activateAtStart(page, "#ta");
+    await expect.poll(() => statusText(page)).toContain("NORMAL");
+    const strip = await page.evaluate(() => {
+      const bar = document.querySelector("vimtext-status")!.shadowRoot!.querySelector(".bar")!;
+      const r = bar.getBoundingClientRect();
+      return { left: r.left, top: r.top, width: r.width, height: r.height };
+    });
+    const normal = await brightness(page, strip);
+    await page.keyboard.press("i");
+    await expect.poll(() => statusText(page)).toContain("INSERT");
+    // At 55% over a white page each pixel is 255 - 0.55 × (255 - its full-opacity value): the
+    // mean follows, text included. 0.45 or 0.65 lands about 10 away.
+    const at55 = 255 - 0.55 * (255 - normal);
+    await expect.poll(async () => Math.abs((await brightness(page, strip)) - at55)).toBeLessThan(5);
+  });
+});
