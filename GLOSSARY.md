@@ -48,8 +48,12 @@ Vim's position in a Field outside Insert mode: in Normal, the character it is on
 _Avoid_: caret (for the Normal position), overlay, highlight
 
 **Status Line**:
-The strip VimText shows at the edge of an activated Field, below it when there is room and above it otherwise: the current Mode, pending keys, macro-recording indicator, the command line for `:` `/` `?`, and messages such as Vim errors.
+What VimText shows at an activated Field: the current Mode, pending keys, macro-recording indicator, the command line for `:` `/` `?`, and messages such as Vim errors. Its shape is set by the Status Line Style; at full width it is a strip below the Field when there is room and above it otherwise.
 _Avoid_: overlay, badge, mode indicator, HUD
+
+**Status Line Style**:
+The one global setting for how much of the page the Status Line covers. Strip: the full-width strip always. Compact: a small Mode badge inside the Field's bottom-right corner, widening to the strip for pending keys, the command line and messages. Minimal: nothing until there is a command line, a message or a recording. In Compact and Minimal, Insert mode shows nothing but a recording.
+_Avoid_: display mode, placement, HUD style
 
 **Start Mode**:
 The Mode a Field is placed in when it is Activated. The global default is Insert; a Site Policy can set it to Normal.
