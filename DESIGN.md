@@ -150,6 +150,32 @@ A Field that is itself the top-layer element (an editable `<dialog>`) cannot hol
 host: it stays under the root element as a popover, painted over the Field, and under a
 modal one its command line takes no focus.
 
+**Status Line Style** (#164). How much of the page the Status Line covers, one global
+setting (not part of a Site Policy); the default is Compact.
+
+| State                                                  | Strip      | Compact                     | Minimal |
+| ------------------------------------------------------ | ---------- | --------------------------- | ------- |
+| Insert                                                 | strip, dim | nothing                     | nothing |
+| Insert or Replace while recording                      | strip      | badge `● REC @q`            | strip   |
+| Normal, Visual, Replace                                | strip      | badge (`NORMAL`, `VISUAL`…) | nothing |
+| Normal or Visual while recording                       | strip      | badge `NORMAL ● REC @q`     | strip   |
+| Pending keys (`d2`, `"a`)                              | strip      | strip                       | nothing |
+| `:` `/` `?` command line                               | strip      | strip                       | strip   |
+| Messages (Vim errors, Refused Edit, clipboard notices) | strip      | strip                       | strip   |
+
+Strip is the strip described above in every state. Where Compact and Minimal widen into
+the strip it is the same element in the same place, and the badge is hidden while it
+shows. The badge is a small label in the strip's colours inside the Field, a few px in
+from its bottom-right corner (on a Single-line Field at its right end, centred top to
+bottom); a Field taller than the viewport keeps it at the viewport's bottom edge while the
+Field is on screen. It catches no mouse, and fades to about 12% opacity while the mouse is
+over it or the Cursor (the caret, in Insert) is under it: the mouse's place is read by a
+window capture `mousemove` listener, since a badge that catches no mouse has no `:hover`
+(docs/engine-seams.md, "The badge and the mouse"). The Cursor's box is a contenteditable
+Field's `cursorBox`, a Monaco Field's input at its caret, and on a textarea or input a copy of its text up to the
+Cursor, laid out in VimText's shadow root in the control's font, padding and width. Nothing of the Status
+Line shows means nothing is painted, while the host (the mirror, the drawn Cursor) stays.
+
 **Frames.** The content script runs in every frame; each frame owns its Fields, Sessions
 and Status Lines, and a Field is Activated only by keys and focus inside its own frame.
 A frame belongs to the Site of the page around it (GLOSSARY.md **Site**): it resolves the
@@ -326,6 +352,10 @@ access to session storage (`setAccessLevel`). Nothing else runs there.
   reports nothing for a bad line. Text typed into the box is kept until it is saved (#159): a
   change to another setting leaves it, and a vimrc saved elsewhere replaces only a box holding
   no edit; over an edit the page says one was saved instead.
+- Status Line Style (Strip, Compact, Minimal; see "Status Line Style"): one value for every
+  Site. Settings stored before it existed have no key and read Compact. A change applies to
+  open Fields at once, in every tab, without a new Activation. The options page's
+  Appearance section sets it with one card per style.
 - Plugin toggles (surround, targets), off by default. A toggle takes effect at the next
   Activation in every tab, the rule the vimrc follows.
 - Popup: global on/off, Site Policy for the current Site, Mode of the focused Field. Two

@@ -1,6 +1,11 @@
 /** Site Policy: what VimText does on a given origin. */
 export type SitePolicy = "off" | "insert" | "normal";
 
+/** GLOSSARY.md **Status Line Style**: how much of the page the Status Line covers. */
+export type StatusLineStyle = "strip" | "compact" | "minimal";
+
+const STYLES: readonly StatusLineStyle[] = ["strip", "compact", "minimal"];
+
 export interface Settings {
   /** Global kill switch. */
   enabled: boolean;
@@ -15,6 +20,11 @@ export interface Settings {
    * while the Monaco Field shipped off is not read, so that install reads on.
    */
   monacoField: boolean;
+  /**
+   * The Status Line Style, one value for every Site (#164). An install that
+   * stored its settings before the setting existed has no key, and reads the default.
+   */
+  statusLineStyle: StatusLineStyle;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -23,6 +33,7 @@ export const DEFAULT_SETTINGS: Settings = {
   vimrc: "",
   plugins: { surround: false, targets: false },
   monacoField: true,
+  statusLineStyle: "compact",
 };
 
 export function policyFor(settings: Settings, origin: string): SitePolicy {
@@ -58,6 +69,10 @@ function merge(stored: (Partial<Settings> & { monaco?: unknown }) | undefined): 
     ...kept,
     sites: { ...(kept.sites ?? {}) },
     plugins: { ...DEFAULT_SETTINGS.plugins, ...(kept.plugins ?? {}) },
+    // A value this version does not know (one a later version stored) reads as the default.
+    statusLineStyle: STYLES.includes(kept.statusLineStyle as StatusLineStyle)
+      ? kept.statusLineStyle!
+      : DEFAULT_SETTINGS.statusLineStyle,
   };
 }
 

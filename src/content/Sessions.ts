@@ -172,6 +172,7 @@ export class Sessions {
       vimrc: this.settings?.vimrc ?? "",
       plugins: this.enabledPlugins(),
       onDialog: () => this.stateSync?.queueSnapshot(),
+      statusLineStyle: this.settings?.statusLineStyle,
     });
     this.sessions.set(el, { field, session });
     this.observeLifecycle(el.getRootNode());
@@ -207,6 +208,8 @@ export class Sessions {
       // A setting that decides what is a Field (the Monaco Field's) may have
       // been switched off: its Sessions end now, not at the page's next mutation.
       for (const [el, { field }] of [...this.sessions]) if (!this.stillQualifies(el, field)) this.dispose(el);
+      // The Status Line Style applies to open Fields at once, without a new Activation (#164).
+      for (const { session } of this.sessions.values()) session.setStatusLineStyle(s.statusLineStyle);
       this.reconcile(policy);
     }
     // The arrival has decided what the remembered key was; a later change must not Activate from it.
