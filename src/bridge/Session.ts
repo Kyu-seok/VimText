@@ -210,10 +210,8 @@ export class Session {
     this.onDialog = config.onDialog;
     this.plugins = config.plugins ?? [];
     this.pluginKeys = new PluginKeyHook(this.plugins.flatMap((p) => p.keys));
-    this.status = new StatusLine(
-      field,
-      config.statusLineStyle ?? DEFAULT_SETTINGS.statusLineStyle,
-      () => this.mirror.view.state.selection.main.head,
+    this.status = new StatusLine(field, config.statusLineStyle ?? DEFAULT_SETTINGS.statusLineStyle, () =>
+      this.cursorOffset(),
     );
     const doc = field.getValue();
     const sel = field.getSelection();
@@ -349,6 +347,16 @@ export class Session {
   /** The Status Line Style changed in the settings: the Status Line takes it now (#164). */
   setStatusLineStyle(style: StatusLineStyle): void {
     this.status.setStyle(style);
+  }
+
+  /**
+   * The offset of the character the Cursor is on: the mirror's head, or in
+   * Visual with the head after the anchor the character before it, as the
+   * mirror's selection ends past the character the Cursor is on.
+   */
+  private cursorOffset(): number {
+    const { anchor, head } = this.mirror.view.state.selection.main;
+    return this.mirror.vim.visualMode && head > anchor ? head - 1 : head;
   }
 
   /** What the Status Line has to show, read from the engine (`StatusLine.update`). */

@@ -189,6 +189,9 @@ export class StatusLine {
     this.state = state;
     this.bar.classList.toggle("insert", state.mode === "insert");
     this.applyShape();
+    // Called on every key: one typed into the Field in Insert moves the caret, and may grow
+    // the Field, with no render of VimText's, so the badge's place and fade are checked again.
+    if (!this.badge.hidden) this.fadeLater();
   }
 
   /** A Status Line Style change from the settings: applies at once (#164). */
@@ -250,6 +253,7 @@ export class StatusLine {
     this.fadeFrame = requestAnimationFrame(() => {
       this.fadeFrame = 0;
       if (!this.visible || this.badge.hidden) return;
+      this.placeBadge(this.fieldRect());
       this.cursorAt = this.cursorBox();
       this.fade();
     });
@@ -262,6 +266,11 @@ export class StatusLine {
    * keeps at the caret (`boxElement` names the editor's box); a textarea or
    * input is measured from a copy of its text (`textCaretBox`).
    */
+  /** The Field's box in this frame's viewport: the editor's, for a Monaco Field (`boxElement`). */
+  private fieldRect(): DOMRect {
+    return (this.field.boxElement?.() ?? this.field.element).getBoundingClientRect();
+  }
+
   private cursorBox(): DOMRect | null {
     const field = this.field;
     const offset = this.cursorOffset();
@@ -345,7 +354,7 @@ export class StatusLine {
    */
   reposition = (): void => {
     if (!this.visible) return;
-    const r = (this.field.boxElement?.() ?? this.field.element).getBoundingClientRect();
+    const r = this.fieldRect();
     this.mirrorContainer.style.height = `${Math.max(16, r.height)}px`;
     if (!this.badge.hidden) {
       this.placeBadge(r);

@@ -190,6 +190,31 @@ test("the badge fades while the Cursor is under it: a Single-line Field's text r
   await expect.poll(() => paintedBadge(page, field)).not.toBeNull();
 });
 
+test("the recording badge fades while the caret typed in Insert runs under it, with no key of VimText's between", async ({
+  page,
+}) => {
+  await page.goto("/textarea.html");
+  await ready(page);
+  // Empty lines to the textarea's last visible one, and how many characters fill a line.
+  const perLine = await page.locator("#ta").evaluate((el: HTMLTextAreaElement) => {
+    el.value = "x";
+    const one = el.scrollHeight;
+    let n = 1;
+    while (el.scrollHeight === one) el.value = "x".repeat(++n);
+    const lines = Math.floor(el.clientHeight / parseFloat(getComputedStyle(el).lineHeight));
+    el.value = "\n".repeat(lines - 1);
+    return n - 1;
+  });
+  await activateAtStart(page, "#ta");
+  const field = await fieldBox(page, "#ta");
+  await page.keyboard.type("Gqqa");
+  await expect.poll(() => statusText(page)).toBe("● REC @q");
+  await badgeIn(page, "#ta");
+  // Typed into the last line, the caret ends a few characters short of the right edge: under the badge.
+  await page.keyboard.type("x".repeat(perLine - 3));
+  await expect.poll(() => paintedBadge(page, field)).toBeNull();
+});
+
 test("the badge fades while the Cursor is under it: a textarea's last line, scrolled into view, runs under the badge", async ({
   page,
 }) => {
