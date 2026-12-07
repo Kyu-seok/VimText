@@ -402,6 +402,37 @@ export class Mirror {
     return !!this.dialog?.querySelector("input");
   }
 
+  /**
+   * True while a command is part typed: keys the engine shows as pending
+   * (`vim.status`: `d2`, `"`, Insert's `<C-r>`), or a register taken for the
+   * next command (`"a`), which the engine keeps in `inputState.registerName`
+   * after emptying `vim.status` (docs/engine-seams.md, "Status text").
+   */
+  keysPending(): boolean {
+    const vim = this.vim;
+    return vim.status !== "" || !!vim.inputState.registerName;
+  }
+
+  /** The register a macro is being recorded into (`qq`), null when none is. */
+  get recording(): string | null {
+    const macro = macroState();
+    return macro.isRecording ? (macro.latestRegister ?? null) : null;
+  }
+
+  /**
+   * True while the engine shows a message (an error, a notice): a dialog that
+   * is neither the command line nor the recording indicator, which the engine
+   * opens as a dialog of its own reading `recording @q` (docs/engine-seams.md,
+   * "Reading the Status Line's state"). The indicator opens before the engine marks the
+   * recording begun, so it is told by its text and the register it names.
+   */
+  messageOpen(): boolean {
+    const dialog = this.dialog;
+    if (!dialog || dialog.querySelector("input")) return false;
+    const register = macroState().latestRegister;
+    return !(register !== undefined && dialog.textContent === `recording @${register}`);
+  }
+
   notify(text: string, durationMs = 4000): void {
     const span = document.createElement("span");
     span.textContent = text;
@@ -411,6 +442,14 @@ export class Mirror {
   destroy(): void {
     this.view.destroy();
   }
+}
+
+function macroState(): { isRecording: boolean; latestRegister: string | undefined } {
+  return (
+    Vim as unknown as {
+      getVimGlobalState_(): { macroModeState: { isRecording: boolean; latestRegister: string | undefined } };
+    }
+  ).getVimGlobalState_().macroModeState;
 }
 
 export { Vim };

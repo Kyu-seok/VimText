@@ -9,7 +9,7 @@ const dist = resolve("dist");
 
 import { fixtureOrigin } from "./fixture-port";
 import { decodePng } from "../png";
-import type { Settings } from "../../src/settings/settings";
+import type { Settings, StatusLineStyle } from "../../src/settings/settings";
 
 export { fixtureOrigin };
 
@@ -18,9 +18,21 @@ export { fixtureOrigin };
  * first). A project sets the window through Playwright's own `viewport` and
  * `deviceScaleFactor` options (the screenshot project does); their defaults
  * are what a persistent context opens with anyway.
+ *
+ * `statusLineStyle` is stored before the test runs, Strip unless a spec says
+ * otherwise (`test.use`), and `null` stores nothing, a fresh install's state.
+ * Strip because the suites read the Mode through `statusText`, Insert included,
+ * and wait on the pending keys and the Mode the strip shows; Compact and Minimal
+ * show nothing in Insert, where `statusText` would read "" as it does for a Field
+ * never Activated (#164). `tests/e2e/status-line-style.spec.ts` covers the others.
  */
-export const test = base.extend<{ context: BrowserContext; page: Page }>({
-  context: async ({ viewport, deviceScaleFactor }, use, testInfo) => {
+export const test = base.extend<{
+  context: BrowserContext;
+  page: Page;
+  statusLineStyle: StatusLineStyle | null;
+}>({
+  statusLineStyle: ["strip", { option: true }],
+  context: async ({ viewport, deviceScaleFactor, statusLineStyle }, use, testInfo) => {
     const launching = Date.now();
     const userDataDir = mkdtempSync(resolve(tmpdir(), "vimtext-"));
     const context = await chromium.launchPersistentContext(userDataDir, {
@@ -30,6 +42,14 @@ export const test = base.extend<{ context: BrowserContext; page: Page }>({
       viewport,
       deviceScaleFactor,
     });
+    if (statusLineStyle) {
+      // Through the service worker, before any page loads: a content script reads it on its first load.
+      const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent("serviceworker"));
+      await worker.evaluate(
+        (style) => chrome.storage.sync.set({ settings: { statusLineStyle: style } }),
+        statusLineStyle,
+      );
+    }
     // Printed with a failure: the launch counts against the test's timeout, and on a stalled
     // machine it alone took 20 to 30 s in every worker at once (#79, #83). A failure that
     // shows a slow launch or a load average far above the core count may be the machine's.
@@ -65,11 +85,18 @@ export const extensionId = createHash("sha256")
   .slice(0, 32)
   .replace(/[0-9a-f]/g, (c) => String.fromCharCode("a".charCodeAt(0) + parseInt(c, 16)));
 
-/** Writes settings via the options page (the only context with chrome.storage). */
+/**
+ * Writes settings via the options page (the only context with chrome.storage),
+ * in place of what is stored. The Status Line Style is Strip unless `settings`
+ * names one, as the `test` fixture stores it.
+ */
 export async function setSettings(context: BrowserContext, settings: object): Promise<void> {
   const page = await context.newPage();
   await page.goto(`chrome-extension://${extensionId}/options/options.html`);
-  await page.evaluate((s) => chrome.storage.sync.set({ settings: s }), settings);
+  await page.evaluate((s) => chrome.storage.sync.set({ settings: s }), {
+    statusLineStyle: "strip",
+    ...settings,
+  });
   await page.close();
 }
 
@@ -87,12 +114,26 @@ export async function ready(where: Page | Frame): Promise<void> {
   await where.waitForSelector('html[data-vimtext="ready"]', { state: "attached" });
 }
 
-/** The Status Line host VimText injects next to an activated Field, in that page or frame. */
+/**
+ * What the Status Line host VimText injects next to an activated Field shows, in that page
+ * or frame: the strip's text, the badge's (#164), or "" when neither shows.
+ */
 export function statusText(page: Page | Frame): Promise<string> {
   return page.evaluate(() => {
     const host = document.querySelector("vimtext-status") as HTMLElement | null;
-    const bar = host?.shadowRoot?.querySelector(".bar") as HTMLElement | null;
-    return bar && !host!.hidden ? (bar.textContent ?? "") : "";
+    const root = host?.shadowRoot;
+    if (!root || host!.hidden) return "";
+    // The strip, else the badge (#164), unless it is hidden or out of sight with its Field off
+    // screen. A faded badge reads: it is still painted, faintly.
+    for (const [shown, text] of [
+      [".host:not([hidden])", ".bar"],
+      [".badge:not([hidden])", ""],
+    ] as const) {
+      const el = root.querySelector(shown);
+      if (!el || getComputedStyle(el).visibility === "hidden") continue;
+      return (text ? el.querySelector(text) : el)?.textContent ?? "";
+    }
+    return "";
   });
 }
 
@@ -371,6 +412,48 @@ export async function brightness(page: Page, box: Box): Promise<number> {
       sum += (r + g + b) / 3;
     }
   return sum / (png.width * png.height);
+}
+
+/**
+ * The box (viewport px) of a solid patch Chromium painted in `rgb` inside
+ * `area`, null when none is there (CODING_STANDARDS rule 14). A pixel counts
+ * within 12 of `rgb` on each channel and holding its tint (blue minus red);
+ * a row or column counts with a run of 8 such pixels. A text's antialiased
+ * edges, grey on white or tinted over a selection highlight, come near a dark
+ * colour here and there, never in a solid run: #164's badge detector matched
+ * both before it counted runs.
+ */
+export async function paintedBox(
+  page: Page,
+  area: Box,
+  rgb: readonly [number, number, number],
+): Promise<Box | null> {
+  const clip = {
+    x: Math.round(area.left),
+    y: Math.round(area.top),
+    width: Math.round(area.width),
+    height: Math.round(area.height),
+  };
+  const png = decodePng(await page.screenshot({ clip, animations: "disabled" }));
+  const tint = rgb[2] - rgb[0];
+  const near = ([r, g, b]: readonly number[]) =>
+    Math.abs(r! - rgb[0]) <= 12 &&
+    Math.abs(g! - rgb[1]) <= 12 &&
+    Math.abs(b! - rgb[2]) <= 12 &&
+    Math.abs(b! - r! - tint) <= 6;
+  const rows = new Array<number>(png.height).fill(0);
+  const cols = new Array<number>(png.width).fill(0);
+  for (let y = 0; y < png.height; y++)
+    for (let x = 0; x < png.width; x++) {
+      if (!near(png.at(x, y))) continue;
+      rows[y]!++;
+      cols[x]!++;
+    }
+  const solid = (counts: number[]) => counts.flatMap((n, i) => (n >= 8 ? [i] : []));
+  const [ys, xs] = [solid(rows), solid(cols)];
+  if (!ys.length || !xs.length) return null;
+  const [left, right, top, bottom] = [xs[0]!, xs.at(-1)!, ys[0]!, ys.at(-1)!];
+  return { left: clip.x + left, top: clip.y + top, width: right - left + 1, height: bottom - top + 1 };
 }
 
 /** How many Status Line hosts VimText has on the page; one per live Session. */

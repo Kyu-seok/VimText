@@ -8,6 +8,7 @@ import { vimrcLines } from "../engine/vimrc";
 import type { Mode } from "../engine/mode";
 import type { Plugin, PluginContext } from "../plugins/Plugin";
 import { StatusLine } from "../ui/StatusLine";
+import { DEFAULT_SETTINGS, type StatusLineStyle } from "../settings/settings";
 import { PluginKeyHook } from "./PluginKeyHook";
 
 interface SessionConfig {
@@ -21,6 +22,8 @@ interface SessionConfig {
    * snapshot taken from the document's listener misses it, one taken here does not.
    */
   onDialog?: () => void;
+  /** The Status Line Style the Session starts with; `setStatusLineStyle` changes it. The default's when absent. */
+  statusLineStyle?: StatusLineStyle;
 }
 
 /** `Esc` or its Vim twin `Ctrl+[`. */
@@ -207,7 +210,9 @@ export class Session {
     this.onDialog = config.onDialog;
     this.plugins = config.plugins ?? [];
     this.pluginKeys = new PluginKeyHook(this.plugins.flatMap((p) => p.keys));
-    this.status = new StatusLine(field);
+    this.status = new StatusLine(field, config.statusLineStyle ?? DEFAULT_SETTINGS.statusLineStyle, () =>
+      this.cursorOffset(),
+    );
     const doc = field.getValue();
     const sel = field.getSelection();
     this.mirror = new Mirror({
@@ -231,6 +236,7 @@ export class Session {
     (this.mirror.cm.state as any).vimtextSession = this;
     this.mirror.cm.on("vim-mode-change", this.onModeChange);
     this.mirror.cm.on("dialog", this.onDialogChange);
+    this.mirror.cm.on("vim-command-done", this.updateStatus);
     this.mirror.onUpdate((docChanged, selectionSet, changes) => {
       if (docChanged) this.logChanges(changes);
       // Ex commands typed into the command line (:s, :g, :sort, …) and the
@@ -249,7 +255,7 @@ export class Session {
     field.closePopups?.();
     this.runVimrc(config);
     this.status.show();
-    this.status.setMode(this.mode);
+    this.updateStatus();
     this.render();
   }
 
@@ -328,8 +334,43 @@ export class Session {
     }
   }
 
-  /** Called from the document-level capture listener for keys targeted at this Field. */
+  /**
+   * Called from the document-level capture listener for keys targeted at this
+   * Field. The Status Line then shows what the key left: pending keys, a Mode,
+   * a message, a recording.
+   */
   handleKeydown(e: KeyboardEvent): void {
+    this.routeKeydown(e);
+    this.updateStatus();
+  }
+
+  /** The Status Line Style changed in the settings: the Status Line takes it now (#164). */
+  setStatusLineStyle(style: StatusLineStyle): void {
+    this.status.setStyle(style);
+  }
+
+  /**
+   * The offset of the character the Cursor is on: the mirror's head, or in
+   * Visual with the head after the anchor the character before it, as the
+   * mirror's selection ends past the character the Cursor is on.
+   */
+  private cursorOffset(): number {
+    const { anchor, head } = this.mirror.view.state.selection.main;
+    return this.mirror.vim.visualMode && head > anchor ? head - 1 : head;
+  }
+
+  /** What the Status Line has to show, read from the engine (`StatusLine.update`). */
+  private updateStatus = (): void => {
+    if (this.destroyed) return;
+    this.status.update({
+      mode: this.mode,
+      pending: this.mirror.keysPending(),
+      message: this.mirror.messageOpen(),
+      recording: this.mirror.recording,
+    });
+  };
+
+  private routeKeydown(e: KeyboardEvent): void {
     if (this.destroyed || e.isComposing || e.key === "Process" || e.key === "Dead") return;
     const vim = this.mirror.vim;
 
@@ -651,7 +692,7 @@ export class Session {
 
   private onModeChange = (): void => {
     if (this.destroyed) return;
-    this.status.setMode(this.mode);
+    this.updateStatus();
     this.drawCursor();
   };
 
@@ -659,6 +700,7 @@ export class Session {
   private onDialogChange = (): void => {
     if (this.destroyed) return;
     this.onDialog?.();
+    this.updateStatus();
     this.drawCursor();
     if (!this.noticeOutlivesBlur || this.mirror.dialog) return;
     this.noticeOutlivesBlur = false;
@@ -943,7 +985,7 @@ export class Session {
     this.lastText = this.field.getValue();
     this.readAtoms();
     this.agreeOn(point);
-    this.status.setMode(this.mode);
+    this.updateStatus();
     this.status.reposition();
     this.drawCursor();
   }
@@ -1145,6 +1187,7 @@ export class Session {
     this.destroyed = true;
     this.mirror.cm.off("vim-mode-change", this.onModeChange);
     this.mirror.cm.off("dialog", this.onDialogChange);
+    this.mirror.cm.off("vim-command-done", this.updateStatus);
     this.stopInput();
     this.stopRefusingBreaks();
     this.mirror.destroy();

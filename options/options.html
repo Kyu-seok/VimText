@@ -66,6 +66,99 @@
       .notice {
         color: #b3261e;
       }
+      /* Appearance: one card per Status Line Style, each with a small picture of it. */
+      .styles {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .style-card {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px;
+        border: 2px solid #e3e6eb;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+      .style-card:has(input:checked) {
+        border-color: #2f5bd3;
+        background: #f7f9ff;
+      }
+      .style-card:has(input:focus-visible) {
+        outline: 2px solid #2f5bd3;
+        outline-offset: 2px;
+      }
+      .style-name {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+      }
+      .style-name input {
+        margin: 0;
+        accent-color: #2f5bd3;
+      }
+      .default-tag {
+        font-size: 11px;
+        color: #2f5bd3;
+        background: #e8eefc;
+        padding: 1px 6px;
+        border-radius: 4px;
+      }
+      .preview {
+        height: 92px;
+        border-radius: 6px;
+        background: #f3f4f7;
+        padding: 10px;
+        box-sizing: border-box;
+      }
+      .preview-field {
+        position: relative;
+        height: 42px;
+        border: 2px solid #2f5bd3;
+        border-radius: 5px;
+        background: #fff;
+        padding: 5px 7px;
+        box-sizing: border-box;
+      }
+      .preview-line {
+        height: 5px;
+        border-radius: 3px;
+        background: #cfd4dc;
+        margin-bottom: 5px;
+      }
+      .preview-page {
+        height: 5px;
+        border-radius: 3px;
+        background: #dde1e7;
+        margin-top: 6px;
+      }
+      .preview-badge,
+      .preview-strip {
+        position: absolute;
+        color: #e6e6e6;
+        background: #1f2430;
+        font:
+          600 8px ui-monospace,
+          Menlo,
+          monospace;
+      }
+      .preview-badge {
+        right: 4px;
+        bottom: 4px;
+        padding: 1px 4px;
+        border-radius: 3px;
+      }
+      .preview-strip {
+        left: -2px;
+        right: -2px;
+        top: 100%;
+        height: 14px;
+        line-height: 14px;
+        padding-left: 5px;
+        border-radius: 0 0 4px 4px;
+      }
     </style>
   </head>
   <body>
@@ -73,6 +166,60 @@
     <p id="load-error" class="load-error" role="alert" hidden></p>
 
     <fieldset id="settings" disabled>
+      <h2>Appearance</h2>
+      <p class="muted">How much of the page the Status Line covers.</p>
+      <div class="styles" role="radiogroup" aria-label="Status Line Style">
+        <label class="style-card">
+          <div class="preview" aria-hidden="true">
+            <div class="preview-field">
+              <div class="preview-line" style="width: 80%"></div>
+              <div class="preview-line" style="width: 55%"></div>
+              <span class="preview-strip">-- NORMAL --</span>
+            </div>
+            <div class="preview-page" style="width: 90%; margin-top: 20px"></div>
+          </div>
+          <span class="style-name"><input type="radio" name="status-line-style" value="strip" /> Strip</span>
+          <span class="muted">The full-width strip under the Field in every Mode.</span>
+        </label>
+        <label class="style-card">
+          <div class="preview" aria-hidden="true">
+            <div class="preview-field">
+              <div class="preview-line" style="width: 80%"></div>
+              <div class="preview-line" style="width: 55%"></div>
+              <span class="preview-badge">NORMAL</span>
+            </div>
+            <div class="preview-page" style="width: 90%"></div>
+            <div class="preview-page" style="width: 70%"></div>
+          </div>
+          <span class="style-name"
+            ><input type="radio" name="status-line-style" value="compact" /> Compact
+            <span class="default-tag">Default</span></span
+          >
+          <span class="muted"
+            >A small Mode badge inside the Field. The strip opens only for pending keys, the command line and
+            messages.</span
+          >
+        </label>
+        <label class="style-card">
+          <div class="preview" aria-hidden="true">
+            <div class="preview-field">
+              <div class="preview-line" style="width: 80%"></div>
+              <div class="preview-line" style="width: 55%"></div>
+            </div>
+            <div class="preview-page" style="width: 90%"></div>
+            <div class="preview-page" style="width: 70%"></div>
+          </div>
+          <span class="style-name"
+            ><input type="radio" name="status-line-style" value="minimal" /> Minimal</span
+          >
+          <span class="muted">Nothing until there is a command line, a message or a recording.</span>
+        </label>
+      </div>
+      <p class="muted">
+        In every style the command line for <code>:</code> <code>/</code> <code>?</code> and messages such as
+        Vim errors open as the full strip.
+      </p>
+
       <h2>vimrc</h2>
       <p class="muted">
         Ex commands run on every Field activation: <code>map</code>, <code>noremap</code>, <code>set</code>, …

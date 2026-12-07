@@ -24,7 +24,8 @@ function mount(position: string, parent: Node = document.body): void {
   parent.appendChild(ta);
   ta.focus();
   field = new TextareaField(ta);
-  session = new Session(field, { vimrc: "" });
+  // The strip's placement: the Strip style shows it in every Mode (#164).
+  session = new Session(field, { vimrc: "", statusLineStyle: "strip" });
 }
 
 /** The element at `x` (viewport px), `dy` px above the bottom edge of the viewport. */

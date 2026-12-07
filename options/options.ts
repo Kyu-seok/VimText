@@ -2,6 +2,7 @@ import {
   loadSettings,
   setSitePolicy,
   updateSettings,
+  isStatusLineStyle,
   watchSettings,
   type Settings,
   type SitePolicy,
@@ -16,6 +17,7 @@ const vimrcChanged = document.getElementById("vimrc-changed")!;
 const surround = document.getElementById("plugin-surround") as HTMLInputElement;
 const targets = document.getElementById("plugin-targets") as HTMLInputElement;
 const monacoField = document.getElementById("monaco-field") as HTMLInputElement;
+const styleRadios = [...document.querySelectorAll<HTMLInputElement>('input[name="status-line-style"]')];
 const sitesBody = document.querySelector("#sites tbody") as HTMLTableSectionElement;
 const settingsFieldset = document.getElementById("settings") as HTMLFieldSetElement;
 const loadError = document.getElementById("load-error")!;
@@ -108,6 +110,7 @@ function render(settings: Settings): void {
   surround.checked = settings.plugins.surround;
   targets.checked = settings.plugins.targets;
   monacoField.checked = settings.monacoField;
+  for (const radio of styleRadios) radio.checked = radio.value === settings.statusLineStyle;
   renderSites(settings);
   // Rendered cleanly, the settings were read: an error a failed render showed is stale.
   loadError.hidden = true;
@@ -151,6 +154,15 @@ targets.addEventListener("change", () => {
     s.plugins.targets = on;
   });
 });
+for (const radio of styleRadios) {
+  radio.addEventListener("change", () => {
+    const style = radio.value;
+    if (!radio.checked || !isStatusLineStyle(style)) return;
+    void updateSettings((s) => {
+      s.statusLineStyle = style;
+    });
+  });
+}
 monacoField.addEventListener("change", () => {
   const on = monacoField.checked;
   void updateSettings((s) => {

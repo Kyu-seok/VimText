@@ -8,8 +8,19 @@
 /** What the user sees on the one Status Line host, "" when none is shown. The unit twin of the e2e `statusText`. */
 export function statusText(): string {
   const host = document.querySelector("vimtext-status") as HTMLElement | null;
-  const bar = host?.shadowRoot?.querySelector(".bar");
-  return bar && !host!.hidden ? (bar.textContent ?? "") : "";
+  const root = host?.shadowRoot;
+  if (!root || host!.hidden) return "";
+  // The strip, else the badge (#164), unless it is hidden or out of sight with its Field off
+  // screen. A faded badge reads: it is still painted, faintly.
+  for (const [shown, text] of [
+    [".host:not([hidden])", ".bar"],
+    [".badge:not([hidden])", ""],
+  ] as const) {
+    const el = root.querySelector(shown);
+    if (!el || getComputedStyle(el).visibility === "hidden") continue;
+    return (text ? el.querySelector(text) : el)?.textContent ?? "";
+  }
+  return "";
 }
 
 /** Each Status Line on the page, whether it is shown: a page with several Fields (a Notion page's blocks) has one per Session. */

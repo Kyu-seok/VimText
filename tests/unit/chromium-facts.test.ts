@@ -1134,3 +1134,56 @@ describe("Top layer", () => {
     expect([inTopLayer(modal), inTopLayer(plain), inTopLayer(popover)]).toEqual([true, false, true]);
   });
 });
+
+describe("The badge and the mouse", () => {
+  /**
+   * A page element, and over it a fixed label in an open shadow root that
+   * catches no mouse (`pointer-events: none`), as the Status Line's badge is.
+   */
+  function pageUnderLabel(): { under: HTMLElement; label: HTMLElement } {
+    const under = document.createElement("button");
+    under.textContent = "page";
+    under.style.cssText = "position:fixed; left:0; top:0; width:200px; height:60px; margin:0";
+    document.body.appendChild(under);
+    const shadowHost = document.createElement("x-label");
+    const label = document.createElement("div");
+    label.style.cssText =
+      "position:fixed; left:50px; top:10px; width:100px; height:40px; pointer-events:none";
+    shadowHost.attachShadow({ mode: "open" }).appendChild(label);
+    document.documentElement.appendChild(shadowHost);
+    cleanup.push(() => {
+      under.remove();
+      shadowHost.remove();
+    });
+    return { under, label };
+  }
+
+  it("the mouse over a label that catches no mouse moves over the page beneath, and a window capture listener reads where it is", async () => {
+    const { under, label } = pageUnderLabel();
+    const seen: Array<{ target: EventTarget | null; x: number; y: number }> = [];
+    const listener = (e: MouseEvent) => seen.push({ target: e.target, x: e.clientX, y: e.clientY });
+    window.addEventListener("mousemove", listener, { capture: true });
+    cleanup.push(() => window.removeEventListener("mousemove", listener, { capture: true }));
+    await userEvent.hover(under);
+    const last = seen.at(-1)!;
+    expect(last.target).toBe(under);
+    // The button's centre is under the label: the place read is inside its box.
+    const r = label.getBoundingClientRect();
+    expect(last.x >= r.left && last.x <= r.right && last.y >= r.top && last.y <= r.bottom).toBe(true);
+    expect(label.matches(":hover")).toBe(false);
+  });
+
+  it("a page listener that stops the mousemove, at the document's capture or at the element, is too late for a window capture listener", async () => {
+    const { under } = pageUnderLabel();
+    under.addEventListener("mousemove", (e) => e.stopPropagation());
+    const stop = (e: Event) => e.stopImmediatePropagation();
+    document.addEventListener("mousemove", stop, { capture: true });
+    cleanup.push(() => document.removeEventListener("mousemove", stop, { capture: true }));
+    let heard = 0;
+    const listener = () => heard++;
+    window.addEventListener("mousemove", listener, { capture: true });
+    cleanup.push(() => window.removeEventListener("mousemove", listener, { capture: true }));
+    await userEvent.hover(under);
+    expect(heard).toBeGreaterThan(0);
+  });
+});
