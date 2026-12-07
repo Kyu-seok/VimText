@@ -209,12 +209,19 @@ export function shownStatusText(page: Page): Promise<string> {
   return page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>("vimtext-status")]
       .filter((host) => !host.hidden)
-      // What `statusText` reads of each: the strip's text while it shows, else the badge's (#164).
+      // What `statusText` reads of each: the strip's text while it shows, else the badge's,
+      // unless it is out of sight with its Field off screen (#164).
       .map((host) => {
         const root = host.shadowRoot;
-        const shown =
-          root?.querySelector(".host:not([hidden]) .bar") ?? root?.querySelector(".badge:not([hidden])");
-        return shown?.textContent ?? "";
+        for (const [shown, text] of [
+          [".host:not([hidden])", ".bar"],
+          [".badge:not([hidden])", ""],
+        ] as const) {
+          const el = root?.querySelector(shown);
+          if (!el || getComputedStyle(el).visibility === "hidden") continue;
+          return (text ? el.querySelector(text) : el)?.textContent ?? "";
+        }
+        return "";
       })
       .join("|"),
   );

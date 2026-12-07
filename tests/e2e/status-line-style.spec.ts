@@ -350,11 +350,8 @@ test.describe("Strip", () => {
     await ready(page);
     await activateAtStart(page, "#ta");
     await expect.poll(() => statusText(page)).toContain("NORMAL");
-    const strip = await page.evaluate(() => {
-      const bar = document.querySelector("vimtext-status")!.shadowRoot!.querySelector(".bar")!;
-      const r = bar.getBoundingClientRect();
-      return { left: r.left, top: r.top, width: r.width, height: r.height };
-    });
+    // The strip sits right below the Field; this patch of it holds the text's start too.
+    const strip = belowField(await fieldBox(page, "#ta"));
     const normal = await brightness(page, strip);
     await page.keyboard.press("i");
     await expect.poll(() => statusText(page)).toContain("INSERT");
